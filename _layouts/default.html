@@ -14,13 +14,14 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F5A23A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="#F5A23A" stroke="none"/></svg>
+      <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true" fill="none" stroke-linejoin="round"><path d="M10 2v21" stroke="#F7F3EA" stroke-width="2" stroke-linecap="round"/><path d="M11 4h8l2.5 2.5L19 9h-8z" fill="#F5A23A" stroke="#F5A23A" stroke-width="1.5"/><path d="M9 11H3L.8 13.5 3 16h6z" fill="#F7F3EA" stroke="#F7F3EA" stroke-width="1.5"/></svg>
       The Map Room
     </a>
     <nav class="site-nav" aria-label="Main">
       {% assign here = page.url %}
-      <a href="{{ '/' | relative_url }}"{% if here == '/' %} aria-current="page"{% endif %}>Cards</a>
-      <a href="{{ '/route/' | relative_url }}"{% if here == '/route/' %} aria-current="page"{% endif %}>The route</a>
+      <a href="{{ '/' | relative_url }}"{% if here == '/' %} aria-current="page"{% endif %}>Map</a>
+      <a href="{{ '/trails/' | relative_url }}"{% if here == '/trails/' %} aria-current="page"{% endif %}>Trails</a>
+      <a href="{{ '/cards/' | relative_url }}"{% if here == '/cards/' %} aria-current="page"{% endif %}>All cards</a>
       <a href="{{ '/about/' | relative_url }}"{% if here == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </nav>

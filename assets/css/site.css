@@ -193,3 +193,55 @@ body.capture .card { width: 600px; }
   .field-task { flex-direction: column; align-items: flex-start; }
   .stamp { width: 72px; height: 72px; font-size: 10px; }
 }
+
+/* ---------- The map ---------- */
+.map-intro { max-width: 760px; padding: 0 0 20px; }
+.map-intro h1 { font-family: var(--display); font-size: 44px; line-height: 1.05; margin: 0 0 10px; }
+.map-intro p { font-size: 18px; color: var(--ink-soft); margin: 0; }
+.map-scroll { overflow-x: auto; border-radius: 18px; -webkit-overflow-scrolling: touch; }
+.map-svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
+.map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.75; }
+.map-svg .area-label.live { fill: #F5A23A; fill-opacity: 1; font-size: 15px; }
+.map-svg .area-note { font-family: var(--mono); font-size: 11px; fill: #F7F3EA; fill-opacity: 0.5; }
+.map-svg .ghost-label { font-size: 13px; fill: #F7F3EA; fill-opacity: 0.7; font-style: italic; }
+.map-svg .hub-label { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
+.map-svg .hub-num { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: #14213D; }
+.map-svg .card-label { font-size: 14px; font-weight: 500; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 4px; }
+.map-svg .dot { fill: #F7F3EA; stroke: #14213D; stroke-width: 2; }
+.map-svg .dot.debated { fill: #F5A23A; }
+.map-svg .dot.speculative { fill: #B9A6E0; }
+.map-svg .edge { stroke: #F7F3EA; stroke-width: 2; }
+.map-svg .edge.potential { stroke-opacity: 0.45; stroke-dasharray: 6 6; }
+.map-svg .edge.solid { stroke-opacity: 0.85; }
+.map-svg .node { cursor: pointer; }
+.map-svg .node:hover .card-label, .map-svg .node:focus .card-label { fill: #F5A23A; text-decoration: underline; }
+.map-svg .node:hover .dot, .map-svg .node:focus .dot { fill: #F5A23A; }
+.map-svg .hub-node:hover circle, .map-svg .hub-node:focus circle { fill: #F5A23A; }
+.map-svg a:focus { outline: none; }
+.map-svg a:focus-visible circle { stroke: #F5A23A; stroke-width: 4; }
+.map-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); }
+.map-key li { display: flex; align-items: center; gap: 8px; }
+.map-key svg { flex-shrink: 0; }
+.map-hint { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+
+/* Trails */
+.trails { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.trail { background: var(--cream); border-radius: 14px; padding: 20px 22px 22px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 10px; }
+.trail h3 { margin: 0; font-family: var(--display); font-size: 22px; }
+.trail p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.trail ol { list-style: none; margin: 4px 0 0; padding: 0 0 0 4px; display: flex; flex-direction: column; gap: 0; }
+.trail li { position: relative; padding: 4px 0 10px 26px; font-size: 15px; line-height: 1.4; }
+.trail li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--navy); }
+.trail li::after { content: ""; position: absolute; left: 5px; top: 21px; bottom: -6px; border-left: 2px solid var(--navy); }
+.trail li:last-child::after { display: none; }
+.trail li.coming::before { background: transparent; border: 2px dashed var(--muted); width: 8px; height: 8px; }
+.trail li.coming::after { border-left-style: dashed; border-left-color: var(--muted); }
+.trail li.coming { color: var(--muted); }
+.trail li a { font-weight: 600; }
+.trail .area-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+
+/* Breadcrumb on card pages */
+.crumbs { max-width: 600px; margin: 0 auto 16px; font-size: 14px; color: var(--muted); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.crumbs li + li::before { content: "›"; margin: 0 8px; color: var(--muted); }
+.crumbs a { font-weight: 600; }

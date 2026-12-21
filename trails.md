@@ -1,13 +1,26 @@
 ---
-title: The route
-description: The study route behind The Map Room, from thinking tools onwards.
-permalink: /route/
+title: Trails
+description: The main study route through The Map Room, and suggested trails across it.
+permalink: /trails/
+redirect_from: /route/
 ---
 <div class="wrap narrow prose" markdown="1">
 
-# The route
+# Trails
 
-The cards follow a self-study route through ten areas and about 170 starter topics. It's a default, not a rule: topics from work, life and reading jump the queue whenever they come up.
+There's no one right way across the map. Below are some suggested trails, then the main study route the cards are written in.
+
+</div>
+<div class="wrap">
+<ul class="trails">
+{% for t in site.data.trails %}{% include trail.html trail=t %}{% endfor %}
+</ul>
+</div>
+<div class="wrap narrow prose" markdown="1">
+
+## The main route
+
+The cards are written along a self-study route through ten areas and about 170 starter topics. It's a default, not a rule: topics from work, life and reading jump the queue whenever they come up.
 
 <ol class="route">
 <li><strong>Thinking tools.</strong> Logic, probability and evaluating evidence come first, because every later area makes claims that need weighing. <span class="now">Now</span></li>

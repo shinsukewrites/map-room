@@ -1,0 +1,15 @@
+{%- assign t = include.trail -%}
+<li class="trail" id="trail-{{ t.id }}">
+  <h3>{{ t.title }}</h3>
+  <p>{{ t.blurb }}</p>
+  <ol>
+  {%- for s in t.steps -%}
+    {%- if s.card -%}{%- assign sc = site.cards | where: 'slug', s.card | first -%}{%- else -%}{%- assign sc = nil -%}{%- endif -%}
+    {%- if sc %}
+    <li><a href="{{ sc.url | relative_url }}">{{ sc.title }}</a><span class="area-tag">{{ sc.area }}</span></li>
+    {%- else %}
+    <li class="coming">{{ s.topic | default: s.card }}<span class="area-tag">{{ s.area }} · coming</span></li>
+    {%- endif -%}
+  {%- endfor %}
+  </ol>
+</li>

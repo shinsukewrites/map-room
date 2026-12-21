@@ -1,0 +1,156 @@
+{%- comment -%}
+  The home-page map. Everything is placed from _data/map.yml and the cards' front matter,
+  so a new card appears here by itself. See _data/map.yml for how to move things.
+{%- endcomment -%}
+{%- assign M = site.data.map -%}
+{%- assign allcards = site.cards | sort: 'number' -%}
+{%- assign hubcards = allcards | where: 'kind', 'hub' -%}
+
+{%- comment -%} 1. Work out where everything sits: "key|x|y" {%- endcomment -%}
+{%- assign pos = "" | split: "" -%}
+{%- for a in M.areas -%}
+  {%- capture k -%}area:{{ a.id }}|{{ a.x }}|{{ a.y }}|{{ a.id }}{%- endcapture -%}
+  {%- assign pos = pos | push: k -%}
+  {%- assign n = 0 -%}
+  {%- assign ahubs = hubcards | where: 'area', a.title -%}
+  {%- for h in ahubs -%}
+    {%- assign s = M.hub_slots[n] -%}
+    {%- assign hx = a.x | plus: s[0] -%}{%- assign hy = a.y | plus: s[1] -%}
+    {%- capture k -%}hub:{{ h.slug }}|{{ hx }}|{{ hy }}|{{ a.id }}{%- endcapture -%}
+    {%- assign pos = pos | push: k -%}
+    {%- assign n = n | plus: 1 -%}
+  {%- endfor -%}
+  {%- for t in a.next -%}
+    {%- assign s = M.hub_slots[n] -%}
+    {%- assign hx = a.x | plus: s[0] -%}{%- assign hy = a.y | plus: s[1] -%}
+    {%- capture k -%}topic:{{ t }}|{{ hx }}|{{ hy }}|{{ a.id }}{%- endcapture -%}
+    {%- assign pos = pos | push: k -%}
+    {%- assign n = n | plus: 1 -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- comment -%} 2. Work out the links: "from|to|kind|label" {%- endcomment -%}
+{%- assign edges = "" | split: "" -%}
+{%- assign seen = "" | split: "" -%}
+{%- for c in allcards -%}
+  {%- if c.kind == 'hub' -%}{%- assign okey = 'hub:' | append: c.slug -%}{%- else -%}{%- assign okey = 'hub:' | append: c.hub -%}{%- endif -%}
+  {%- for r in c.related -%}
+    {%- assign tkey = nil -%}{%- assign kind = 'potential' -%}{%- assign label = r.topic -%}
+    {%- if r.card -%}
+      {%- assign rc = site.cards | where: 'slug', r.card | first -%}
+      {%- if rc -%}
+        {%- if rc.kind == 'hub' -%}{%- assign tkey = 'hub:' | append: rc.slug -%}{%- else -%}{%- assign tkey = 'hub:' | append: rc.hub -%}{%- endif -%}
+        {%- assign kind = 'solid' -%}{%- assign label = rc.title -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign tkey = 'topic:' | append: r.topic -%}
+      {%- assign found = false -%}
+      {%- for p in pos -%}{%- assign f = p | split: '|' -%}{%- if f[0] == tkey -%}{%- assign found = true -%}{%- endif -%}{%- endfor -%}
+      {%- unless found -%}
+        {%- assign tkey = nil -%}
+        {%- for a in M.areas -%}{%- if a.names contains r.area -%}{%- assign tkey = 'area:' | append: a.id -%}{%- endif -%}{%- endfor -%}
+      {%- endunless -%}
+    {%- endif -%}
+    {%- if tkey and tkey != okey -%}
+      {%- capture ek -%}{{ okey }}>{{ tkey }}{%- endcapture -%}
+      {%- unless seen contains ek -%}
+        {%- assign seen = seen | push: ek -%}
+        {%- capture e -%}{{ okey }}|{{ tkey }}|{{ kind }}|{{ c.title }} → {{ label }}: {{ r.how }}{%- endcapture -%}
+        {%- assign edges = edges | push: e -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+<div class="map-scroll">
+<svg class="map-svg" viewBox="0 0 1200 760" role="group" aria-labelledby="map-title map-desc">
+  <title id="map-title">The Map Room: a map of every area, topic and card</title>
+  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines are links in potential, to topics still to come.</desc>
+  <defs>
+    <pattern id="mapgrid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#F7F3EA" stroke-opacity="0.07"/></pattern>
+  </defs>
+  <rect width="1200" height="760" rx="18" fill="#14213D"/>
+  <rect width="1200" height="760" rx="18" fill="url(#mapgrid)"/>
+
+  {%- comment -%} The main route, through the areas in order {%- endcomment -%}
+  {%- assign routed = M.areas | where_exp: 'a', 'a.route' | sort: 'route' -%}
+  <polyline class="route-line" points="{% for a in routed %}{{ a.x }},{{ a.y }} {% endfor %}" fill="none" stroke="#F5A23A" stroke-opacity="0.85" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  {%- comment -%} Strands that feed an area {%- endcomment -%}
+  {%- for fd in M.feeds -%}
+    {%- assign fa = M.areas | where: 'id', fd[0] | first -%}{%- assign ta = M.areas | where: 'id', fd[1] | first -%}
+    <line class="feed" x1="{{ fa.x }}" y1="{{ fa.y }}" x2="{{ ta.x }}" y2="{{ ta.y }}" stroke="#F7F3EA" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 7"><title>{{ fa.title }} → {{ ta.title }}: {{ fd[2] }}</title></line>
+  {%- endfor -%}
+
+  {%- comment -%} Card links {%- endcomment -%}
+  {%- for e in edges -%}
+    {%- assign ef = e | split: '|' -%}
+    {%- for p in pos -%}{%- assign f = p | split: '|' -%}{%- if f[0] == ef[0] -%}{%- assign x1 = f[1] | plus: 0 -%}{%- assign y1 = f[2] | plus: 0 -%}{%- endif -%}{%- if f[0] == ef[1] -%}{%- assign x2 = f[1] | plus: 0 -%}{%- assign y2 = f[2] | plus: 0 -%}{%- endif -%}{%- endfor -%}
+    {%- assign ddx = x2 | minus: x1 | abs -%}{%- assign ddy = y2 | minus: y1 | abs -%}{%- assign bow = ddx | plus: ddy | divided_by: 9 -%}
+    {%- assign mx = x1 | plus: x2 | divided_by: 2 -%}{%- assign my = y1 | plus: y2 | divided_by: 2 | minus: bow -%}
+    <path class="edge {{ ef[2] }}" d="M{{ x1 }} {{ y1 }} Q{{ mx }} {{ my }} {{ x2 }} {{ y2 }}" fill="none"><title>{{ ef[3] }}</title></path>
+  {%- endfor -%}
+
+  {%- comment -%} Areas {%- endcomment -%}
+  {%- for a in M.areas -%}
+    {%- assign ahubs = hubcards | where: 'area', a.title -%}
+    {%- if ahubs.size > 0 -%}
+    <circle cx="{{ a.x }}" cy="{{ a.y }}" r="125" fill="#F7F3EA" fill-opacity="0.05"/>
+    <text class="area-label live" x="{{ a.x }}" y="{{ a.y | minus: 140 }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
+    {%- else -%}
+    <g class="area-node">
+      <circle cx="{{ a.x }}" cy="{{ a.y }}" r="{% if a.route %}11{% else %}8{% endif %}" fill="#14213D" stroke="#F7F3EA" stroke-opacity="0.75" stroke-width="2"/>
+      <text class="area-label" x="{{ a.x }}" y="{{ a.y | minus: 22 }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
+      {%- if a.strand -%}<text class="area-note" x="{{ a.x }}" y="{{ a.y | plus: 30 }}" text-anchor="middle">{{ a.strand }}</text>{%- endif -%}
+    </g>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} Topics still to come, as rings {%- endcomment -%}
+  {%- for p in pos -%}
+    {%- assign f = p | split: '|' -%}
+    {%- assign kind = f[0] | split: ':' | first -%}
+    {%- if kind == 'topic' -%}
+      {%- assign tname = f[0] | remove_first: 'topic:' -%}
+      <g class="ghost">
+        <circle cx="{{ f[1] }}" cy="{{ f[2] }}" r="13" fill="#14213D" stroke="#F7F3EA" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4"/>
+        <text class="ghost-label" x="{{ f[1] }}" y="{{ f[2] | plus: 30 }}" text-anchor="middle">{{ tname }}</text>
+        <title>{{ tname }}: coming next on the route</title>
+      </g>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} Written topics (hubs) and their idea cards {%- endcomment -%}
+  {%- for p in pos -%}
+    {%- assign f = p | split: '|' -%}
+    {%- assign kind = f[0] | split: ':' | first -%}
+    {%- if kind == 'hub' -%}
+      {%- assign hslug = f[0] | remove_first: 'hub:' -%}
+      {%- assign h = site.cards | where: 'slug', hslug | first -%}
+      {%- assign hx = f[1] | plus: 0 -%}{%- assign hy = f[2] | plus: 0 -%}
+      {%- assign kids = allcards | where: 'hub', hslug -%}
+      <g class="cluster">
+        {%- for k in kids -%}
+          {%- assign s = M.card_slots[forloop.index0] -%}
+          {%- assign kx = s[0] | plus: hx -%}{%- assign ky = s[1] | plus: hy -%}
+          {%- assign lx = kx -%}
+          {%- if s[0] > 0 -%}{%- assign anchor = 'start' -%}{%- assign lx = kx | plus: 13 -%}{%- elsif s[0] < 0 -%}{%- assign anchor = 'end' -%}{%- assign lx = kx | minus: 13 -%}{%- else -%}{%- assign anchor = 'middle' -%}{%- endif -%}
+          {%- if s[0] == 0 and s[1] < 0 -%}{%- assign ly = ky | minus: 14 -%}{%- elsif s[0] == 0 -%}{%- assign ly = ky | plus: 24 -%}{%- else -%}{%- assign ly = ky | plus: 4 -%}{%- endif -%}
+          <line x1="{{ hx }}" y1="{{ hy }}" x2="{{ kx }}" y2="{{ ky }}" stroke="#F7F3EA" stroke-opacity="0.35" stroke-width="1.5"/>
+          <a class="node card-node" href="{{ k.url | relative_url }}">
+            <title>{{ k.title }}: {{ k.definition }}</title>
+            <circle cx="{{ kx }}" cy="{{ ky }}" r="8" class="dot {{ k.confidence | downcase }}"/>
+            <text class="card-label" x="{{ lx }}" y="{{ ly }}" text-anchor="{{ anchor }}">{{ k.title }}</text>
+          </a>
+        {%- endfor -%}
+        <a class="node hub-node" href="{{ h.url | relative_url }}">
+          <title>{{ h.title }} (hub): {{ h.definition }}</title>
+          <circle cx="{{ hx }}" cy="{{ hy }}" r="24" fill="#F7F3EA" stroke="#F5A23A" stroke-width="4"/>
+          <text class="hub-num" x="{{ hx }}" y="{{ hy | plus: 5 }}" text-anchor="middle">{{ kids.size }}</text>
+          <text class="hub-label" x="{{ hx }}" y="{{ hy | plus: 50 }}" text-anchor="middle">{{ h.title }}</text>
+        </a>
+      </g>
+    {%- endif -%}
+  {%- endfor -%}
+</svg>
+</div>

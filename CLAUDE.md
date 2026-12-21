@@ -27,9 +27,10 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug).
 3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look).
 4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
-5. **Build and render.** `bundle exec jekyll build`, then `node tools/render-cards.mjs <slug>` (plus any older cards whose `related` changed). This writes `assets/cards/<slug>.png` for the feed and the home page.
-6. **Open a pull request** from a `claude/` branch. Never push to `main`. Jim merges to publish.
-7. **Keep the Map Room curriculum up to date.** Tick off a topic once its hub and idea cards are done, add a line to its session log, and park open questions under To revisit. Add new topics and strands there when Jim raises them.
+5. **Update the map and trails.** The home page is a map built from `_data/map.yml` and the cards themselves, so a new card appears on it by itself. When a run writes a topic's hub card, take that topic out of its area's `next` list and put the following topic or two in. When a new card opens a step on a trail in `_data/trails.yml`, nothing needs changing: the step turns from "coming" to a link once a card with that slug exists, so give the step `card:` with the slug the card will have. Add or extend a trail when a run finds a good path across areas. Card `area` values must match an area `title` in `_data/map.yml`; related `area` values must match one of its `names`.
+6. **Build and render.** `bundle exec jekyll build`, then `node tools/render-cards.mjs <slug>` (plus any older cards whose `related` changed). This writes `assets/cards/<slug>.png` for the feed and the home page.
+7. **Open a pull request** from a `claude/` branch. Never push to `main`. Jim merges to publish.
+8. **Keep the Map Room curriculum up to date.** Tick off a topic once its hub and idea cards are done, add a line to its session log, and park open questions under To revisit. Add new topics and strands there when Jim raises them.
 
 ## Card fields (front matter in `_cards/`)
 
@@ -60,6 +61,7 @@ The academic layer: more depth, different positions, and sources. Use `##` headi
 
 ## Look and tone
 
+- The site's way in is the map (home page), then trails, then cards. The logo is a signpost. Target or crosshair imagery belongs only in card drawings where the idea really is about aiming at something.
 - Navy band (`#14213D`) with a signal-orange accent (`#F5A23A`) on cream (`#F7F3EA`), over a sand ground (`#DCD6C8`). Fonts are self-hosted: Space Grotesk, Inter, JetBrains Mono.
 - One simple drawing per card, 544 × 170 viewBox, in the style of the others: faint grid, cream shapes, orange for the point of the idea, short JetBrains Mono captions in capitals. Give the `<svg>` `role="img"` and an `aria-label` describing it. No people.
 - Cards are plain and friendly. Read-more pages are more academic.
@@ -83,7 +85,7 @@ The site builds on GitHub Pages from `main`, at https://shinsukewrites.github.io
 
 ## How-to notes for Jim
 
-Jim wants to be able to run the site without Claude, and maybe make a card by hand that Claude then checks. Keep short how-to notes next to what they explain (`_cards/README.md`, `_more/README.md`, `_includes/drawings/README.md`, `tools/README.md`), not all in the top README. When a run changes how something works, update the note beside it. Folder READMEs inside `_cards/`, `_more/` and `_includes/` must stay in `exclude` in `_config.yml`.
+Jim wants to be able to run the site without Claude, and maybe make a card by hand that Claude then checks. Keep short how-to notes next to what they explain (`_cards/README.md`, `_more/README.md`, `_includes/drawings/README.md`, `_data/README.md`, `tools/README.md`), not all in the top README. When a run changes how something works, update the note beside it. Folder READMEs inside `_cards/`, `_more/`, `_data/` and `_includes/` must stay in `exclude` in `_config.yml`.
 
 If a pull request has a card Jim made by hand, check it against this file, fix small slips, and list anything bigger in the PR for him.
 
