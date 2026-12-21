@@ -26,9 +26,8 @@ counter: >-
 first_put_image: /assets/illustrations/aperture-first-put.webp
 first_put_image_alt: "A painted Oxford quadrangle at dusk, a hedgehog curled in the foreground and a fox trotting past behind"
 first_put: >-
-  The aperture image is this card’s own. Its near relatives are Isaiah Berlin’s
-  The Hedgehog and the Fox (1953), on one big idea versus many, and Louise
-  Rosenblatt’s stances of reading (1978).
+  The metaphor is this card’s own. Near relatives are Isaiah Berlin’s The Hedgehog
+  and the Fox (1953) and Louise Rosenblatt’s stances of reading (1978).
 first_put_link: https://press.princeton.edu/books/paperback/9780691156002/the-hedgehog-and-the-fox
 in_the_wild_image: /assets/illustrations/aperture-in-the-wild.webp
 in_the_wild_image_alt: "A painted empty football stadium at night under floodlights, a red card lying in the centre circle"
@@ -38,9 +37,8 @@ in_the_wild: >-
   strong one, and 20 teams found one.
 in_the_wild_link: https://doi.org/10.1177/2515245917747646
 field_task: >-
-  Next time two people disagree about a film, a book or a lesson, don’t ask
-  who’s right. Ask each: “What were you watching most closely?” Does the
-  disagreement shrink?
+  Next time two people disagree about a film, a book or a lesson, ask
+  each: “What were you watching most closely?” Does the disagreement shrink?
 stamp: WHAT’S<br>IN<br>FOCUS?
 related:
   - card: story-shape
