@@ -1,0 +1,38 @@
+---
+title: Anecdotal evidence
+kind: small
+hub: logic-and-argument
+number: 2
+area: Thinking tools
+date: 2026-12-21 00:01:00 +0000
+confidence: Established
+definition: >-
+  Treating one vivid story, or a handful, as if it settled a general question.
+specimen: >-
+  “My grandad smoked forty a day and lived to 94, so smoking can’t be that
+  bad for you.”
+why: >-
+  One case can’t show a pattern, and the cases we remember are memorable
+  because they’re unusual. The smokers who died at 60 aren’t telling stories
+  at family parties.
+counter: >-
+  Ask how many cases there are, and which ones you’re not hearing about. A
+  story can raise a question; only counting can answer it.
+field_task: >-
+  Next time an advert leans on one customer’s story, ask what the missing
+  customers would say. Then catch one anecdote you’ve used yourself.
+related:
+  - topic: Probability and statistics
+    area: Thinking tools
+    how: a sample of one is a sample-size problem
+  - topic: Cognitive biases
+    area: Psychology
+    how: the availability bias makes vivid cases feel common
+  - card: bandwagon
+    how: the mirror image, with one voice standing in for many
+script: >-
+  Your grandad smoked forty a day and lived to 94. Great story, but it isn’t
+  evidence. For every grandad like that, there are many who didn’t make it,
+  and they don’t tell stories at family parties. One case can raise a
+  question. Only counting all the cases can answer it.
+---

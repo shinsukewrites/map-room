@@ -1,0 +1,44 @@
+---
+title: Logic and argument
+kind: hub
+number: 1
+area: Thinking tools
+date: 2026-12-21 00:00:00 +0000
+confidence: Established
+definition: >-
+  The rules for telling a good argument from a bad one: does the conclusion
+  follow, and are the starting points true?
+specimen_label: Specimen
+specimen: >-
+  “If it’s raining, the pitch is wet. The pitch is wet. So it’s raining.”
+why_label: Why it matters
+why: >-
+  Valid means the conclusion follows from the premises. Sound means it’s valid
+  and the premises are true. The specimen fails the first test: the sprinklers
+  might be on.
+counter_label: How to use it
+counter: >-
+  Ask two questions of any argument: would the conclusion follow if all this
+  were true, and is it true? With if-then claims, only affirming the “if” or
+  denying the “then” is safe.
+field_task: >-
+  Find one if-then argument in the news this week. Is it affirming the “if”,
+  denying the “then”, or one of the two traps?
+stamp: VALID?<br>SOUND?<br>CHECK
+related:
+  - card: anecdotal-evidence
+    how: the first of six everyday fallacies that live under this hub
+  - card: straw-man
+    how: valid reasoning, aimed at the wrong target
+  - topic: Probability and statistics
+    area: Thinking tools
+    how: where arguments become a matter of degree
+  - topic: Rhetoric and persuasion
+    area: Language
+    how: the same arguments, judged by effect instead of logic
+script: >-
+  An argument can be perfectly logical and still wrong, because it started
+  from a false premise. And it can get every fact right and still not follow.
+  Logicians call the first kind valid, and only arguments that pass both tests
+  sound. So ask two questions, every time: does it follow, and is it true?
+---

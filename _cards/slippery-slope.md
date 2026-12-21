@@ -1,0 +1,40 @@
+---
+title: Slippery slope
+kind: small
+hub: logic-and-argument
+number: 5
+area: Thinking tools
+date: 2026-12-21 00:04:00 +0000
+confidence: Debated
+definition: >-
+  Claiming that one small step will lead, link by link, to an extreme
+  outcome, without showing that the links hold.
+specimen: >-
+  “If we let students resit one test, they’ll want to resit every test, and
+  soon grades will mean nothing.”
+why: >-
+  Each link may be possible, but chained maybes shrink fast: three links at
+  50% each give 12.5%. It’s only a fallacy when the links are asserted, not
+  shown.
+counter: >-
+  Ask for each link and how likely it is. Some slopes are real, because
+  precedent does shift norms, so judge the chain, not the shape.
+field_task: >-
+  Find a slippery slope in a debate this week. Write out its links and put a
+  rough percentage on each. What’s left at the bottom?
+stamp: LINKS<br>SHOWN<br>OR SAID?
+related:
+  - topic: Probability and statistics
+    area: Thinking tools
+    how: chained odds multiply down
+  - topic: Nuclear deterrence
+    area: Geopolitics
+    how: escalation ladders are slopes that sometimes really are slippery
+  - card: false-dilemma
+    how: both shrink the future, to two roads or to one slide
+script: >-
+  “Let them resit one test and soon grades mean nothing.” That’s a slippery
+  slope. Each step might happen, but chance shrinks as the steps stack up:
+  three fifty-fifty links leave you at one in eight. The question isn’t
+  whether a slope exists. It’s whether anyone has shown the links.
+---

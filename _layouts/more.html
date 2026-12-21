@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- assign c = site.cards | where: 'slug', page.slug | first -%}
+<div class="wrap narrow">
+  <a class="back" href="{{ c.url | relative_url }}">← Back to the card</a>
+  <article class="more">
+    <p class="kicker">{{ c.area }} · No. {{ c.number | prepend: '00' | slice: -3, 3 }} · Read more · <span class="badge {{ c.confidence | downcase }}">{{ c.confidence }}</span></p>
+    <h1>{{ c.title }}</h1>
+    <p class="standfirst">{{ c.definition }}</p>
+    {{ content }}
+  </article>
+</div>

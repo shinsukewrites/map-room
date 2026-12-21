@@ -1,0 +1,13 @@
+<svg viewBox="0 0 544 170" role="img" aria-label="Premises travel along a path through two checkpoints, Valid and Sound, before reaching a conclusion"><g stroke="#F7F3EA" stroke-opacity="0.14" stroke-width="1" aria-hidden="true"><path d="M0 42H544M0 85H544M0 128H544M68 0V170M136 0V170M204 0V170M272 0V170M340 0V170M408 0V170M476 0V170"/></g>
+<g fill="#F7F3EA" fill-opacity="0.85"><rect x="24" y="44" width="92" height="16" rx="8"/><rect x="24" y="70" width="72" height="16" rx="8"/></g>
+<text x="24" y="112" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">PREMISES</text>
+<path d="M124 66H200M262 66H350M412 66H446" stroke="#F7F3EA" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<g fill="none" stroke="#F5A23A" stroke-width="3"><rect x="200" y="36" width="62" height="60" rx="10"/><rect x="350" y="36" width="62" height="60" rx="10"/></g>
+<path d="M216 66l9 9 18-20M366 66l9 9 18-20" fill="none" stroke="#F5A23A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="231" y="122" text-anchor="middle" fill="#F5A23A" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5" font-weight="700">VALID?</text>
+<text x="381" y="122" text-anchor="middle" fill="#F5A23A" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5" font-weight="700">SOUND?</text>
+<text x="231" y="140" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="10">DOES IT FOLLOW</text>
+<text x="381" y="140" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="10">IS IT TRUE</text>
+<circle cx="478" cy="66" r="26" fill="#F7F3EA"/><path d="M466 66l8 8 16-17" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="478" y="122" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">CONCLUSION</text>
+</svg>

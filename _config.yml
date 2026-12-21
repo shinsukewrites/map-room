@@ -1,0 +1,43 @@
+title: The Map Room
+description: >-
+  One idea card a day from a self-study route: logic, psychology, economics,
+  history and beyond. The links between topics are the point.
+url: "https://shinsukewrites.github.io"
+baseurl: "/map-room"
+lang: en-GB
+timezone: Europe/London
+
+collections:
+  cards:
+    output: true
+    permalink: /cards/:name/
+  more:
+    output: true
+    permalink: /cards/:name/more/
+
+defaults:
+  - scope: { path: "", type: cards }
+    values: { layout: card }
+  - scope: { path: "", type: more }
+    values: { layout: more }
+  - scope: { path: "" }
+    values: { layout: default }
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - node_modules
+  - tools
+  - _cards/README.md
+  - _more/README.md
+  - _includes/drawings/README.md
+  - vendor
+
+theme: null

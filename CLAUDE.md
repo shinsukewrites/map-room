@@ -1,0 +1,93 @@
+# The Map Room: instructions for Claude
+
+The Map Room is a public card site where Claude turns Jim's study route into one idea card a day, then one a week, with the links between topics as the main point. Scheduled runs read this file, so it is the source of truth for how a run works.
+
+## Purpose
+
+- **For Jim first.** These are revision cards for his self-study. He also raises topics from work, life and reading.
+- **Public as a bonus.** The site gives the cards a history, a home outside the Claude app, and links out to the web.
+- **The links are the point.** Each card says what it feeds or clashes with, and why. Look for links; don't force them.
+- **A doorway, not a degree.** Enough to know where an idea sits and how it joins up.
+- **Claude leads as teacher and architect**: content, design, structure and the route itself. Jim gives feedback and has the final say.
+
+## Sources outside the repo
+
+- Map Room curriculum (route, topics, session log, To revisit): https://claude.ai/artifact/KmdeGRjo6SUgH81B2AShFf (a Claude Doc, formerly called the Study log)
+- Project brief: https://claude.ai/artifact/38vHefQnmG3sQpg585qzeU
+- Card mock-up (Spotter artboard is the look): https://claude.ai/artifact/4o8NZ5FihkaWySxVfuVf78
+- Topic web whiteboard: https://claude.ai/artifact/QQJ8ED76Pwxt1AmAYyrV8u
+
+## Schedule
+
+- One card a day until 3 January 2027, then one a week from 4 January 2027. The weekly rate gets fixed once usage per run is known.
+
+## Each run
+
+1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below). A hub card comes first for each new topic, then its idea cards, one per run.
+2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug).
+3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look).
+4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
+5. **Build and render.** `bundle exec jekyll build`, then `node tools/render-cards.mjs <slug>` (plus any older cards whose `related` changed). This writes `assets/cards/<slug>.png` for the feed and the home page.
+6. **Open a pull request** from a `claude/` branch. Never push to `main`. Jim merges to publish.
+7. **Keep the Map Room curriculum up to date.** Tick off a topic once its hub and idea cards are done, add a line to its session log, and park open questions under To revisit. Add new topics and strands there when Jim raises them.
+
+## Card fields (front matter in `_cards/`)
+
+| Field | Notes |
+|---|---|
+| `title` | The idea's name |
+| `kind` | `hub`, `small` (shown as "Idea card") or `bridge` |
+| `hub` | Slug of the hub card (small cards) |
+| `number` | Running number across the whole site, never reused |
+| `area` | Route area, e.g. `Thinking tools`, `Psychology` |
+| `date` | Publish time. **Must not be in the future** at build time, or Jekyll skips the card. Use the run's date with an early time |
+| `confidence` | `Established`, `Debated` or `Speculative` |
+| `aka` | Optional: other name or Latin |
+| `definition` | One line |
+| `specimen` | A real-feeling example (`specimen_label` to rename) |
+| `why`, `why_label` | Why it works or fails. Default label "Why it fails"; hubs use "Why it matters" |
+| `counter`, `counter_label` | The counter-move or what to do with it. Hubs use "How to use it" |
+| `field_task` | Something to think about, watch, read or spot |
+| `stamp` | Optional: three short words for the stamp, `<br>` between |
+| `related` | 2 to 4 items, each with a few words in `how` |
+| `script` | A 30-second spoken line, for possible videos |
+
+Keep the front of each card short enough to fit the mock-up: the rendered PNG should stay under about 1,400 px tall at 1x.
+
+## Read-more pages (`_more/`)
+
+The academic layer: more depth, different positions, and sources. Use `##` headings, about 500 to 800 words. Name the bridges to later topics in bold. Only cite sources you are confident exist; give author, title, publisher or journal, and year. Anything unchecked stays out, or is flagged as unchecked, and goes on the Map Room curriculum's To revisit list.
+
+## Look and tone
+
+- Navy band (`#14213D`) with a signal-orange accent (`#F5A23A`) on cream (`#F7F3EA`), over a sand ground (`#DCD6C8`). Fonts are self-hosted: Space Grotesk, Inter, JetBrains Mono.
+- One simple drawing per card, 544 × 170 viewBox, in the style of the others: faint grid, cream shapes, orange for the point of the idea, short JetBrains Mono captions in capitals. Give the `<svg>` `role="img"` and an `aria-label` describing it. No people.
+- Cards are plain and friendly. Read-more pages are more academic.
+- British English throughout. Plain words, short sentences.
+
+## Route
+
+Follow the Map Room curriculum, and keep it current. Thinking tools first (Logic and argument done; next: Probability and statistics, then Scientific method and evaluating evidence, then Philosophy basics), then Psychology, Economics, History, Politics, Geopolitics. Language and literature is home ground, treated as deepening. Science, IT and earth sciences are dropped in every few runs. Two strands from 21 December 2026: Anthropology (Guns, Germs, and Steel fits as a Debated card) and AI's view of the world (often Speculative).
+
+## Local build
+
+```
+bundle config set --local path vendor/bundle
+bundle install
+LC_ALL=C.UTF-8 bundle exec jekyll build
+npm install
+node tools/render-cards.mjs          # all cards, or pass slugs
+```
+
+The site builds on GitHub Pages from `main`, at https://shinsukewrites.github.io/map-room/.
+
+## How-to notes for Jim
+
+Jim wants to be able to run the site without Claude, and maybe make a card by hand that Claude then checks. Keep short how-to notes next to what they explain (`_cards/README.md`, `_more/README.md`, `_includes/drawings/README.md`, `tools/README.md`), not all in the top README. When a run changes how something works, update the note beside it. Folder READMEs inside `_cards/`, `_more/` and `_includes/` must stay in `exclude` in `_config.yml`.
+
+If a pull request has a card Jim made by hand, check it against this file, fix small slips, and list anything bigger in the PR for him.
+
+## Later
+
+- giscus comments (GitHub Discussions).
+- Short videos with a voiceover, using each card's script line.

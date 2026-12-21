@@ -1,0 +1,9 @@
+<svg viewBox="0 0 544 170" role="img" aria-label="A crosshair locks onto the speaker, while their argument in a speech bubble is ignored"><g stroke="#F7F3EA" stroke-opacity="0.14" stroke-width="1" aria-hidden="true"><path d="M0 42H544M0 85H544M0 128H544M68 0V170M136 0V170M204 0V170M272 0V170M340 0V170M408 0V170M476 0V170"/></g>
+<g opacity="0.55"><rect x="34" y="34" width="196" height="84" rx="14" fill="none" stroke="#F7F3EA" stroke-width="2" stroke-dasharray="5 5"/><path d="M74 118 L66 140 L100 118" fill="none" stroke="#F7F3EA" stroke-width="2" stroke-dasharray="5 5"/><path d="M56 60H206M56 78H190M56 96H150" stroke="#F7F3EA" stroke-width="5" stroke-linecap="round"/></g>
+<text x="132" y="160" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">THE ARGUMENT · IGNORED</text>
+<path d="M248 80 C300 40, 350 40, 392 70" fill="none" stroke="#F5A23A" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M384 58 L396 72 L379 77" fill="none" stroke="#F5A23A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#F7F3EA"><circle cx="440" cy="66" r="22"/><path d="M398 140 C398 108, 418 94, 440 94 C462 94, 482 108, 482 140 Z"/></g>
+<g fill="none" stroke="#F5A23A" stroke-width="3"><circle cx="440" cy="82" r="50"/><circle cx="440" cy="82" r="30"/><path d="M440 22V48M440 116V142M380 82H406M474 82H500" stroke-linecap="round"/></g>
+<text x="440" y="160" text-anchor="middle" fill="#F5A23A" font-weight="700" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">TARGET · THE PERSON</text>
+</svg>

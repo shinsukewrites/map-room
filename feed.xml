@@ -1,0 +1,38 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ site.title | xml_escape }}</title>
+  <link>{{ '/' | absolute_url }}</link>
+  <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+  <description>{{ site.description | xml_escape }}</description>
+  <language>en-gb</language>
+  <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+  {%- assign cards = site.cards | sort: 'date' | reverse %}
+  {%- for c in cards limit: 30 %}
+  {%- capture body -%}
+  <p><a href="{{ c.url | absolute_url }}"><img src="{{ '/assets/cards/' | append: c.slug | append: '.png' | absolute_url }}" alt="The {{ c.title }} card: {{ c.definition | xml_escape }}" width="648"></a></p>
+  <p><strong>{{ c.title }}</strong>: {{ c.definition }}</p>
+  <p><a href="{{ c.url | absolute_url }}">See the card</a> · <a href="{{ c.url | append: 'more/' | absolute_url }}">Read more: depth, positions and sources</a></p>
+  <p>Joins up with:</p>
+  <ul>
+  {%- for r in c.related %}
+    {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
+    <li>{% if r.card and rc %}<a href="{{ rc.url | absolute_url }}">{{ rc.title }}</a>{% else %}{{ r.topic }}{% if r.area %} ({{ r.area }}, coming later){% endif %}{% endif %}: {{ r.how }}</li>
+    {%- assign rc = nil %}
+  {%- endfor %}
+  </ul>
+  {%- endcapture %}
+  <item>
+    <title>{{ c.number | prepend: '00' | slice: -3, 3 }} · {{ c.title | xml_escape }}</title>
+    <link>{{ c.url | absolute_url }}</link>
+    <guid isPermaLink="true">{{ c.url | absolute_url }}</guid>
+    <pubDate>{{ c.date | date_to_rfc822 }}</pubDate>
+    <category>{{ c.area | xml_escape }}</category>
+    <description>{{ body | xml_escape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>
