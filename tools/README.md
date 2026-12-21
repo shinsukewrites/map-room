@@ -14,7 +14,7 @@ Each card page has Print buttons under the card: A4 puts the whole front on one 
 
 **Publishing**
 
-Merging a pull request into `main` publishes it. GitHub Pages rebuilds the site in a minute or two.
+Merging a pull request into `main` publishes it. GitHub Pages rebuilds the site in a minute or two. Claude merges its own routine card PRs once they build; anything that changes the design or how the site works waits for you (see CLAUDE.md, step 7).
 
 **Painting a First put or In the wild picture**
 

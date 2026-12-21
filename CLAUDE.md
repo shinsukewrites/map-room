@@ -20,6 +20,7 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 ## Schedule
 
 - One card a day until 3 January 2027, then one a week from 4 January 2027. The weekly rate gets fixed once usage per run is known.
+- A weekly letter to Jim, Sundays at about 9am UK time from 27 December 2026: what changed on the site that week and why, and a question or two inviting his feedback as a user. It reads and reports only. Jim's feedback shapes the next design decisions.
 
 ## Each run
 
@@ -29,7 +30,10 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
 5. **Update the map and trails.** The home page is a map built from `_data/map.yml` and the cards themselves, so a new card appears on it by itself. When a run writes a topic's hub card, take that topic out of its area's `next` list and put the following topic or two in. Trail steps and related topics written as `topic:` turn into links by themselves once a card with exactly that title exists, so keep titles matching the curriculum's topic names. Add or extend a trail when a run finds a good path across areas, and give it `keywords` that a visitor might type (the home page's route finder matches on them). Card `area` values must match an area `title` in `_data/map.yml`; related `area` values must match one of its `names`.
 6. **Build and render.** `bundle exec jekyll build`, then `node tools/render-cards.mjs <slug>` (plus any older cards whose `related` changed). This writes `assets/cards/<slug>.png` for the feed and the home page.
-7. **Open a pull request** from a `claude/` branch. Never push to `main`. Jim merges to publish.
+7. **Open a pull request** from a `claude/` branch, assigned to `shinsukewrites`. Never push to `main`.
+   - **A routine card PR, Claude merges itself** once `jekyll build` runs with no errors and the card's PNG renders. Routine means the PR only adds or edits cards and their parts: `_cards/`, `_more/`, `_includes/drawings/`, `assets/cards/`, other cards' `related` lists, and the `next` lists and trail steps or keywords in `_data/`. Squash-merge it with `gh api -X PUT repos/shinsukewrites/map-room/pulls/<n>/merge -f merge_method=squash`, then check the Pages run in `actions/runs` succeeds. Jim reads it in the weekly letter and can ask for any change.
+   - **Anything else waits for Jim**: layouts, includes other than drawings, CSS, JavaScript, `_config.yml`, the map's areas or positions, this file, the READMEs, or a change to how the site works. Put such changes in their own PR, never in a card PR, and leave it for Jim to merge.
+   - If a card PR can't be merged (build error, conflict), leave it open and say why in the PR.
 8. **Keep the Map Room curriculum up to date.** Tick off a topic once its hub and idea cards are done, add a line to its session log, and park open questions under To revisit. Add new topics and strands there when Jim raises them.
 
 ## Card fields (front matter in `_cards/`)
