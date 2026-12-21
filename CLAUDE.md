@@ -23,7 +23,7 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 
 ## Each run
 
-1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below). A hub card comes first for each new topic, then its idea cards, one per run.
+1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below), or, when the new card's number is a multiple of 3, the next school-core topic (see Route). A hub card comes first for each new topic, then its idea cards, one per run.
 2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug). Follow "How a card reads" below: a situation and question first, then the idea, then a checked origin and real case.
 3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look).
 4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
@@ -84,7 +84,9 @@ The academic layer: more depth, different positions, and sources. Use `##` headi
 
 ## Route
 
-Follow the Map Room curriculum, and keep it current. Thinking tools first (Logic and argument done; next: Probability and statistics, then Scientific method and evaluating evidence), then Psychology, Economics, History, Politics, Geopolitics. Language and literature is home ground, treated as deepening. Science, Engineering and technology (which includes IT) and Earth sciences are dropped in every few runs. Philosophy and ethics is an area of its own from 21 December 2026, and Philosophy basics lives there. Science stays one area for now, but Jim expects it to grow too big: suggest a split when it does. Two strands from 21 December 2026: Anthropology (Guns, Germs, and Steel fits as a Debated card) and AI's view of the world (often Speculative).
+Follow the Map Room curriculum, and keep it current. Thinking tools first (Logic and argument done; next: Probability and statistics, then Scientific method and evaluating evidence), then Psychology, Economics, History, Politics, Geopolitics. Language and literature is home ground, treated as deepening. Biology, Chemistry, Physics, Engineering and technology (which includes IT) and Geography and earth sciences are dropped in every few runs. Philosophy and ethics is an area of its own from 21 December 2026, and Philosophy basics lives there. Science was split into Biology, Chemistry and Physics on 21 December 2026, and Mathematics added as an area, for the school-core topics. Two strands from 21 December 2026: Anthropology and sociology (Guns, Germs, and Steel fits as a Debated card) and AI's view of the world (often Speculative).
+
+**School core** (from 21 December 2026). Jim wants the route to cover England's core school curriculum from Key Stage 2 to A level, with degree level later. The *School coverage* tab of the Map Room curriculum lists the gaps, 63 new topics with the level each starts at (KS2, KS3, GCSE, A level), and their order: lowest level first, rotating subjects. A card whose number is a multiple of 3 takes the next school-core topic: its hub first, then its idea cards. Tick the topic off in that tab as well as in its area.
 
 ## Local build
 
