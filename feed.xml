@@ -17,7 +17,7 @@ layout: null
   <p><em>{{ c.specimen }}</em>{% if c.question %} {{ c.question }}{% endif %}</p>
   <p><strong>{{ c.title }}</strong>: {{ c.definition }}</p>
   {%- if c.in_the_wild %}
-  <p>In the wild: {{ c.in_the_wild }}{% if c.in_the_wild_link %} (<a href="{{ c.in_the_wild_link }}">source</a>){% endif %}</p>
+  <p>In the wild: {{ c.in_the_wild }}{% if c.in_the_wild_link %} (<a href="{{ c.in_the_wild_link }}">find out more</a>){% endif %}</p>
   {%- endif %}
   <p><a href="{{ c.url | absolute_url }}">See the card</a> · <a href="{{ c.url | append: 'more/' | absolute_url }}">Read more on the back: depth, positions and sources</a></p>
   <p>Joins up with:</p>

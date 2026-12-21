@@ -21,8 +21,13 @@ counter: >-
   were true, and is it true? With if-then claims, only affirming the “if” or
   denying the “then” is safe.
 question: "Does the conclusion follow?"
+first_put_image: /assets/illustrations/logic-and-argument-first-put.webp
+first_put_image_alt: "A painted Greek colonnade at sunset, with papyrus scrolls and an oil lamp on a writing table"
 first_put: >-
   Aristotle’s Prior Analytics, around 350 BC, is the first known system of formal logic: the syllogism, with rules for which conclusions follow.
+first_put_link: https://en.wikisource.org/wiki/The_Works_of_Aristotle/Prior_Analytics
+in_the_wild_image: /assets/illustrations/logic-and-argument-in-the-wild.webp
+in_the_wild_image_alt: "A painted 1960s lab desk under a lamp, with four plain cards laid in a row: one dot, two dots, orange, plain"
 in_the_wild: >-
   In Peter Wason’s selection task (1966), people tested an if-then rule with four cards. Not even one in ten turned the right cards.
 in_the_wild_link: "https://en.wikipedia.org/wiki/Wason_selection_task"

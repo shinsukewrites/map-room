@@ -83,6 +83,8 @@ main { padding: 40px 0 72px; }
 .history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .history > div { background: var(--panel); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
 .history p { margin: 0; font-size: 15px; line-height: 1.5; }
+.history .find-out { font-weight: 600; white-space: nowrap; }
+.history .find-out::after { content: " →"; }
 .history .hist-text { display: flex; flex-direction: column; gap: 8px; }
 .history .hist-text[hidden], .history .sketch[hidden], .back-to-sketch[hidden], .history .hint[hidden] { display: none; }
 .history .sketch { display: block; width: 100%; background: var(--cream); border: 0; border-radius: 8px; padding: 6px 8px 8px; cursor: pointer; color: inherit; text-align: center; }
@@ -114,7 +116,23 @@ main { padding: 40px 0 72px; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .pair > div { display: flex; flex-direction: column; gap: 6px; }
 .pair p { margin: 0; font-size: 15px; line-height: 1.5; }
-.field-task { border: 2px solid var(--navy); border-radius: 12px; padding: 16px 20px; display: flex; gap: 18px; align-items: center; }
+.field-task { border: 2px solid var(--navy); border-radius: 12px; padding: 16px 20px; }
+.field-task .task-face { display: flex; gap: 18px; align-items: center; }
+.field-task .task-face[hidden], .task-notes[hidden], .task-flip[hidden] { display: none; }
+.task-flip, .task-back { align-self: flex-start; margin-top: 4px; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 2px solid var(--navy); border-radius: 8px; background: transparent; color: var(--navy); cursor: pointer; }
+.task-flip:hover, .task-flip:focus-visible, .task-back:hover, .task-back:focus-visible { background: var(--signal); }
+.task-notes { display: flex; flex-direction: column; gap: 8px; }
+.task-notes textarea { font: inherit; font-size: 16px; line-height: 1.45; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; }
+.task-notes textarea:focus { outline: 3px solid var(--signal); outline-offset: 1px; }
+.task-done { display: flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
+.task-done input { width: 20px; height: 20px; accent-color: var(--navy); }
+.task-saved { margin: 0; font-size: 13px; color: var(--muted); }
+.stamp .stamp-done { display: none; }
+.field-task.done .stamp { border-style: solid; border-color: var(--signal); background: var(--signal); color: var(--navy); }
+.field-task.done .stamp .stamp-todo { display: none; }
+.field-task.done .stamp .stamp-done { display: inline; }
+.field-task.turning { animation: hist-turn 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .field-task.turning { animation: none; } }
 .field-task .text { flex: 1; display: flex; flex-direction: column; gap: 6px; }
 .field-task .label { color: var(--navy); }
 .field-task p { margin: 0; font-size: 15px; line-height: 1.5; }
@@ -210,6 +228,25 @@ body.capture .card { width: 600px; }
 .tile h3 { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.15; }
 .tile h3 a { text-decoration: none; }
 .tile h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+/* All cards: one deck per topic, the hub card on top. */
+.decks { display: flex; flex-direction: column; gap: 28px; margin-top: 20px; }
+.deck { display: flex; flex-direction: column; gap: 14px; }
+.deck-top { max-width: 420px; margin: 0 14px 14px 0; box-shadow: 6px 6px 0 -1px var(--cream), 6px 6px 0 0 #C9C1AF, 12px 12px 0 -1px var(--cream), 12px 12px 0 0 #C9C1AF; }
+.deck.single .deck-top { box-shadow: 0 1px 2px rgba(0,0,0,0.06); margin: 0; }
+.deck:not(.thick) .deck-top { box-shadow: 6px 6px 0 -1px var(--cream), 6px 6px 0 0 #C9C1AF; }
+.tile-done { align-self: flex-start; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--signal); color: var(--navy); padding: 3px 8px; border-radius: 6px; transform: rotate(-3deg); }
+.map-key li[hidden] { display: none; }
+.deck-count { margin-top: 4px; color: var(--signal) !important; }
+.deck-spread summary { display: inline-block; cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 16px; padding: 8px 16px; border: 2px solid var(--navy); border-radius: 10px; background: var(--cream); color: var(--navy); list-style: none; }
+.deck-spread summary::-webkit-details-marker { display: none; }
+.deck-spread summary::after { content: " ↓"; }
+.deck-spread[open] summary::after { content: " ↑"; }
+.deck-spread summary:hover, .deck-spread summary:focus-visible { background: var(--signal); }
+.deck-spread .tiles { margin-top: 16px; }
+.deck-spread[open] .tile { animation: deal 0.35s ease-out both; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes deal { from { opacity: 0; transform: translate(-24px, -16px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .deck-spread[open] .tile { animation: none; } }
+
 .tile h3 a:hover { text-decoration: underline; }
 .tile-def { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
 .tile .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -244,7 +281,7 @@ body.capture .card { width: 600px; }
   .pair, .history { grid-template-columns: 1fr; }
   .card-band .situation { font-size: 20px; }
   .card > .step > .drawing { padding: 0 18px 16px; }
-  .field-task { flex-direction: column; align-items: flex-start; }
+  .field-task .task-face { flex-direction: column; align-items: flex-start; }
   .stamp { width: 72px; height: 72px; font-size: 10px; }
 }
 
@@ -299,6 +336,8 @@ body.capture .card { width: 600px; }
 .crumbs a { font-weight: 600; }
 
 /* ---------- Print: the whole front on one page ---------- */
+.print-back { display: none; }
+
 @media print {
   html { --s: 0.86; }
   html.print-a5 { --s: 0.6; }
@@ -327,7 +366,8 @@ body.capture .card { width: 600px; }
   .history .sketch { padding: 0; display: block !important; }
   .history .sketch img { aspect-ratio: auto; height: calc(var(--s) * 30mm); object-fit: cover; }
   .history .hist-text { display: block !important; }
-  .history .hint, .back-to-sketch { display: none !important; }
+  .history .hint, .back-to-sketch, .task-flip, .task-notes { display: none !important; }
+  .field-task .task-face { display: flex !important; }
   .history > div, .field-task { padding: calc(var(--s) * 4mm) calc(var(--s) * 5mm); }
   .pair p, .history p, .field-task p, .related li { font-size: calc(var(--s) * 11.5pt); }
   .label, .kind-tag, .badge, .card-band .meta, .card-foot .site { font-size: calc(var(--s) * 8.5pt); }
@@ -346,6 +386,35 @@ body.capture .card { width: 600px; }
   .back-body .card-foot { display: none; }
   .more p, .more li { font-size: 10.5pt; line-height: 1.5; }
   .more h2 { font-size: 14pt; break-after: avoid; }
+  /* Both sides: the back follows the front, on its own A4 page... */
+  html.print-both .print-back, html.print-twoup .print-back { display: block; }
+  html.print-both .print-back { break-before: page; }
+  html .print-back .more { padding: 0; border-radius: 0; background: #fff; }
+  html .print-back .more .back-band p.back-title { font-family: var(--display); font-weight: 700; font-size: 20pt; line-height: 1.1; margin: 2mm 0 0; color: #14213D; }
+  html.print-both .print-back .back-body { column-count: 2; column-gap: 7mm; }
+  html.print-both .print-back .kicker, html.print-both .print-back .standfirst { column-span: all; }
+  html.print-both .print-back .standfirst { font-size: 11.5pt; margin: 0 0 4mm; }
+  html.print-both .print-back .more p, html.print-both .print-back .more li { font-size: 9pt; line-height: 1.38; margin: 0 0 1.8mm; }
+  html.print-both .print-back .more h2 { font-size: 11pt; margin: 3.5mm 0 1.2mm; }
+  html .print-back .more table { width: 100%; break-inside: avoid; margin: 0 0 2mm; border-collapse: collapse; }
+  html .print-back .more th, html .print-back .more td { padding: 0.8mm 1.5mm 0.8mm 0; text-align: left; vertical-align: top; }
+  html.print-both .print-back .more th, html.print-both .print-back .more td { font-size: 8.5pt; }
+  html.print-twoup .print-back .more th, html.print-twoup .print-back .more td { font-size: 6pt; }
+  /* ...or both halves side by side on one A4 sheet, with a dashed line to cut or fold along. */
+  html.print-twoup .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; align-items: start; }
+  html.print-twoup .card-stage { padding-right: 5mm; }
+  html.print-twoup .print-back { border-left: 0.3mm dashed #8A8F9C; padding-left: 5mm; min-height: 192mm; }
+  html.print-twoup .print-back .back-band { padding-bottom: 2mm; }
+  html.print-twoup .print-back .back-band .meta { font-size: 6.5pt; }
+  html.print-twoup .print-back .more .back-band p.back-title { font-size: 13pt; }
+  html.print-twoup .print-back .back-body { padding-top: 2mm; }
+  html.print-twoup .print-back .standfirst { font-size: 8pt; margin: 0 0 2mm; }
+  html.print-twoup .print-back .kicker { margin: 0 0 1mm; font-size: 6pt; }
+  html.print-twoup .print-back .back-body { column-count: 2; column-gap: 4mm; }
+  html.print-twoup .print-back .kicker, html.print-twoup .print-back .standfirst { column-span: all; }
+  html.print-twoup .print-back .more p, html.print-twoup .print-back .more li { font-size: 6.5pt; line-height: 1.3; margin: 0 0 1.4mm; }
+  html.print-twoup .print-back .more h2 { font-size: 7.5pt; margin: 1.6mm 0 0.8mm; }
+  html.print-twoup .print-back .more ul, html.print-twoup .print-back .more ol { padding-left: 4mm; margin: 0 0 1.4mm; }
 }
 
 /* Route finder (home page) */

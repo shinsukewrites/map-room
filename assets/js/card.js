@@ -53,6 +53,47 @@
     back.addEventListener('click', function () { set(false, true); });
   });
 
+  // Field task: turn the box over to write notes and tick it done. Saved only in
+  // this browser (localStorage), under mapRoom.task.<slug>; the map reads it too.
+  var task = card.querySelector('.field-task');
+  var slug = card.getAttribute('data-slug');
+  var store = null;
+  try { store = window.localStorage; store.setItem('mapRoom.test', '1'); store.removeItem('mapRoom.test'); } catch (e) { store = null; }
+  if (task && slug && store && location.hash !== '#all') {
+    var key = 'mapRoom.task.' + slug;
+    var face = task.querySelector('.task-face');
+    var notes = task.querySelector('.task-notes');
+    var flip = task.querySelector('.task-flip');
+    var text = task.querySelector('#task-text');
+    var done = task.querySelector('#task-done');
+    var saved = {};
+    try { saved = JSON.parse(store.getItem(key)) || {}; } catch (e) { saved = {}; }
+    text.value = saved.notes || '';
+    done.checked = !!saved.done;
+    function mark() {
+      task.classList.toggle('done', done.checked);
+      flip.textContent = done.checked ? 'Done ✓ · your notes ↻' : (text.value ? 'Your notes ↻' : 'Notes and done ↻');
+    }
+    function save() {
+      if (!text.value && !done.checked) store.removeItem(key);
+      else store.setItem(key, JSON.stringify({ notes: text.value, done: done.checked, at: new Date().toISOString() }));
+      mark();
+    }
+    function turnTask(open) {
+      if (!still) { task.classList.remove('turning'); void task.offsetWidth; task.classList.add('turning'); }
+      face.hidden = open;
+      notes.hidden = !open;
+      flip.setAttribute('aria-expanded', String(open));
+      (open ? text : flip).focus();
+    }
+    flip.hidden = false;
+    mark();
+    text.addEventListener('input', save);
+    done.addEventListener('change', save);
+    flip.addEventListener('click', function () { turnTask(true); });
+    task.querySelector('.task-back').addEventListener('click', function () { turnTask(false); });
+  }
+
   // Read more turns the card over before going to the back.
   var turn = card.querySelector('[data-turn]');
   if (turn && !still) {
@@ -64,22 +105,51 @@
     });
   }
 
-  // Print: A4 or A5, with an ink saver option. Every step prints open.
+  // Print: the front on A4 or A5, or both sides (front and back) as two A4 pages
+  // or as two A5 panels side by side on one A4 sheet, to cut out and fold.
+  // The back is fetched from the read-more page when it is first needed.
   var tools = document.querySelector('.print-tools');
   if (tools) {
     tools.hidden = false;
     var page = document.createElement('style');
     document.head.appendChild(page);
     var before = shown;
+    var backBox = null;
+    function getBack() {
+      if (backBox) return Promise.resolve(backBox);
+      var link = card.querySelector('[data-turn]');
+      if (!link) return Promise.reject(new Error('no back'));
+      return fetch(link.href).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var back = doc.querySelector('.card-back');
+        if (!back) throw new Error('no back');
+        var h = back.querySelector('h1');
+        if (h) { var t = document.createElement('p'); t.className = 'back-title'; t.textContent = h.textContent; h.replaceWith(t); }
+        backBox = document.createElement('div');
+        backBox.className = 'print-back';
+        backBox.setAttribute('aria-hidden', 'true');
+        backBox.appendChild(document.importNode(back, true));
+        document.querySelector('.card-stage').after(backBox);
+        return backBox;
+      });
+    }
+    var sizes = { a4: 'A4 portrait', a5: 'A5 portrait', both: 'A4 portrait', twoup: 'A4 landscape' };
     tools.querySelectorAll('[data-print]').forEach(function (b) {
       b.addEventListener('click', function () {
         var size = b.getAttribute('data-print');
-        root.classList.toggle('print-a5', size === 'a5');
+        var both = size === 'both' || size === 'twoup';
+        root.classList.toggle('print-a5', size === 'a5' || size === 'twoup');
+        root.classList.toggle('print-both', size === 'both');
+        root.classList.toggle('print-twoup', size === 'twoup');
         root.classList.toggle('ink-saver', document.getElementById('ink-saver').checked);
-        page.textContent = '@page { size: ' + (size === 'a5' ? 'A5' : 'A4') + ' portrait; margin: 9mm; }';
+        page.textContent = '@page { size: ' + sizes[size] + '; margin: ' + (size === 'twoup' ? '8mm' : '9mm') + '; }';
         before = shown;
         show(steps.length);
-        window.print();
+        if (!both) { window.print(); return; }
+        getBack().then(function () { window.print(); }, function () {
+          root.classList.remove('print-both', 'print-twoup');
+          window.print();
+        });
       });
     });
     window.addEventListener('afterprint', function () { show(before); });
