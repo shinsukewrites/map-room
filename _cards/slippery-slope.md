@@ -19,6 +19,12 @@ why: >-
 counter: >-
   Ask for each link and how likely it is. Some slopes are real, because
   precedent does shift norms, so judge the chain, not the shape.
+question: "Do the links in the chain hold?"
+first_put: >-
+  The metaphor goes back at least to Cicero’s Laelius de Amicitia, where affairs “glide readily down the path of ruin” once they start.
+in_the_wild: >-
+  On 7 April 1954 President Eisenhower set out the “falling domino” principle: lose Indochina and its neighbours would fall in turn.
+in_the_wild_link: "https://en.wikipedia.org/wiki/Domino_theory"
 field_task: >-
   Find a slippery slope in a debate this week. Write out its links and put a
   rough percentage on each. What’s left at the bottom?

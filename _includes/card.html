@@ -4,63 +4,83 @@
 {%- assign conf = c.confidence | downcase -%}
 {%- if c.kind == 'hub' -%}{%- assign kind_name = 'Hub card' -%}{%- elsif c.kind == 'bridge' -%}{%- assign kind_name = 'Bridge card' -%}{%- else -%}{%- assign kind_name = 'Idea card' -%}{%- endif -%}
 <article class="card" id="card" aria-labelledby="card-name">
+  {%- comment -%} Step 1: the situation and a question. {%- endcomment %}
   <header class="card-band">
     <div class="meta">
       <span class="area">{{ c.area }}{% if hub and c.kind != 'hub' %} · {{ hub.title }}{% endif %}</span>
       <span>No. {{ num }}</span>
     </div>
-    <div class="drawing">{% include drawings/{{ c.drawing | default: c.slug }}.svg %}</div>
+    <span class="label">{{ c.specimen_label | default: 'The situation' }}</span>
+    <p class="situation">{{ c.specimen }}</p>
+    {% if c.question %}<p class="question">{{ c.question }}</p>{% endif %}
+    <button type="button" class="step-btn solid" data-next hidden>Show the answer <span aria-hidden="true">↓</span></button>
   </header>
-  <div class="card-body">
-    <div class="card-title">
-      <div class="badge-row">
-        <span class="kind-tag">{{ kind_name }}</span>
-        <span class="badge {{ conf }}" title="Confidence: {{ c.confidence }}">{{ c.confidence }}</span>
+
+  {%- comment -%} Step 2: the drawing and the idea in brief. {%- endcomment %}
+  <section class="step" data-step="1" aria-label="The idea">
+    <div class="drawing">{% include drawings/{{ c.drawing | default: c.slug }}.svg %}</div>
+    <div class="card-body">
+      <div class="card-title">
+        <div class="badge-row">
+          <span class="kind-tag">{{ kind_name }}</span>
+          <span class="badge {{ conf }}" title="Confidence: {{ c.confidence }}">{{ c.confidence }}</span>
+        </div>
+        <div class="name-row">
+          <h1 id="card-name">{{ c.title }}</h1>
+          {% if c.aka %}<span class="aka">{{ c.aka }}</span>{% endif %}
+        </div>
+        <p class="definition">{{ c.definition }}</p>
       </div>
-      <div class="name-row">
-        <h1 id="card-name">{{ c.title }}</h1>
-        {% if c.aka %}<span class="aka">{{ c.aka }}</span>{% endif %}
+      <div class="pair">
+        <div>
+          <span class="label">{{ c.why_label | default: 'Why it fails' }}</span>
+          <p>{{ c.why }}</p>
+        </div>
+        <div>
+          <span class="label">{{ c.counter_label | default: 'Counter-move' }}</span>
+          <p>{{ c.counter }}</p>
+        </div>
       </div>
-      <p class="definition">{{ c.definition }}</p>
+      <button type="button" class="step-btn outline" data-next hidden>{{ c.next_label | default: 'Where has it happened?' }} <span aria-hidden="true">↓</span></button>
     </div>
-    <div class="specimen">
-      <span class="label">{{ c.specimen_label | default: 'Specimen' }}</span>
-      <p>{{ c.specimen }}</p>
-    </div>
-    <div class="pair">
-      <div>
-        <span class="label">{{ c.why_label | default: 'Why it fails' }}</span>
-        <p>{{ c.why }}</p>
+  </section>
+
+  {%- comment -%} Step 3: where it came from, a real case, the field task and the links. {%- endcomment %}
+  <section class="step" data-step="2" aria-label="In the world">
+    <div class="card-body">
+      {% if c.first_put or c.in_the_wild %}
+      <div class="history">
+        {% if c.first_put %}<div>
+          <span class="label">First put</span>
+          <p>{{ c.first_put }}</p>
+        </div>{% endif %}
+        {% if c.in_the_wild %}<div>
+          <span class="label">In the wild</span>
+          <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a href="{{ c.in_the_wild_link }}">Source</a>{% endif %}</p>
+        </div>{% endif %}
       </div>
-      <div>
-        <span class="label">{{ c.counter_label | default: 'Counter-move' }}</span>
-        <p>{{ c.counter }}</p>
+      {% endif %}
+      <div class="field-task">
+        <div class="text">
+          <span class="label">Field task</span>
+          <p>{{ c.field_task }}</p>
+        </div>
+        <div class="stamp" aria-hidden="true">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</div>
       </div>
-    </div>
-    <div class="field-task">
-      <div class="text">
-        <span class="label">Field task</span>
-        <p>{{ c.field_task }}</p>
+      <div class="related">
+        <span class="label">Joins up with</span>
+        <ul>
+        {%- for r in c.related %}
+          {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
+          <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>{% else %}<span class="soon">{{ r.topic }}</span>{% if r.area %} <span class="how">({{ r.area }}, on the route)</span>{% endif %}{% endif %} <span class="how">· {{ r.how }}</span></li>
+          {%- assign rc = nil %}
+        {%- endfor %}
+        </ul>
       </div>
-      <div class="stamp" aria-hidden="true">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</div>
+      <footer class="card-foot" data-more="{{ c.url | append: 'more/' | absolute_url }}">
+        <span class="site">The Map Room</span>
+        <a class="turn" href="{{ c.url | append: 'more/' | relative_url }}" data-turn>Read more: turn the card over <span aria-hidden="true">↻</span></a>
+      </footer>
     </div>
-    <div class="related">
-      <span class="label">Joins up with</span>
-      <ul>
-      {%- for r in c.related %}
-        {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
-        <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>{% else %}<span class="soon">{{ r.topic }}</span>{% if r.area %} <span class="how">({{ r.area }}, on the route)</span>{% endif %}{% endif %} <span class="how">· {{ r.how }}</span></li>
-        {%- assign rc = nil %}
-      {%- endfor %}
-      </ul>
-    </div>
-    <div class="script">
-      <span class="label">In 30 seconds</span>
-      <p>{{ c.script }}</p>
-    </div>
-    <footer class="card-foot">
-      <span class="site">The Map Room</span>
-      <a href="{{ c.url | append: 'more/' | relative_url }}">Read more →</a>
-    </footer>
-  </div>
+  </section>
 </article>

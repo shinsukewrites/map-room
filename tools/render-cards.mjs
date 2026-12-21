@@ -26,7 +26,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
 let slugs = process.argv.slice(2);
-if (!slugs.length) slugs = (await readdir(join(root, '_cards'))).filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, ''));
+if (!slugs.length) slugs = (await readdir(join(root, '_cards'))).filter(f => f.endsWith('.md') && f !== 'README.md').map(f => f.replace(/\.md$/, ''));
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME || '/usr/bin/google-chrome',
@@ -37,7 +37,7 @@ await page.setViewport({ width: 700, height: 1400, deviceScaleFactor: 2 });
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await mkdir(join(root, 'assets/cards'), { recursive: true });
 for (const slug of slugs) {
-  await page.goto(`http://127.0.0.1:${port}${base}/cards/${slug}/`, { waitUntil: 'networkidle0' });
+  await page.goto(`http://127.0.0.1:${port}${base}/cards/${slug}/#all`, { waitUntil: 'networkidle0' });
   await page.evaluateHandle('document.fonts.ready');
   // A ground-coloured margin round the card, as in the mock-up.
   await page.addStyleTag({ content: '.card-stage{padding:24px;background:#DCD6C8;width:648px;margin:0 auto}' });
