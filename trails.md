@@ -1,13 +1,26 @@
 ---
-title: The route
-description: The study route behind The Map Room, from thinking tools onwards.
-permalink: /route/
+title: Trails
+description: The main study route through The Map Room, and suggested trails across it.
+permalink: /trails/
+redirect_from: /route/
 ---
 <div class="wrap narrow prose" markdown="1">
 
-# The route
+# Trails
 
-The cards follow a self-study route through ten areas and about 170 starter topics. It's a default, not a rule: topics from work, life and reading jump the queue whenever they come up.
+There's no one right way across the map. Below are some suggested trails, then the main study route the cards are written in.
+
+</div>
+<div class="wrap">
+<ul class="trails">
+{% for t in site.data.trails %}{% include trail.html trail=t %}{% endfor %}
+</ul>
+</div>
+<div class="wrap narrow prose" markdown="1">
+
+## The main route
+
+The cards are written along a self-study route through eleven areas and about 180 starter topics. It's a default, not a rule: topics from work, life and reading jump the queue whenever they come up.
 
 <ol class="route">
 <li><strong>Thinking tools.</strong> Logic, probability and evaluating evidence come first, because every later area makes claims that need weighing. <span class="now">Now</span></li>
@@ -17,10 +30,12 @@ The cards follow a self-study route through ten areas and about 170 starter topi
 <li><strong>Politics and government.</strong> Ideologies, institutions and electoral systems, compared across countries.</li>
 <li><strong>Geopolitics and international relations.</strong> This draws on every area before it.</li>
 <li><strong>Language and literature.</strong> Treated as deepening: pragmatics, psycholinguistics, rhetoric.</li>
-<li><strong>Science, information technology and earth sciences.</strong> One topic every few sessions, dropped in along the way.</li>
+<li><strong>Science, engineering and technology, and earth sciences.</strong> One topic every few sessions, dropped in along the way.</li>
 </ol>
 
-## Two newer strands
+## Newer areas and strands
+
+- **Philosophy and ethics.** Philosophy basics, moral theories, applied ethics, justice, and the ethics of AI. It links to rights in politics, fairness in economics and the AI strand.
 
 - **Anthropology.** Culture, kinship, human origins, and how geography and resources shape cultures. This links the earth sciences to everything else.
 - **AI's view of the world.** How AI sees the world, acts in it and changes it, linked to philosophy of mind and the hard problem of consciousness. Many of these cards will carry the Speculative badge.

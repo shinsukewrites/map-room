@@ -25,6 +25,7 @@ defaults:
 
 plugins:
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 exclude:
   - CLAUDE.md
@@ -38,6 +39,7 @@ exclude:
   - _cards/README.md
   - _more/README.md
   - _includes/drawings/README.md
+  - _data/README.md
   - vendor
 
 theme: null

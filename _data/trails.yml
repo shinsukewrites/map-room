@@ -1,0 +1,49 @@
+# Suggested trails across the map. Each step is a written card (`card: slug`)
+# or a topic still to come (`topic:` and `area:`). Add trails as links appear.
+- id: start-here
+  title: Start here
+  blurb: How arguments go wrong, in the order you'll meet them in any debate.
+  steps:
+    - card: logic-and-argument
+    - card: straw-man
+    - card: ad-hominem
+    - card: false-dilemma
+    - topic: Rhetoric and persuasion
+      area: Language and literature
+- id: why-we-fall-for-it
+  title: Why we fall for it
+  blurb: From bad evidence to the minds that find it convincing.
+  steps:
+    - card: anecdotal-evidence
+    - card: bandwagon
+    - topic: Cognitive biases
+      area: Psychology
+    - topic: Social proof and peer pressure
+      area: Psychology
+    - topic: Decision making
+      area: Psychology
+- id: arguments-to-escalation
+  title: From arguments to escalation
+  blurb: How a chain of maybes becomes a theory of deterrence.
+  steps:
+    - card: slippery-slope
+    - topic: Probability and statistics
+      area: Thinking tools
+    - topic: Game theory
+      area: Economics
+    - topic: Nuclear deterrence
+      area: Geopolitics
+    - topic: The security dilemma
+      area: Geopolitics
+- id: minds-human-and-machine
+  title: Minds, human and machine
+  blurb: A trail still in potential. It opens as the psychology and AI cards arrive.
+  steps:
+    - topic: Consciousness and automatic processes
+      area: Psychology
+    - topic: Neuroscience
+      area: Science
+    - topic: Artificial intelligence
+      area: Engineering and technology
+    - topic: AI's view of the world
+      area: AI's view of the world

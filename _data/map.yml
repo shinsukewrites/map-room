@@ -1,0 +1,124 @@
+# The home-page map. Positions are in a 1200 x 760 box.
+# areas: each area of the route. `names` are the area labels cards use (in `area:` and in related `area:`).
+# `next`: upcoming topics shown as rings on the map, so links can point at them before they're written.
+#   When a run writes a topic's hub card, take that topic out of `next`.
+# Hubs are placed automatically in the area's slots, in card-number order, followed by `next` topics.
+areas:
+  - id: thinking-tools
+    title: Thinking tools
+    names: [Thinking tools]
+    x: 250
+    y: 350
+    route: 1
+    next: [Probability and statistics, Scientific method and evaluating evidence]
+  - id: psychology
+    title: Psychology
+    names: [Psychology]
+    x: 640
+    y: 250
+    route: 2
+  - id: economics
+    title: Economics
+    names: [Economics]
+    x: 900
+    y: 150
+    route: 3
+  - id: history
+    title: History
+    names: [History]
+    x: 1080
+    y: 320
+    route: 4
+  - id: politics
+    title: Politics
+    names: [Politics]
+    x: 860
+    y: 440
+    route: 5
+  - id: geopolitics
+    title: Geopolitics
+    names: [Geopolitics]
+    x: 1090
+    y: 570
+    route: 6
+  - id: language
+    title: Language and literature
+    names: [Language, Language and literature]
+    x: 130
+    y: 690
+    strand: home ground, for deepening
+  - id: science
+    title: Science
+    names: [Science]
+    x: 560
+    y: 80
+    strand: dropped in along the way
+  - id: engineering
+    title: Engineering and technology
+    names: [Engineering and technology, Information technology, IT, Engineering]
+    x: 430
+    y: 690
+    strand: dropped in along the way
+  - id: philosophy
+    title: Philosophy and ethics
+    names: [Philosophy and ethics, Philosophy, Ethics]
+    x: 760
+    y: 330
+    strand: new area
+    next: [Philosophy basics]
+  - id: earth
+    title: Earth sciences
+    names: [Earth sciences]
+    x: 720
+    y: 700
+    strand: dropped in along the way
+  - id: ai
+    title: AI's view of the world
+    names: [AI's view of the world, AI]
+    x: 600
+    y: 530
+    strand: new strand
+  - id: anthropology
+    title: Anthropology
+    names: [Anthropology]
+    x: 960
+    y: 690
+    strand: new strand
+
+# Strands that feed an area, drawn as links in potential.
+feeds:
+  - [language, thinking-tools, rhetoric meets the fallacies]
+  - [ai, psychology, minds, human and machine]
+  - [engineering, ai, how machines learn]
+  - [philosophy, ai, minds and moral status]
+  - [philosophy, politics, rights and justice]
+  - [earth, anthropology, place shapes cultures]
+  - [anthropology, history, origins and kinship]
+  - [science, psychology, the brain behind the mind]
+  - [earth, geopolitics, resources and borders]
+
+# Where hubs sit, relative to their area's centre.
+hub_slots:
+  - [0, 0]
+  - [215, 100]
+  - [30, 225]
+  - [180, -150]
+  - [-170, -170]
+  - [-170, 190]
+  - [10, -230]
+  - [240, 250]
+
+# Where idea cards sit round their hub, clockwise from the top. The bottom is left clear for the hub's name.
+card_slots:
+  - [0, -95]
+  - [67, -67]
+  - [95, 0]
+  - [73, 61]
+  - [-73, 61]
+  - [-95, 0]
+  - [-67, -67]
+  - [40, -86]
+  - [-40, -86]
+  - [89, -32]
+  - [-89, -32]
+  - [89, 32]

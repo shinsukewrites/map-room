@@ -1,0 +1,35 @@
+---
+title: All cards
+description: Every card in The Map Room, grouped by area and topic.
+---
+{%- assign hubs = site.cards | where: 'kind', 'hub' | sort: 'number' -%}
+<div class="wrap">
+  <section class="hero">
+    <h1>All cards</h1>
+    <p>Every card so far, grouped by area and topic. For the bigger picture, see <a href="{{ '/' | relative_url }}">the map</a>.</p>
+  </section>
+  {% assign areas = site.cards | sort: 'number' | map: 'area' | uniq %}
+  {% for area in areas %}
+  <h2 class="section-title">{{ area }}</h2>
+    {% for hub in hubs %}{% if hub.area == area %}
+    {%- assign kids = site.cards | where: 'hub', hub.slug | sort: 'number' -%}
+    <section class="hub-block" aria-label="{{ hub.title }}">
+      <p class="section-note">{{ kids.size }} idea card{% if kids.size != 1 %}s{% endif %} under the {{ hub.title }} hub.</p>
+      <ul class="tiles">
+        <li class="tile hub">
+          <div class="top"><span class="label">No. {{ hub.number | prepend: '00' | slice: -3, 3 }} · Hub</span><span class="label"><span class="dot {{ hub.confidence | downcase }}"></span> {{ hub.confidence }}</span></div>
+          <h3><a href="{{ hub.url | relative_url }}">{{ hub.title }}</a></h3>
+          <p class="tile-def">{{ hub.definition }}</p>
+        </li>
+        {% for c in kids %}
+        <li class="tile">
+          <div class="top"><span class="label">No. {{ c.number | prepend: '00' | slice: -3, 3 }}</span><span class="label"><span class="dot {{ c.confidence | downcase }}"></span> {{ c.confidence }}</span></div>
+          <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
+          <p class="tile-def">{{ c.definition }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}{% endfor %}
+  {% endfor %}
+</div>

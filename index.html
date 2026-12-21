@@ -1,54 +1,32 @@
 ---
 title: The Map Room
-description: One idea card a day from a self-study route. The links between topics are the point.
+description: A map of knowledge, one card at a time. Start anywhere and follow the links.
 ---
-{%- assign by_date = site.cards | sort: 'date' | reverse -%}
-{%- assign latest = by_date | first -%}
-{%- assign hubs = site.cards | where: 'kind', 'hub' | sort: 'number' -%}
+{%- assign latest = site.cards | sort: 'date' | last -%}
 <div class="wrap">
-  <section class="hero">
+  <section class="map-intro">
     <h1>The Map Room</h1>
-    <p>A map of knowledge, one card at a time. Each card is a doorway, not a degree: enough to know where an idea sits and how it joins up with the rest.</p>
-    <p>The links between topics are the point. Every card says what it connects to, and why.</p>
+    <p>A map of knowledge, one card at a time. Start anywhere: pick a card on the map, or follow a trail below. The links are the point.</p>
   </section>
+
+  {% include map.html %}
+  <ul class="map-key" aria-label="Map key">
+    <li><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="#F5A23A" stroke-width="3.5" stroke-linecap="round"/></svg>The main study route</li>
+    <li><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="#14213D" stroke-width="2"/></svg>A link between written cards</li>
+    <li><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="#14213D" stroke-width="2" stroke-dasharray="5 5"/></svg>A link in potential, to a topic still to come</li>
+    <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#F7F3EA" stroke="#14213D" stroke-width="2"/></svg>A card (orange: Debated)</li>
+    <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="#14213D" stroke-width="2" stroke-dasharray="3 3"/></svg>A topic coming next</li>
+  </ul>
+  <p class="map-hint">Hover over a line to see what it links. On a phone, the map scrolls sideways.</p>
+
+  <h2 class="section-title">Suggested trails</h2>
+  <p class="section-note">Ways across the map. Dashed steps are still to come, and open up as cards arrive.</p>
+  <ul class="trails">
+    {% for t in site.data.trails %}{% include trail.html trail=t %}{% endfor %}
+  </ul>
 
   {% if latest %}
-  <section aria-labelledby="latest-h">
-    <div class="latest">
-      <div class="blurb">
-        <span class="label" id="latest-h">Latest card · No. {{ latest.number | prepend: '00' | slice: -3, 3 }}</span>
-        <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-        <p>{{ latest.definition }}</p>
-        <p class="script-line">{{ latest.script }}</p>
-        <p><a href="{{ latest.url | relative_url }}">See the card</a> · <a href="{{ latest.url | append: 'more/' | relative_url }}">Read more</a></p>
-      </div>
-      <a class="card-link" href="{{ latest.url | relative_url }}" aria-hidden="true" tabindex="-1"><img src="{{ '/assets/cards/' | append: latest.slug | append: '.png' | relative_url }}" alt="" width="648" loading="lazy"></a>
-    </div>
-  </section>
+  <h2 class="section-title">Latest card</h2>
+  <p class="section-note"><a href="{{ latest.url | relative_url }}"><strong>{{ latest.title }}</strong></a>: {{ latest.definition }} <a href="{{ '/cards/' | relative_url }}">All cards →</a></p>
   {% endif %}
-
-  {% assign areas = site.cards | sort: 'number' | map: 'area' | uniq %}
-  {% for area in areas %}
-  <h2 class="section-title">{{ area }}</h2>
-    {% for hub in hubs %}{% if hub.area == area %}
-    {%- assign kids = site.cards | where: 'hub', hub.slug | sort: 'number' -%}
-    <section class="hub-block" aria-label="{{ hub.title }}">
-      <p class="section-note">{{ kids.size }} idea card{% if kids.size != 1 %}s{% endif %} under the {{ hub.title }} hub.</p>
-      <ul class="tiles">
-        <li class="tile hub">
-          <div class="top"><span class="label">No. {{ hub.number | prepend: '00' | slice: -3, 3 }} · Hub</span><span class="label"><span class="dot {{ hub.confidence | downcase }}"></span> {{ hub.confidence }}</span></div>
-          <h3><a href="{{ hub.url | relative_url }}">{{ hub.title }}</a></h3>
-          <p class="tile-def">{{ hub.definition }}</p>
-        </li>
-        {% for c in kids %}
-        <li class="tile">
-          <div class="top"><span class="label">No. {{ c.number | prepend: '00' | slice: -3, 3 }}</span><span class="label"><span class="dot {{ c.confidence | downcase }}"></span> {{ c.confidence }}</span></div>
-          <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
-          <p class="tile-def">{{ c.definition }}</p>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}{% endfor %}
-  {% endfor %}
 </div>

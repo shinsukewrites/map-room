@@ -3,7 +3,16 @@ layout: default
 ---
 {%- assign ordered = site.cards | sort: 'number' -%}
 {%- for x in ordered -%}{%- if x.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign hubc = site.cards | where: 'slug', page.hub | first -%}
 <div class="wrap">
+  <nav class="crumbs" aria-label="You are here">
+    <ol>
+      <li><a href="{{ '/' | relative_url }}">Map</a></li>
+      <li>{{ page.area }}</li>
+      {% if hubc %}<li><a href="{{ hubc.url | relative_url }}">{{ hubc.title }}</a></li>{% endif %}
+      <li aria-current="page">{{ page.title }}</li>
+    </ol>
+  </nav>
   <div class="card-stage">
     {% include card.html card=page %}
   </div>
