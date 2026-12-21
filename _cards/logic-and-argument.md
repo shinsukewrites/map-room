@@ -8,19 +8,24 @@ confidence: Established
 definition: >-
   The rules for telling a good argument from a bad one: does the conclusion
   follow, and are the starting points true?
-specimen_label: Specimen
 specimen: >-
   “If it’s raining, the pitch is wet. The pitch is wet. So it’s raining.”
 why_label: Why it matters
 why: >-
   Valid means the conclusion follows from the premises. Sound means it’s valid
-  and the premises are true. The specimen fails the first test: the sprinklers
+  and the premises are true. The situation fails the first test: the sprinklers
   might be on.
 counter_label: How to use it
 counter: >-
   Ask two questions of any argument: would the conclusion follow if all this
   were true, and is it true? With if-then claims, only affirming the “if” or
   denying the “then” is safe.
+question: "Does the conclusion follow?"
+first_put: >-
+  Aristotle’s Prior Analytics, around 350 BC, is the first known system of formal logic: the syllogism, with rules for which conclusions follow.
+in_the_wild: >-
+  In Peter Wason’s selection task (1966), people tested an if-then rule with four cards. Not even one in ten turned the right cards.
+in_the_wild_link: "https://en.wikipedia.org/wiki/Wason_selection_task"
 field_task: >-
   Find one if-then argument in the news this week. Is it affirming the “if”,
   denying the “then”, or one of the two traps?

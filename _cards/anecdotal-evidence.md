@@ -18,6 +18,12 @@ why: >-
 counter: >-
   Ask how many cases there are, and which ones you’re not hearing about. A
   story can raise a question; only counting can answer it.
+question: "Does Grandad’s story settle it?"
+first_put: >-
+  Cicero tells of Diagoras of Melos, shown pictures of sailors saved by their vows. His reply: where are the pictures of those who drowned?
+in_the_wild: >-
+  Andrew Wakefield’s 1998 Lancet paper on 12 children was used to link the MMR jab to autism. It was found to be fraudulent and retracted in 2010.
+in_the_wild_link: "https://en.wikipedia.org/wiki/Lancet_MMR_autism_fraud"
 field_task: >-
   Next time an advert leans on one customer’s story, ask what the missing
   customers would say. Then catch one anecdote you’ve used yourself.

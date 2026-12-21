@@ -24,7 +24,7 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 ## Each run
 
 1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below). A hub card comes first for each new topic, then its idea cards, one per run.
-2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug).
+2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug). Follow "How a card reads" below: a situation and question first, then the idea, then a checked origin and real case.
 3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look).
 4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
 5. **Update the map and trails.** The home page is a map built from `_data/map.yml` and the cards themselves, so a new card appears on it by itself. When a run writes a topic's hub card, take that topic out of its area's `next` list and put the following topic or two in. Trail steps and related topics written as `topic:` turn into links by themselves once a card with exactly that title exists, so keep titles matching the curriculum's topic names. Add or extend a trail when a run finds a good path across areas. Card `area` values must match an area `title` in `_data/map.yml`; related `area` values must match one of its `names`.
@@ -45,15 +45,30 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 | `confidence` | `Established`, `Debated` or `Speculative` |
 | `aka` | Optional: other name or Latin |
 | `definition` | One line |
-| `specimen` | A real-feeling example (`specimen_label` to rename) |
+| `specimen` | The situation: a short, real-feeling exchange or claim, shown first in the navy band. `<br>` between speakers. (`specimen_label` renames the label, default "The situation") |
+| `question` | One short question under the situation that sets the puzzle, e.g. "What has B done to A’s argument?" |
 | `why`, `why_label` | Why it works or fails. Default label "Why it fails"; hubs use "Why it matters" |
 | `counter`, `counter_label` | The counter-move or what to do with it. Hubs use "How to use it" |
+| `first_put` | Where the idea was first named or set out, and by whom, in one or two sentences. Say "first named" or "goes back at least to" honestly; leave the field out rather than guess |
+| `in_the_wild` | One real, checkable case of the idea at work (a dated event, study or law), in one or two sentences. Never invented. If no case can be checked, leave it out and add the card to To revisit |
+| `in_the_wild_link` | A link to a reliable page about that case (shown as "Source") |
+| `next_label` | Optional: the button under the idea; default "Where has it happened?" |
 | `field_task` | Something to think about, watch, read or spot |
 | `stamp` | Optional: three short words for the stamp, `<br>` between |
 | `related` | 2 to 4 items, each with a few words in `how` |
-| `script` | A 30-second spoken line, for possible videos |
+| `script` | A 30-second spoken line for the video: the situation, the question, then the idea in brief |
 
-Keep the front of each card short enough to fit the mock-up: the rendered PNG should stay under about 1,400 px tall at 1x.
+## How a card reads
+
+The front opens in three steps, one tap or scroll at a time:
+
+1. **The situation** (navy band): `specimen` and `question`. Nothing gives the answer away.
+2. **The idea**: the drawing, name, definition, why it fails and the counter-move.
+3. **In the world**: `first_put`, `in_the_wild`, the field task, then Joins up with.
+
+"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has a Print button: the whole front fits one A4 side in two columns (A5 and an ink saver too). The feed picture shows all three steps open.
+
+Keep the front short enough that the rendered PNG stays under about 1,500 px tall at 1x and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link.
 
 ## Read-more pages (`_more/`)
 
@@ -92,4 +107,6 @@ If a pull request has a card Jim made by hand, check it against this file, fix s
 ## Later
 
 - giscus comments (GitHub Discussions).
-- Short videos with a voiceover, using each card's script line.
+- Short videos that follow the front: the situation acted and voiced, the question, then a voice reading the idea over the drawing as it animates; later a portrait of the thinker (public domain or openly licensed only) and the real case. A real human voice, not a fully automated one.
+- Levels (GCSE, A level, degree) switched from the map, as optional extra fields per card.
+- No generated images on cards: the diagram drawings do the job (Jim's call, 21 December 2026).

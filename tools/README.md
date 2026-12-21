@@ -6,7 +6,11 @@ You need Ruby. In this folder, run once: `bundle config set --local path vendor/
 
 **Make the card pictures for the feed**
 
-You need Node and Google Chrome. Build the site first (`bundle exec jekyll build`), run `npm install` once, then `node tools/render-cards.mjs straw-man` for one card, or with no name for all of them. The pictures go in `assets/cards/`.
+You need Node and Google Chrome. Build the site first (`bundle exec jekyll build`), run `npm install` once, then `node tools/render-cards.mjs straw-man` for one card, or with no name for all of them. The pictures go in `assets/cards/`, with all three steps of the front open. Point it at Chrome with `CHROME=/path/to/chrome` if it isn't in the usual place.
+
+**Printing a card**
+
+Each card page has Print buttons under the card: A4 puts the whole front on one side in two columns, A5 is smaller for a revision pack, and Ink saver drops the navy band. The styles are at the end of `assets/css/site.css`; the buttons and the step-by-step front are in `assets/js/card.js`.
 
 **Publishing**
 
