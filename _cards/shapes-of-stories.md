@@ -30,12 +30,11 @@ field_task: >-
   Watch Vonnegut’s shapes talk. Then draw the fortune line of a fairy tale, a recent film and your own story. Which shape fits? Where does yours refuse?
 stamp: FALL<br>THEN<br>RISE
 related:
+  - card: story-shape
+    how: the same picture with several strands, showing texture, not fortune
   - topic: Story structure
     area: Language and literature
     how: the wider topic, from Freytag’s pyramid to acts
-  - topic: Data science
-    area: Engineering and technology
-    how: how a machine reads mood from words, and what it misses
   - topic: Scientific method and evaluating evidence
     area: Thinking tools
     how: the method can make the pattern

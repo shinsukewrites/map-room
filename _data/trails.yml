@@ -57,9 +57,10 @@
 - id: how-stories-work
   title: How stories work
   blurb: From a line on a napkin to what a computer can and can't see in a thousand novels.
-  keywords: [story, stories, plot, narrative, novel, novels, fiction, film, films, writing, creative writing, storytelling, Vonnegut, literature, English, sentiment, data]
+  keywords: [story, stories, plot, pace, pacing, spectrogram, distant reading, narrative, novel, novels, fiction, film, films, writing, creative writing, storytelling, Vonnegut, literature, English, sentiment, data]
   steps:
     - card: shapes-of-stories
+    - card: story-shape
     - topic: Story structure
       area: Language and literature
     - topic: Myths and legends
