@@ -13,10 +13,12 @@ definition: >-
 specimen: >-
   A writer’s novel feels slow in the middle, and she can’t say why.<br>A friend glances at a one-page picture of the book: “Look. Two hundred pages, no dialogue, nothing happening now. It’s all memory.”
 question: "What can the picture show that rereading can’t?"
+why_label: Where it helps and misleads
 why: >-
   Readers feel pace and proportion but can’t hold a whole book in mind. A
   picture gives the whole span in one look. It fails when a judged layer, like
   mood, passes for a measurement, or one reading passes for the reading.
+counter_label: Use it
 counter: >-
   Keep counted layers (sentence length, speech) apart from judged ones (what a
   passage is doing, tension). Sign and date each reading, and ask what a shape
@@ -33,6 +35,7 @@ in_the_wild: >-
   picture it showed that nearly everyone tied to both Claudius and Hamlet
   ends up dead.
 in_the_wild_link: https://newleftreview.org/issues/ii68/articles/franco-moretti-network-theory-plot-analysis
+next_label: Where has it been used?
 field_task: >-
   Take a short story you love. Mark each paragraph A, D, T, S or B (action,
   dialogue, thought, setting, backstory) and give it a 0–10 temperature. Shade

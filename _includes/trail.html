@@ -9,7 +9,7 @@
     {%- if sc %}
     <li><a href="{{ sc.url | relative_url }}">{{ sc.title }}</a><span class="area-tag">{{ sc.area }}</span></li>
     {%- else %}
-    <li class="coming">{{ s.topic | default: s.card }}<span class="area-tag">{{ s.area }} · coming</span></li>
+    <li class="coming">{{ s.topic | default: s.card }}<span class="area-tag">{{ s.area }} · planned</span></li>
     {%- endif -%}
   {%- endfor %}
   </ol>

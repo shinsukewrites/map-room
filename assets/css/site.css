@@ -291,10 +291,10 @@ body.capture .card { width: 600px; }
 .map-intro p { font-size: 18px; color: var(--ink-soft); margin: 0; }
 .map-scroll { overflow-x: auto; border-radius: 18px; -webkit-overflow-scrolling: touch; }
 .map-svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
-.map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.75; }
+.map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.95; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
 .map-svg .area-label.live { fill: #F5A23A; fill-opacity: 1; font-size: 15px; }
-.map-svg .area-note { font-family: var(--mono); font-size: 11px; fill: #F7F3EA; fill-opacity: 0.5; }
-.map-svg .ghost-label { font-size: 13px; fill: #F7F3EA; fill-opacity: 0.7; font-style: italic; }
+.map-svg .area-note { font-family: var(--mono); font-size: 12px; fill: #F7F3EA; fill-opacity: 0.85; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
+.map-svg .ghost-label { font-size: 13px; fill: #F7F3EA; fill-opacity: 0.95; font-style: italic; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
 .map-svg .hub-label { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
 .map-svg .hub-num { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: #14213D; }
 .map-svg .card-label { font-size: 14px; font-weight: 500; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 4px; }
@@ -308,10 +308,10 @@ body.capture .card { width: 600px; }
 .map-svg .hub-node:hover circle, .map-svg .hub-node:focus circle { fill: #F5A23A; }
 .map-svg a:focus { outline: none; }
 .map-svg a:focus-visible circle { stroke: #F5A23A; stroke-width: 4; }
-.map-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); }
+.map-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--ink-soft); }
 .map-key li { display: flex; align-items: center; gap: 8px; }
 .map-key svg { flex-shrink: 0; }
-.map-hint { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.map-hint { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
 
 /* Trails */
 .trails { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
@@ -323,7 +323,7 @@ body.capture .card { width: 600px; }
 .trail li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--navy); }
 .trail li::after { content: ""; position: absolute; left: 5px; top: 21px; bottom: -6px; border-left: 2px solid var(--navy); }
 .trail li:last-child::after { display: none; }
-.trail li.coming::before { background: transparent; border: 2px dashed var(--muted); width: 8px; height: 8px; }
+.trail li.coming::before { background: transparent; border: 2px dashed var(--muted); }
 .trail li.coming::after { border-left-style: dashed; border-left-color: var(--muted); }
 .trail li.coming { color: var(--muted); }
 .trail li a { font-weight: 600; }

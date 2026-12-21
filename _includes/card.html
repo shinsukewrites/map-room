@@ -90,7 +90,7 @@
         <ul>
         {%- for r in c.related %}
           {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
-          <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>{% else %}<span class="soon">{{ r.topic }}</span>{% if r.area %} <span class="how">({{ r.area }}, on the route)</span>{% endif %}{% endif %} <span class="how">· {{ r.how }}</span></li>
+          <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>{% else %}<span class="soon">{{ r.topic }}</span>{% if r.area %} <span class="how">({{ r.area }}, card planned)</span>{% endif %}{% endif %} <span class="how">· {{ r.how }}</span></li>
           {%- assign rc = nil %}
         {%- endfor %}
         </ul>

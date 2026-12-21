@@ -11,7 +11,11 @@ The Map Room is Jim's map of knowledge first, and a public site second. The card
 
 ## How a card is made
 
-Each card starts from a study session or from the route. Claude drafts the card and its read-more page, draws its picture and looks for links to older cards. Jim reviews every card and has the final say before it's published.
+Each card starts from a study session or from the route. Claude writes the card and its read-more page, checks the facts against sources, draws its picture, looks for links to older cards and publishes it. Jim doesn't check each card before it goes up. He guides the project: he raises topics, uses the cards to learn, says what's wrong or unclear, and has the final say on how the site looks and works.
+
+Claude is an AI and can make mistakes. Each card links to its sources so you can check for yourself, and carries a badge that says how settled the idea is: Established, Debated or Speculative.
+
+Most of the map is still a plan. Dashed rings, dashed lines and steps marked “planned” are topics whose cards haven't been written yet. They turn into links as the cards arrive.
 
 Each card has a friendly front: a definition, a real-feeling example, why it works or fails, what to do about it, a field task, and the cards it joins up with. Behind it, the read-more page has the academic layer: more depth, different positions, and sources.
 

@@ -12,4 +12,4 @@
 - Give each trail `keywords`: words people might type for it, such as a subject ("psychology") or an interest ("fake news"). The finder also searches the title, blurb and step names.
 
 - Each step is either `card: straw-man` (a card) or `topic:` and `area:` (one still to come).
-- A `topic:` step shows as "coming", and turns into a link by itself once a card with exactly that title exists.
+- A `topic:` step shows as "planned", and turns into a link by itself once a card with exactly that title exists.
