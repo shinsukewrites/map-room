@@ -10,6 +10,8 @@ redirect_from: /route/
 
 There's no one right way across the map. Below are some suggested trails, then the main study route the cards are written in.
 
+Steps with a solid dot are written cards you can open. Steps with a dashed dot, marked “planned”, are topics whose cards haven't been written yet.
+
 </div>
 <div class="wrap">
 <ul class="trails">

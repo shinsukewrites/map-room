@@ -51,8 +51,8 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 | `definition` | One line |
 | `specimen` | The situation: a short, real-feeling exchange or claim, shown first in the navy band. `<br>` between speakers. (`specimen_label` renames the label, default "The situation") |
 | `question` | One short question under the situation that sets the puzzle, e.g. "What has B done to A’s argument?" |
-| `why`, `why_label` | Why it works or fails. Default label "Why it fails"; hubs use "Why it matters" |
-| `counter`, `counter_label` | The counter-move or what to do with it. Hubs use "How to use it" |
+| `why`, `why_label` | Why it works or fails. Default label "Why it fails", for fallacies; hubs use "Why it matters"; other idea cards use what fits, e.g. "Where it helps and misleads" |
+| `counter`, `counter_label` | The counter-move or what to do with it. Default label "Counter-move", for fallacies; hubs use "How to use it"; other idea cards use what fits, e.g. "Use it" |
 | `first_put` | Where the idea was first named or set out, and by whom, in one or two sentences. Say "first named" or "goes back at least to" honestly; leave the field out rather than guess |
 | `in_the_wild` | One real, checkable case of the idea at work (a dated event, study or law), in one or two sentences. Never invented. If no case can be checked, leave it out and add the card to To revisit |
 | `in_the_wild_link` | A "Find out more" link for that case (see Find out more links below) |

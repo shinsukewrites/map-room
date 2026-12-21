@@ -63,13 +63,13 @@
 <div class="map-scroll">
 <svg class="map-svg" viewBox="0 0 1200 760" role="group" aria-labelledby="map-title map-desc">
   <title id="map-title">The Map Room: a map of every area, topic and card</title>
-  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines are links in potential, to topics still to come.</desc>
+  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines and rings are planned topics, not written yet.</desc>
   <style>
     .map-svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
-    .map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.75; }
+    .map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.95; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
     .map-svg .area-label.live { fill: #F5A23A; fill-opacity: 1; font-size: 15px; }
-    .map-svg .area-note { font-family: var(--mono); font-size: 11px; fill: #F7F3EA; fill-opacity: 0.5; }
-    .map-svg .ghost-label { font-size: 13px; fill: #F7F3EA; fill-opacity: 0.7; font-style: italic; }
+    .map-svg .area-note { font-family: var(--mono); font-size: 12px; fill: #F7F3EA; fill-opacity: 0.85; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
+    .map-svg .ghost-label { font-size: 13px; fill: #F7F3EA; fill-opacity: 0.95; font-style: italic; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
     .map-svg .hub-label { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
     .map-svg .hub-num { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: #14213D; }
     .map-svg .card-label { font-size: 14px; font-weight: 500; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 4px; }
@@ -143,7 +143,7 @@
       <g class="ghost">
         <circle cx="{{ f[1] }}" cy="{{ f[2] }}" r="13" fill="#14213D" stroke="#F7F3EA" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4"/>
         <text class="ghost-label" x="{{ f[1] }}" y="{{ f[2] | plus: 30 }}" text-anchor="middle">{{ tname }}</text>
-        <title>{{ tname }}: coming next on the route</title>
+        <title>{{ tname }}: planned, not written yet</title>
       </g>
     {%- endif -%}
   {%- endfor -%}

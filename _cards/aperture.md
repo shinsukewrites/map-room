@@ -12,12 +12,13 @@ definition: >-
 specimen: >-
   Three teachers mark one essay. One praises its bold argument, one says it ignores half the evidence, one calls it tidy but empty.<br>They argue over who marked it “correctly”.
 question: "What’s going wrong here?"
-why_label: Why it helps
+why_label: Where it helps and misleads
 why: >-
   It turns “who’s right?” into “what was each reader focused on?”. Different
   readings are often different settings on the same lens, not errors. It fails
   where there is one right answer, such as a fact or a sum: there, someone has
   slipped.
+counter_label: Use it
 counter: >-
   First ask: one answer, or interpretation? If one answer, check it. If
   interpretation, lay the readings side by side and name what each sharpens and
