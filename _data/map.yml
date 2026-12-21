@@ -10,7 +10,7 @@ areas:
     x: 250
     y: 350
     route: 1
-    next: [Probability and statistics, Scientific method and evaluating evidence, Philosophy basics]
+    next: [Probability and statistics, Scientific method and evaluating evidence]
   - id: psychology
     title: Psychology
     names: [Psychology]
@@ -53,12 +53,19 @@ areas:
     x: 560
     y: 80
     strand: dropped in along the way
-  - id: it
-    title: Information technology
-    names: [Information technology, IT]
+  - id: engineering
+    title: Engineering and technology
+    names: [Engineering and technology, Information technology, IT, Engineering]
     x: 430
     y: 690
     strand: dropped in along the way
+  - id: philosophy
+    title: Philosophy and ethics
+    names: [Philosophy and ethics, Philosophy, Ethics]
+    x: 760
+    y: 330
+    strand: new area
+    next: [Philosophy basics]
   - id: earth
     title: Earth sciences
     names: [Earth sciences]
@@ -82,7 +89,9 @@ areas:
 feeds:
   - [language, thinking-tools, rhetoric meets the fallacies]
   - [ai, psychology, minds, human and machine]
-  - [it, ai, how machines learn]
+  - [engineering, ai, how machines learn]
+  - [philosophy, ai, minds and moral status]
+  - [philosophy, politics, rights and justice]
   - [earth, anthropology, place shapes cultures]
   - [anthropology, history, origins and kinship]
   - [science, psychology, the brain behind the mind]

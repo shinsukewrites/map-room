@@ -69,7 +69,7 @@ The academic layer: more depth, different positions, and sources. Use `##` headi
 
 ## Route
 
-Follow the Map Room curriculum, and keep it current. Thinking tools first (Logic and argument done; next: Probability and statistics, then Scientific method and evaluating evidence, then Philosophy basics), then Psychology, Economics, History, Politics, Geopolitics. Language and literature is home ground, treated as deepening. Science, IT and earth sciences are dropped in every few runs. Two strands from 21 December 2026: Anthropology (Guns, Germs, and Steel fits as a Debated card) and AI's view of the world (often Speculative).
+Follow the Map Room curriculum, and keep it current. Thinking tools first (Logic and argument done; next: Probability and statistics, then Scientific method and evaluating evidence), then Psychology, Economics, History, Politics, Geopolitics. Language and literature is home ground, treated as deepening. Science, Engineering and technology (which includes IT) and Earth sciences are dropped in every few runs. Philosophy and ethics is an area of its own from 21 December 2026, and Philosophy basics lives there. Science stays one area for now, but Jim expects it to grow too big: suggest a split when it does. Two strands from 21 December 2026: Anthropology (Guns, Germs, and Steel fits as a Debated card) and AI's view of the world (often Speculative).
 
 ## Local build
 

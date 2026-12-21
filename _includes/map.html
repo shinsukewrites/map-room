@@ -97,9 +97,13 @@
     <text class="area-label live" x="{{ a.x }}" y="{{ a.y | minus: 140 }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
     {%- else -%}
     <g class="area-node">
+      {%- if a.next -%}
+      <text class="area-label" x="{{ a.x }}" y="{{ a.y | minus: 26 }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
+      {%- else -%}
       <circle cx="{{ a.x }}" cy="{{ a.y }}" r="{% if a.route %}11{% else %}8{% endif %}" fill="#14213D" stroke="#F7F3EA" stroke-opacity="0.75" stroke-width="2"/>
       <text class="area-label" x="{{ a.x }}" y="{{ a.y | minus: 22 }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
       {%- if a.strand -%}<text class="area-note" x="{{ a.x }}" y="{{ a.y | plus: 30 }}" text-anchor="middle">{{ a.strand }}</text>{%- endif -%}
+      {%- endif -%}
     </g>
     {%- endif -%}
   {%- endfor -%}
