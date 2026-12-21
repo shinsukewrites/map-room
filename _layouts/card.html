@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- assign ordered = site.cards | sort: 'number' -%}
+{%- for x in ordered -%}{%- if x.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+<div class="wrap">
+  <div class="card-stage">
+    {% include card.html card=page %}
+  </div>
+  <div class="card-after">
+    <nav class="card-nav" aria-label="Cards">
+      {% assign pi = i | minus: 1 %}{% assign ni = i | plus: 1 %}{% if i > 0 %}{% assign p = ordered[pi] %}<a href="{{ p.url | relative_url }}" rel="prev">← {{ p.title }}</a>{% else %}<span></span>{% endif %}
+      {% assign n = ordered[ni] %}{% if n %}<a href="{{ n.url | relative_url }}" rel="next">{{ n.title }} →</a>{% endif %}
+    </nav>
+    <p class="feedback">Card {{ page.number }}, added {{ page.date | date: '%-d %B %Y' }}. Spotted a mistake, or a link worth adding? Jim would like to hear.</p>
+  </div>
+</div>

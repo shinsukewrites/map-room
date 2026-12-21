@@ -1,0 +1,66 @@
+{%- assign c = include.card -%}
+{%- assign num = c.number | prepend: '00' | slice: -3, 3 -%}
+{%- assign hub = site.cards | where: 'slug', c.hub | first -%}
+{%- assign conf = c.confidence | downcase -%}
+{%- if c.kind == 'hub' -%}{%- assign kind_name = 'Hub card' -%}{%- elsif c.kind == 'bridge' -%}{%- assign kind_name = 'Bridge card' -%}{%- else -%}{%- assign kind_name = 'Idea card' -%}{%- endif -%}
+<article class="card" id="card" aria-labelledby="card-name">
+  <header class="card-band">
+    <div class="meta">
+      <span class="area">{{ c.area }}{% if hub and c.kind != 'hub' %} · {{ hub.title }}{% endif %}</span>
+      <span>No. {{ num }}</span>
+    </div>
+    <div class="drawing">{% include drawings/{{ c.drawing | default: c.slug }}.svg %}</div>
+  </header>
+  <div class="card-body">
+    <div class="card-title">
+      <div class="badge-row">
+        <span class="kind-tag">{{ kind_name }}</span>
+        <span class="badge {{ conf }}" title="Confidence: {{ c.confidence }}">{{ c.confidence }}</span>
+      </div>
+      <div class="name-row">
+        <h1 id="card-name">{{ c.title }}</h1>
+        {% if c.aka %}<span class="aka">{{ c.aka }}</span>{% endif %}
+      </div>
+      <p class="definition">{{ c.definition }}</p>
+    </div>
+    <div class="specimen">
+      <span class="label">{{ c.specimen_label | default: 'Specimen' }}</span>
+      <p>{{ c.specimen }}</p>
+    </div>
+    <div class="pair">
+      <div>
+        <span class="label">{{ c.why_label | default: 'Why it fails' }}</span>
+        <p>{{ c.why }}</p>
+      </div>
+      <div>
+        <span class="label">{{ c.counter_label | default: 'Counter-move' }}</span>
+        <p>{{ c.counter }}</p>
+      </div>
+    </div>
+    <div class="field-task">
+      <div class="text">
+        <span class="label">Field task</span>
+        <p>{{ c.field_task }}</p>
+      </div>
+      <div class="stamp" aria-hidden="true">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</div>
+    </div>
+    <div class="related">
+      <span class="label">Joins up with</span>
+      <ul>
+      {%- for r in c.related %}
+        {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
+        <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>{% else %}<span class="soon">{{ r.topic }}</span>{% if r.area %} <span class="how">({{ r.area }}, on the route)</span>{% endif %}{% endif %} <span class="how">· {{ r.how }}</span></li>
+        {%- assign rc = nil %}
+      {%- endfor %}
+      </ul>
+    </div>
+    <div class="script">
+      <span class="label">In 30 seconds</span>
+      <p>{{ c.script }}</p>
+    </div>
+    <footer class="card-foot">
+      <span class="site">The Map Room</span>
+      <a href="{{ c.url | append: 'more/' | relative_url }}">Read more →</a>
+    </footer>
+  </div>
+</article>

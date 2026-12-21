@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en-GB' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body{% if page.capture %} class="capture"{% endif %}>
+{% unless page.capture %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F5A23A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="#F5A23A" stroke="none"/></svg>
+      The Map Room
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {% assign here = page.url %}
+      <a href="{{ '/' | relative_url }}"{% if here == '/' %} aria-current="page"{% endif %}>Cards</a>
+      <a href="{{ '/route/' | relative_url }}"{% if here == '/route/' %} aria-current="page"{% endif %}>The route</a>
+      <a href="{{ '/about/' | relative_url }}"{% if here == '/about/' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </div>
+</header>
+{% endunless %}
+<main id="main"{% if page.capture %} style="padding:0"{% endif %}>
+{{ content }}
+</main>
+{% unless page.capture %}
+<footer class="site-foot">
+  <div class="wrap">
+    <p>The Map Room is a self-study map, one card at a time. Written with Claude; checked and published by Jim.</p>
+    <p>A sister site to <a href="https://shinsukewrites.github.io/ufo/">Unquiet Fabrications and Offerings</a>. <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+  </div>
+</footer>
+{% endunless %}
+</body>
+</html>

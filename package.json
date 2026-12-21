@@ -1,0 +1,12 @@
+{
+  "name": "map-room-tools",
+  "private": true,
+  "description": "Renders card pictures for the feed. Not part of the site.",
+  "type": "module",
+  "scripts": {
+    "render": "node tools/render-cards.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
