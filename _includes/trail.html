@@ -1,5 +1,6 @@
 {%- assign t = include.trail -%}
-<li class="trail" id="trail-{{ t.id }}">
+{%- capture words -%}{{ t.keywords | join: ' ' }} {{ t.title }} {{ t.blurb }}{% for s in t.steps %}{% if s.card %}{% assign w = site.cards | where: 'slug', s.card | first %} {{ w.title }} {{ w.area }}{% else %} {{ s.topic }} {{ s.area }}{% endif %}{% endfor %}{%- endcapture -%}
+<li class="trail" id="trail-{{ t.id }}" data-words="{{ words | downcase | strip_newlines | escape }}"{% if include.hidden %} hidden{% endif %}>
   <h3>{{ t.title }}</h3>
   <p>{{ t.blurb }}</p>
   <ol>
