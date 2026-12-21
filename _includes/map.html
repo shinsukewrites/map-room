@@ -36,12 +36,10 @@
   {%- if c.kind == 'hub' -%}{%- assign okey = 'hub:' | append: c.slug -%}{%- else -%}{%- assign okey = 'hub:' | append: c.hub -%}{%- endif -%}
   {%- for r in c.related -%}
     {%- assign tkey = nil -%}{%- assign kind = 'potential' -%}{%- assign label = r.topic -%}
-    {%- if r.card -%}
-      {%- assign rc = site.cards | where: 'slug', r.card | first -%}
-      {%- if rc -%}
+    {%- if r.card -%}{%- assign rc = site.cards | where: 'slug', r.card | first -%}{%- else -%}{%- assign rc = site.cards | where: 'title', r.topic | first -%}{%- endif -%}
+    {%- if rc -%}
         {%- if rc.kind == 'hub' -%}{%- assign tkey = 'hub:' | append: rc.slug -%}{%- else -%}{%- assign tkey = 'hub:' | append: rc.hub -%}{%- endif -%}
         {%- assign kind = 'solid' -%}{%- assign label = rc.title -%}
-      {%- endif -%}
     {%- else -%}
       {%- assign tkey = 'topic:' | append: r.topic -%}
       {%- assign found = false -%}

@@ -10,4 +10,4 @@
 **`trails.yml`** holds the suggested trails on the home and Trails pages.
 
 - Each step is either `card: straw-man` (a card) or `topic:` and `area:` (one still to come).
-- A step written as `card:` with a slug that doesn't exist yet shows as "coming", and turns into a link when that card arrives.
+- A `topic:` step shows as "coming", and turns into a link by itself once a card with exactly that title exists.
