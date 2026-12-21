@@ -47,12 +47,32 @@ areas:
     x: 130
     y: 690
     strand: home ground, for deepening
-  - id: science
-    title: Science
-    names: [Science]
-    x: 560
+  - id: maths
+    title: Mathematics
+    names: [Mathematics, Maths]
+    x: 120
     y: 80
+    strand: school core
+    next: [Number and place value]
+  - id: biology
+    title: Biology
+    names: [Biology, Science]
+    x: 390
+    y: 95
     strand: dropped in along the way
+  - id: chemistry
+    title: Chemistry
+    names: [Chemistry]
+    x: 560
+    y: 60
+    strand: dropped in along the way
+  - id: physics
+    title: Physics
+    names: [Physics]
+    x: 710
+    y: 95
+    strand: dropped in along the way
+    next: [Forces and motion]
   - id: engineering
     title: Engineering and technology
     names: [Engineering and technology, Information technology, IT, Engineering]
@@ -67,8 +87,8 @@ areas:
     strand: new area
     next: [Philosophy basics]
   - id: earth
-    title: Earth sciences
-    names: [Earth sciences]
+    title: Geography and earth sciences
+    names: [Geography and earth sciences, Earth sciences, Geography]
     x: 720
     y: 700
     strand: dropped in along the way
@@ -79,10 +99,10 @@ areas:
     y: 530
     strand: new strand
   - id: anthropology
-    title: Anthropology
-    names: [Anthropology]
-    x: 960
-    y: 690
+    title: Anthropology and sociology
+    names: [Anthropology and sociology, Anthropology, Sociology]
+    x: 1010
+    y: 650
     strand: new strand
 
 # Strands that feed an area, drawn as links in potential.
@@ -94,7 +114,9 @@ feeds:
   - [philosophy, politics, rights and justice]
   - [earth, anthropology, place shapes cultures]
   - [anthropology, history, origins and kinship]
-  - [science, psychology, the brain behind the mind]
+  - [biology, psychology, the brain behind the mind]
+  - [maths, thinking-tools, proof and chance]
+  - [chemistry, earth, rocks are chemistry]
   - [earth, geopolitics, resources and borders]
 
 # Where hubs sit, relative to their area's centre.
