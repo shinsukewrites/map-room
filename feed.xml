@@ -14,8 +14,12 @@ layout: null
   {%- for c in cards limit: 30 %}
   {%- capture body -%}
   <p><a href="{{ c.url | absolute_url }}"><img src="{{ '/assets/cards/' | append: c.slug | append: '.png' | absolute_url }}" alt="The {{ c.title }} card: {{ c.definition | xml_escape }}" width="648"></a></p>
+  <p><em>{{ c.specimen }}</em>{% if c.question %} {{ c.question }}{% endif %}</p>
   <p><strong>{{ c.title }}</strong>: {{ c.definition }}</p>
-  <p><a href="{{ c.url | absolute_url }}">See the card</a> · <a href="{{ c.url | append: 'more/' | absolute_url }}">Read more: depth, positions and sources</a></p>
+  {%- if c.in_the_wild %}
+  <p>In the wild: {{ c.in_the_wild }}{% if c.in_the_wild_link %} (<a href="{{ c.in_the_wild_link }}">source</a>){% endif %}</p>
+  {%- endif %}
+  <p><a href="{{ c.url | absolute_url }}">See the card</a> · <a href="{{ c.url | append: 'more/' | absolute_url }}">Read more on the back: depth, positions and sources</a></p>
   <p>Joins up with:</p>
   <ul>
   {%- for r in c.related %}

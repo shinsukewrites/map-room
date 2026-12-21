@@ -18,6 +18,12 @@ why: >-
 counter: >-
   Separate the count from the claim: why did the two million switch? A crowd
   of independent judges can be evidence, but it’s never proof.
+question: "Is two million a reason?"
+first_put: >-
+  The phrase comes from the 1848 US election. The circus clown Dan Rice invited Zachary Taylor onto his bandwagon, and others were urged to jump on.
+in_the_wild: >-
+  In Solomon Asch’s line tests (from 1951), actors gave the same wrong answer. About a third of answers went along with them; alone, people almost never erred.
+in_the_wild_link: "https://en.wikipedia.org/wiki/Asch_conformity_experiments"
 field_task: >-
   Count the “everyone’s doing it” lines in one evening of adverts. Then think
   of a time the crowd was right, and why it was.

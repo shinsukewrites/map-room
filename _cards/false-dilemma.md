@@ -18,6 +18,12 @@ why: >-
 counter: >-
   Ask “what else could we do?” and name a third and fourth option. Then check
   whether the two on offer really rule each other out.
+question: "Are those really the only two roads?"
+first_put: >-
+  Aristotle drew the line it crosses. A claim and its denial leave no middle ground; opposites like hot and cold do. The fallacy passes off the second as the first.
+in_the_wild: >-
+  On 20 September 2001 President George W. Bush told Congress: “Either you are with us, or you are with the terrorists.”
+in_the_wild_link: "https://en.wikipedia.org/wiki/You%27re_either_with_us,_or_against_us"
 field_task: >-
   Spot an “either… or” in a headline or meeting. How many options can you add
   in two minutes?
