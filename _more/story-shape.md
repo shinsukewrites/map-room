@@ -25,9 +25,9 @@ A story shape mixes two kinds of layer, and the most important rule is to keep t
 
 When a judged layer is drawn with the same crisp bands as a counted one, it borrows an authority it hasn’t earned. Sentiment tools have the same problem. Matthew Jockers’s Syuzhet package (2015) scored the emotion of each sentence and smoothed it into a curve, and Annie Swafford showed how much of the shape came from the scoring and smoothing. Katherine Bode adds a deeper worry in *A World of Fiction* (2018): what any distant reading “sees” depends on which texts made it into the collection, so the corpus itself is an argument.
 
-## Why several readings beat one
+## One reading among several
 
-Reader-response critics locate meaning in the meeting of text and reader. Louise Rosenblatt called a reading a *transaction*, an event rather than a property of the page. Wolfgang Iser described the gaps a reader fills, differently each time. On that view a single story shape is one reader’s pencil sketch, not a scan of the text. The useful move is to lay several readings side by side and look hardest where they disagree, because that is often where a story is most alive. This links to **literary criticism** and to the **scientific method**: agreement between independent observers is how a judgement starts to become evidence.
+Reader-response critics locate meaning in the meeting of text and reader. Louise Rosenblatt called a reading a *transaction*, an event rather than a property of the page. Wolfgang Iser described the gaps a reader fills, differently each time. On that view a single story shape is one reader’s pencil sketch, not a scan of the text, which is why each reading is signed and dated. How to compare several readings, and what their differences mean, is the subject of the **Aperture** card.
 
 There is also a rule of use. A blank band isn’t a fault. A story with almost no dialogue may have chosen that. Ask what the shape is for before you change it.
 

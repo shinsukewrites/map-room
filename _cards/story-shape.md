@@ -19,8 +19,8 @@ why: >-
   mood, passes for a measurement, or one reading passes for the reading.
 counter: >-
   Keep counted layers (sentence length, speech) apart from judged ones (what a
-  passage is doing, tension). Sign and date each reading, compare several, and
-  ask what a shape is for before you fix it.
+  passage is doing, tension). Sign and date each reading, and ask what a shape
+  is for before you fix it.
 first_put_image: /assets/illustrations/story-shape-first-put.webp
 first_put_image_alt: "A painted 1940s laboratory bench at night: a grey machine with dials feeding out a long paper strip of soft grey stripes, beside a microphone"
 first_put: >-
@@ -41,9 +41,8 @@ stamp: SEE<br>THE<br>WHOLE
 related:
   - card: shapes-of-stories
     how: the same move with one line, fortune over time
-  - topic: Literary criticism
-    area: Language and literature
-    how: reader-response, or why several readings beat one
+  - card: aperture
+    how: why readings differ, and how to compare several
   - topic: Data science
     area: Engineering and technology
     how: machine “temperature” and its blind spots
