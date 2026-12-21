@@ -83,6 +83,19 @@ main { padding: 40px 0 72px; }
 .history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .history > div { background: var(--panel); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
 .history p { margin: 0; font-size: 15px; line-height: 1.5; }
+.history .hist-text { display: flex; flex-direction: column; gap: 8px; }
+.history .hist-text[hidden], .history .sketch[hidden], .back-to-sketch[hidden], .history .hint[hidden] { display: none; }
+.history .sketch { display: block; width: 100%; background: var(--cream); border: 0; border-radius: 8px; padding: 6px 8px 8px; cursor: pointer; color: inherit; text-align: center; }
+.history .sketch svg, .history .sketch img { display: block; width: 100%; height: auto; }
+.history .sketch img { border-radius: 6px; aspect-ratio: 3 / 2; object-fit: cover; }
+.history .sketch:has(img) { padding: 0 0 8px; background: var(--cream); overflow: hidden; }
+.history .sketch .hint { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.history .sketch:hover .hint { color: var(--navy); text-decoration: underline; }
+.back-to-sketch { align-self: flex-start; min-height: 44px; padding: 6px 0; border: 0; background: none; color: var(--navy); font: 600 14px/1.2 var(--sans); cursor: pointer; }
+.back-to-sketch:hover { text-decoration: underline; }
+@keyframes hist-turn { from { transform: perspective(900px) rotateY(-80deg); opacity: 0.4; } }
+.hist.turning { animation: hist-turn 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .hist.turning { animation: none; } }
 .card-body { padding: 26px 30px 24px; display: flex; flex-direction: column; gap: 20px; }
 .card-title { display: flex; flex-direction: column; gap: 8px; }
 .card-title .name-row { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
@@ -287,8 +300,9 @@ body.capture .card { width: 600px; }
 
 /* ---------- Print: the whole front on one page ---------- */
 @media print {
-  html { --s: 1; }
+  html { --s: 0.86; }
   html.print-a5 { --s: 0.6; }
+  html.print-a5 .history .sketch { display: none !important; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .site-head, .site-foot, .skip, .crumbs, .card-after, .step-btn, .card-foot a { display: none !important; }
@@ -310,6 +324,10 @@ body.capture .card { width: 600px; }
   .card-title h1 { font-size: calc(var(--s) * 30pt); }
   .card-title .definition { font-size: calc(var(--s) * 12.5pt); }
   .pair, .history { grid-template-columns: 1fr; gap: calc(var(--s) * 5mm); }
+  .history .sketch { padding: 0; display: block !important; }
+  .history .sketch img { aspect-ratio: auto; height: calc(var(--s) * 30mm); object-fit: cover; }
+  .history .hist-text { display: block !important; }
+  .history .hint, .back-to-sketch { display: none !important; }
   .history > div, .field-task { padding: calc(var(--s) * 4mm) calc(var(--s) * 5mm); }
   .pair p, .history p, .field-task p, .related li { font-size: calc(var(--s) * 11.5pt); }
   .label, .kind-tag, .badge, .card-band .meta, .card-foot .site { font-size: calc(var(--s) * 8.5pt); }

@@ -1,0 +1,24 @@
+<svg viewBox="0 0 240 120" role="img" aria-label="A line sketch of a 1950s press room: a lectern bristling with old radio microphones stands in front of a wall map of Southeast Asia, across which a row of dominoes is falling"><g fill="none" stroke="#14213D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="70" y="6" width="164" height="72" rx="2"/>
+<path d="M98 16 C104 22 100 30 108 36 C112 40 106 48 114 52 C118 56 116 64 122 70" stroke-opacity="0.5" stroke-width="1.2"/>
+<path d="M150 14 C160 18 158 26 170 30 C178 34 176 44 186 46 M196 56 C204 58 210 52 218 58 M178 62 C186 66 192 64 198 70" stroke-opacity="0.5" stroke-width="1.2"/>
+<path d="M14 110 H66 M20 110 L24 70 H56 L60 110"/>
+<path d="M18 70 H62 V64 H18 Z"/>
+<path d="M30 64 V48 M40 64 V44 M50 64 V50"/>
+<rect x="26" y="40" width="8" height="10" rx="3"/>
+<rect x="36" y="35" width="8" height="10" rx="3"/>
+<rect x="46" y="42" width="8" height="10" rx="3"/>
+<path d="M28 44 H32 M38 39 H42 M48 46 H52" stroke-width="1"/>
+<path d="M30 80 H50 M30 86 H50" stroke-opacity="0.45" stroke-width="1"/>
+</g>
+<g stroke="#F5A23A" stroke-width="2" stroke-linejoin="round" fill="#F7F3EA">
+<rect x="96" y="40" width="7" height="22" transform="rotate(62 99 62)"/>
+<rect x="116" y="40" width="7" height="22" transform="rotate(48 119 62)"/>
+<rect x="136" y="40" width="7" height="22" transform="rotate(32 139 62)"/>
+<rect x="156" y="40" width="7" height="22" transform="rotate(16 159 62)"/>
+<rect x="176" y="40" width="7" height="22"/>
+<rect x="196" y="40" width="7" height="22"/>
+</g>
+<text x="76" y="94" fill="#4A5468" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" letter-spacing="1">WASHINGTON · 7 APRIL 1954</text>
+<text x="76" y="108" fill="#9A4A0C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" letter-spacing="1">“THE FALLING DOMINO”</text>
+</svg>

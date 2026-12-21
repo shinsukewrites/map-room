@@ -52,6 +52,8 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 | `first_put` | Where the idea was first named or set out, and by whom, in one or two sentences. Say "first named" or "goes back at least to" honestly; leave the field out rather than guess |
 | `in_the_wild` | One real, checkable case of the idea at work (a dated event, study or law), in one or two sentences. Never invented. If no case can be checked, leave it out and add the card to To revisit |
 | `in_the_wild_link` | A link to a reliable page about that case (shown as "Source") |
+| `first_put_image`, `in_the_wild_image` | Optional, **on test**: a painted picture (`/assets/illustrations/<card>-first-put.webp`), shown in place of the text until tapped. Give each an `_image_alt`. Only Slippery slope has them for now; don't add them in a run until Jim says the test is a keeper |
+| `first_put_sketch`, `in_the_wild_sketch` | Optional: a line sketch from `_includes/drawings/sketches/` instead of a painted picture |
 | `next_label` | Optional: the button under the idea; default "Where has it happened?" |
 | `field_task` | Something to think about, watch, read or spot |
 | `stamp` | Optional: three short words for the stamp, `<br>` between |
@@ -64,7 +66,7 @@ The front opens in three steps, one tap or scroll at a time:
 
 1. **The situation** (navy band): `specimen` and `question`. Nothing gives the answer away.
 2. **The idea**: the drawing, name, definition, why it fails and the counter-move.
-3. **In the world**: `first_put`, `in_the_wild`, the field task, then Joins up with.
+3. **In the world**: `first_put`, `in_the_wild`, the field task, then Joins up with. Where a card has pictures for these two, each box shows its picture first and turns over to the text when tapped (later perhaps a short narrated video).
 
 "Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has a Print button: the whole front fits one A4 side in two columns (A5 and an ink saver too). The feed picture shows all three steps open.
 
@@ -111,4 +113,4 @@ If a pull request has a card Jim made by hand, check it against this file, fix s
 - giscus comments (GitHub Discussions).
 - Short videos that follow the front: the situation acted and voiced, the question, then a voice reading the idea over the drawing as it animates; later a portrait of the thinker (public domain or openly licensed only) and the real case. A real human voice, not a fully automated one.
 - Levels (GCSE, A level, degree) switched from the map, as optional extra fields per card.
-- No generated images on cards: the diagram drawings do the job (Jim's call, 21 December 2026).
+- The main card drawing stays a diagram, not a generated image (Jim's call, 21 December 2026). Painted pictures for First put and In the wild are on test on Slippery slope: soft and painterly, not cartoon, no people, scenes rather than copies of real photos. `tools/make-illustration.py` makes them.
