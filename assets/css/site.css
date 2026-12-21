@@ -208,8 +208,6 @@ body.capture .card { width: 600px; }
 .map-svg .hub-num { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: #14213D; }
 .map-svg .card-label { font-size: 14px; font-weight: 500; fill: #F7F3EA; paint-order: stroke; stroke: #14213D; stroke-width: 4px; }
 .map-svg .dot { fill: #F7F3EA; stroke: #14213D; stroke-width: 2; }
-.map-svg .dot.debated { fill: #F5A23A; }
-.map-svg .dot.speculative { fill: #B9A6E0; }
 .map-svg .edge { stroke: #F7F3EA; stroke-width: 2; }
 .map-svg .edge.potential { stroke-opacity: 0.45; stroke-dasharray: 6 6; }
 .map-svg .edge.solid { stroke-opacity: 0.85; }
