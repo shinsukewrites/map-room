@@ -1,0 +1,16 @@
+<svg viewBox="0 0 544 170" role="img" aria-label="The same scene of a circle, a square and a triangle drawn three times: with a shallow focus only the near circle is sharp, in between the far shapes soften, and with a deep focus all three are sharp but the frame is darker"><defs>
+<filter id="ap-b25" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="ap-b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="ap-b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs><g stroke="#F7F3EA" stroke-opacity="0.14" stroke-width="1" aria-hidden="true"><path d="M0 42H544M0 85H544M0 128H544M68 0V170M136 0V170M204 0V170M272 0V170M340 0V170M408 0V170M476 0V170"/></g>
+<g transform="translate(16 14)"><rect width="160" height="112" rx="6" fill="#0E1830" stroke="#F7F3EA" stroke-opacity="0.5" stroke-width="1.5"/>
+<g opacity="1.0"><circle cx="42" cy="66" r="22" fill="#F5A23A"/><rect x="72" y="30" width="34" height="34" fill="#F7F3EA" filter="url(#ap-b6)"/><path d="M118 70l20-36 20 36z" transform="translate(-6 0)" fill="#F7F3EA" filter="url(#ap-b6)"/></g>
+<text x="0" y="128" fill="#F7F3EA" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">SHALLOW FOCUS</text></g>
+<g transform="translate(192 14)"><rect width="160" height="112" rx="6" fill="#0E1830" stroke="#F7F3EA" stroke-opacity="0.5" stroke-width="1.5"/>
+<g opacity="1.0"><circle cx="42" cy="66" r="22" fill="#F5A23A"/><rect x="72" y="30" width="34" height="34" fill="#F7F3EA" filter="url(#ap-b25)"/><path d="M118 70l20-36 20 36z" transform="translate(-6 0)" fill="#F7F3EA" filter="url(#ap-b5)"/></g>
+<text x="0" y="128" fill="#F7F3EA" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">IN BETWEEN</text></g>
+<g transform="translate(368 14)"><rect width="160" height="112" rx="6" fill="#0E1830" stroke="#F7F3EA" stroke-opacity="0.5" stroke-width="1.5"/>
+<g opacity="0.55"><circle cx="42" cy="66" r="22" fill="#F5A23A"/><rect x="72" y="30" width="34" height="34" fill="#F7F3EA"/><path d="M118 70l20-36 20 36z" transform="translate(-6 0)" fill="#F7F3EA"/></g>
+<text x="0" y="128" fill="#F7F3EA" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">DEEP FOCUS</text></g>
+<text x="272" y="164" text-anchor="middle" fill="#F5A23A" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">SAME SCENE, DIFFERENT FOCUS</text>
+</svg>
