@@ -23,7 +23,7 @@ first_put_image: /assets/illustrations/anecdotal-evidence-first-put.webp
 first_put_image_alt: "A painted seaside temple wall hung with small votive pictures of ships in storms, a dark sea and a far-off wreck beyond"
 first_put: >-
   Cicero tells of Diagoras of Melos, shown pictures of sailors saved by their vows. His reply: where are the pictures of those who drowned?
-first_put_link: https://en.wikipedia.org/wiki/Diagoras_of_Melos
+first_put_link: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Natura_Deorum/3B*.html
 in_the_wild_image: /assets/illustrations/anecdotal-evidence-in-the-wild.webp
 in_the_wild_image_alt: "A painted open medical journal beside a vaccine vial and patient files, with an orange slip laid across its page"
 in_the_wild: >-

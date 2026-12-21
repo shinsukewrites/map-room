@@ -23,7 +23,7 @@ first_put_image: /assets/illustrations/straw-man-first-put.webp
 first_put_image_alt: "A painted field at dusk with a straw figure on a pole and a wooden Aunt Sally post, batons on the grass and a lantern"
 first_put: >-
   The move is old; the name is younger. A straw figure for a stand-in is recorded from the 1590s. In Britain it’s also an “Aunt Sally”, after the pub game.
-first_put_link: https://en.wikipedia.org/wiki/Straw_man
+first_put_link: https://worldwidewords.org/qa/qa-man2.htm
 in_the_wild_image: /assets/illustrations/straw-man-in-the-wild.webp
 in_the_wild_image_alt: "A painted empty town hall room: folding chairs, a microphone in the aisle and a thick bill on the lectern"
 in_the_wild: >-

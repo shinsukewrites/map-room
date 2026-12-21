@@ -5,7 +5,7 @@ hub: logic-and-argument
 number: 10
 area: Thinking tools
 date: 2026-12-21 00:10:00 +0000
-confidence: Debated
+confidence: Speculative
 aka: A way of reading
 definition: >-
   Every reading chooses its focus. A shallow focus makes one thing sharp and blurs the rest; a deep focus keeps it all sharp, but costs more time.
@@ -28,7 +28,7 @@ first_put: >-
   The aperture image is this card’s own. Its near relatives are Isaiah Berlin’s
   The Hedgehog and the Fox (1953), on one big idea versus many, and Louise
   Rosenblatt’s stances of reading (1978).
-first_put_link: https://en.wikipedia.org/wiki/The_Hedgehog_and_the_Fox
+first_put_link: https://press.princeton.edu/books/paperback/9780691156002/the-hedgehog-and-the-fox
 in_the_wild_image: /assets/illustrations/aperture-in-the-wild.webp
 in_the_wild_image_alt: "A painted empty football stadium at night under floodlights, a red card lying in the centre circle"
 in_the_wild: >-

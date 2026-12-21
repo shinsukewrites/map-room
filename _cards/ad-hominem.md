@@ -22,8 +22,8 @@ question: "Does his CV decide whether the figures add up?"
 first_put_image: /assets/illustrations/ad-hominem-first-put.webp
 first_put_image_alt: "A painted Greek stoa with two empty speaking platforms facing each other, scrolls and an orange cloth on a bench"
 first_put: >-
-  Aristotle, in Sophistical Refutations, warned against judging the person instead of the argument. John Locke took up the Latin name in 1690.
-first_put_link: https://en.wikipedia.org/wiki/Ad_hominem
+  Aristotle, in Sophistical Refutations, warned against judging the person instead of the argument. John Locke used the Latin name in 1690, for a different move: turning someone’s own principles against them.
+first_put_link: https://enlightenment.supersaturated.com/johnlocke/BOOKIVChapterXVII.html
 in_the_wild_image: /assets/illustrations/ad-hominem-in-the-wild.webp
 in_the_wild_image_alt: "A painted empty English courtroom, with a thick folder tied in orange ribbon on the counsel’s table"
 in_the_wild: >-
