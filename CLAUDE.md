@@ -25,7 +25,7 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 
 1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below), or, when the new card's number is a multiple of 3, the next school-core topic (see Route). A hub card comes first for each new topic, then its idea cards, one per run.
 2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug). Follow "How a card reads" below: a situation and question first, then the idea, then a checked origin and real case.
-3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look).
+3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look), and **paint its two pictures** for First put and In the wild with `tools/make-illustration.py` (see Look). Look at each one before using it, and paint it again if it shows something wrong, such as text, people, or the wrong number of things.
 4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
 5. **Update the map and trails.** The home page is a map built from `_data/map.yml` and the cards themselves, so a new card appears on it by itself. When a run writes a topic's hub card, take that topic out of its area's `next` list and put the following topic or two in. Trail steps and related topics written as `topic:` turn into links by themselves once a card with exactly that title exists, so keep titles matching the curriculum's topic names. Add or extend a trail when a run finds a good path across areas, and give it `keywords` that a visitor might type (the home page's route finder matches on them). Card `area` values must match an area `title` in `_data/map.yml`; related `area` values must match one of its `names`.
 6. **Build and render.** `bundle exec jekyll build`, then `node tools/render-cards.mjs <slug>` (plus any older cards whose `related` changed). This writes `assets/cards/<slug>.png` for the feed and the home page.
@@ -51,11 +51,11 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 | `counter`, `counter_label` | The counter-move or what to do with it. Hubs use "How to use it" |
 | `first_put` | Where the idea was first named or set out, and by whom, in one or two sentences. Say "first named" or "goes back at least to" honestly; leave the field out rather than guess |
 | `in_the_wild` | One real, checkable case of the idea at work (a dated event, study or law), in one or two sentences. Never invented. If no case can be checked, leave it out and add the card to To revisit |
-| `in_the_wild_link` | A link to a reliable page about that case (shown as "Source") |
-| `first_put_image`, `in_the_wild_image` | Optional, **on test**: a painted picture (`/assets/illustrations/<card>-first-put.webp`), shown in place of the text until tapped. Give each an `_image_alt`. Only Slippery slope has them for now; don't add them in a run until Jim says the test is a keeper |
+| `in_the_wild_link` | A "Find out more" link for that case (see Find out more links below) |
+| `first_put_image`, `in_the_wild_image` | A painted picture (`/assets/illustrations/<slug>-first-put.webp`, `-in-the-wild.webp`), shown in place of the text until tapped. Every card has them (Jim's call, 21 December 2026). Give each an `_image_alt` that says what the scene shows |
 | `first_put_sketch`, `in_the_wild_sketch` | Optional: a line sketch from `_includes/drawings/sketches/` instead of a painted picture |
 | `next_label` | Optional: the button under the idea; default "Where has it happened?" |
-| `field_task` | Something to think about, watch, read or spot |
+| `field_task` | Something to think about, watch, read or spot. On the page the box turns over to a notes box and a "done" tick, saved in the visitor's browser; a done task shows as a stamp on the card, the map and All cards |
 | `stamp` | Optional: three short words for the stamp, `<br>` between |
 | `related` | 2 to 4 items, each with a few words in `how` |
 | `script` | A 30-second spoken line for the video: the situation, the question, then the idea in brief |
@@ -66,11 +66,13 @@ The front opens in three steps, one tap or scroll at a time:
 
 1. **The situation** (navy band): `specimen` and `question`. Nothing gives the answer away.
 2. **The idea**: the drawing, name, definition, why it fails and the counter-move.
-3. **In the world**: `first_put`, `in_the_wild`, the field task, then Joins up with. Where a card has pictures for these two, each box shows its picture first and turns over to the text when tapped (later perhaps a short narrated video).
+3. **In the world**: `first_put`, `in_the_wild`, the field task, then Joins up with. First put and In the wild each show their painted picture first and turn over to the text, with its Find out more link, when tapped (later perhaps a short narrated video). The field task turns over to the visitor's own notes and a "done" tick.
 
-"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has a Print button: the whole front fits one A4 side in two columns (A5 and an ink saver too). The feed picture shows all three steps open.
+"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has print buttons: the front alone on one A4 side in two columns, or on A5; or both sides, as two A4 pages or as two A5 panels side by side on one A4 sheet to cut or fold (an ink saver too). The back is fetched from the read-more page for "both sides". The feed picture shows all three steps open.
 
-Keep the front short enough that the rendered PNG stays under about 1,500 px tall at 1x and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link.
+Keep the front short enough that the rendered PNG stays under about 1,700 px tall at 1x (with the two pictures) and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link. Keep the read-more page short enough (about 800 words at most) that both sides still fit on one A4 sheet.
+
+**Find out more links.** First put and In the wild each end with a "Find out more" link (`first_put_link`, `in_the_wild_link`) wherever one can be checked. Prefer the inspiring source: the original text, recording or video, a national archive or official record, a museum or a well-known investigation (for example the 1923 Loeb text of Cicero, the National Archives' White House page for a speech, legislation.gov.uk for a law, the journal that published a study). Use Wikipedia when nothing better can be checked in the run. Only link pages you have confirmed exist this run; never guess a URL. Videos must be from the rights holder or an archive, not a re-upload.
 
 ## Read-more pages (`_more/`)
 
@@ -78,8 +80,9 @@ The academic layer: more depth, different positions, and sources. Use `##` headi
 
 ## Look and tone
 
-- The site's way in is the map (home page), then the route finder (which suggests a trail from what a visitor types), then cards. Trails aren't listed on the home page. The logo is a signpost. Target or crosshair imagery belongs only in card drawings where the idea really is about aiming at something.
+- The site's way in is the map (home page), then the route finder (which suggests a trail from what a visitor types), then cards. Trails aren't listed on the home page. The All cards page shows one deck per topic: the hub card on top, its idea cards dealt out when the deck is spread, so new cards join their deck by themselves. The logo is a signpost. Target or crosshair imagery belongs only in card drawings where the idea really is about aiming at something.
 - Navy band (`#14213D`) with a signal-orange accent (`#F5A23A`) on cream (`#F7F3EA`), over a sand ground (`#DCD6C8`). Fonts are self-hosted: Space Grotesk, Inter, JetBrains Mono.
+- Painted pictures for First put and In the wild on every card: soft and painterly, not cartoon, no people, no text, scenes rather than copies of real photos, made with `tools/make-illustration.py`. The main card drawing stays a diagram, never a generated image (Jim's call, 21 December 2026).
 - One simple drawing per card, 544 × 170 viewBox, in the style of the others: faint grid, cream shapes, orange for the point of the idea, short JetBrains Mono captions in capitals. Give the `<svg>` `role="img"` and an `aria-label` describing it. No people.
 - Cards are plain and friendly. Read-more pages are more academic.
 - British English throughout. Plain words, short sentences.
@@ -113,4 +116,4 @@ If a pull request has a card Jim made by hand, check it against this file, fix s
 - giscus comments (GitHub Discussions).
 - Short videos that follow the front: the situation acted and voiced, the question, then a voice reading the idea over the drawing as it animates; later a portrait of the thinker (public domain or openly licensed only) and the real case. A real human voice, not a fully automated one.
 - Levels (GCSE, A level, degree) switched from the map, as optional extra fields per card.
-- The main card drawing stays a diagram, not a generated image (Jim's call, 21 December 2026). Painted pictures for First put and In the wild are on test on Slippery slope: soft and painterly, not cartoon, no people, scenes rather than copies of real photos. `tools/make-illustration.py` makes them.
+- Field task notes and ticks saved across browsers and devices (needs a sign-in or a save code). For now they live in one browser's localStorage only.

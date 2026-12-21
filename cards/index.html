@@ -1,35 +1,60 @@
 ---
 title: All cards
-description: Every card in The Map Room, grouped by area and topic.
+description: Every card in The Map Room, as decks: one per topic, with the hub card on top.
 ---
 {%- assign hubs = site.cards | where: 'kind', 'hub' | sort: 'number' -%}
+{%- assign bridges = site.cards | where: 'kind', 'bridge' | sort: 'number' -%}
 <div class="wrap">
   <section class="hero">
     <h1>All cards</h1>
-    <p>Every card so far, grouped by area and topic. For the bigger picture, see <a href="{{ '/' | relative_url }}">the map</a>.</p>
+    <p>Every card so far, as decks. Each topic is a deck with its hub card on top; spread a deck to see its idea cards. For the bigger picture, see <a href="{{ '/' | relative_url }}">the map</a>.</p>
   </section>
   {% assign areas = site.cards | sort: 'number' | map: 'area' | uniq %}
   {% for area in areas %}
+  {%- assign area_hubs = hubs | where: 'area', area -%}
+  {% if area_hubs.size > 0 %}
   <h2 class="section-title">{{ area }}</h2>
-    {% for hub in hubs %}{% if hub.area == area %}
+  <div class="decks">
+    {% for hub in area_hubs %}
     {%- assign kids = site.cards | where: 'hub', hub.slug | sort: 'number' -%}
-    <section class="hub-block" aria-label="{{ hub.title }}">
-      <p class="section-note">{{ kids.size }} idea card{% if kids.size != 1 %}s{% endif %} under the {{ hub.title }} hub.</p>
-      <ul class="tiles">
-        <li class="tile hub">
-          <div class="top"><span class="label">No. {{ hub.number | prepend: '00' | slice: -3, 3 }} · Hub</span><span class="label"><span class="dot {{ hub.confidence | downcase }}"></span> {{ hub.confidence }}</span></div>
-          <h3><a href="{{ hub.url | relative_url }}">{{ hub.title }}</a></h3>
-          <p class="tile-def">{{ hub.definition }}</p>
-        </li>
-        {% for c in kids %}
-        <li class="tile">
-          <div class="top"><span class="label">No. {{ c.number | prepend: '00' | slice: -3, 3 }}</span><span class="label"><span class="dot {{ c.confidence | downcase }}"></span> {{ c.confidence }}</span></div>
-          <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
-          <p class="tile-def">{{ c.definition }}</p>
-        </li>
-        {% endfor %}
-      </ul>
+    <section class="deck{% if kids.size > 1 %} thick{% elsif kids.size == 0 %} single{% endif %}" aria-label="{{ hub.title }} deck">
+      <div class="deck-top tile hub" data-slug="{{ hub.slug }}">
+        <div class="top"><span class="label">No. {{ hub.number | prepend: '00' | slice: -3, 3 }} · Hub</span><span class="label"><span class="dot {{ hub.confidence | downcase }}"></span> {{ hub.confidence }}</span></div>
+        <h3><a href="{{ hub.url | relative_url }}">{{ hub.title }}</a></h3>
+        <p class="tile-def">{{ hub.definition }}</p>
+        <span class="deck-count label">{{ kids.size | plus: 1 }} cards in this deck</span>
+      </div>
+      {% if kids.size > 0 %}
+      <details class="deck-spread">
+        <summary>Spread the deck: {{ kids.size }} idea card{% if kids.size != 1 %}s{% endif %}</summary>
+        <ul class="tiles">
+          {% for c in kids %}
+          <li class="tile" data-slug="{{ c.slug }}" style="--i: {{ forloop.index0 }}">
+            <div class="top"><span class="label">No. {{ c.number | prepend: '00' | slice: -3, 3 }}</span><span class="label"><span class="dot {{ c.confidence | downcase }}"></span> {{ c.confidence }}</span></div>
+            <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
+            <p class="tile-def">{{ c.definition }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
     </section>
-    {% endif %}{% endfor %}
+    {% endfor %}
+  </div>
+  {% endif %}
   {% endfor %}
+  {% if bridges.size > 0 %}
+  <h2 class="section-title">Bridge cards</h2>
+  <p class="section-note">Cards that join two topics.</p>
+  <ul class="tiles">
+    {% for c in bridges %}
+    <li class="tile">
+      <div class="top"><span class="label">No. {{ c.number | prepend: '00' | slice: -3, 3 }} · Bridge</span><span class="label"><span class="dot {{ c.confidence | downcase }}"></span> {{ c.confidence }}</span></div>
+      <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
+      <p class="tile-def">{{ c.definition }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
 </div>
+<script src="{{ '/assets/js/progress.js' | relative_url }}" defer></script>

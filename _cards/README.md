@@ -12,6 +12,12 @@ Each file here is one card's front. The file name is the card's slug and its web
 
 **How the front reads**
 
-The card opens on the situation (`specimen`) and a `question`. A tap shows the idea: the drawing, `definition`, `why` and `counter`. Another tap shows `first_put`, `in_the_wild` (with `in_the_wild_link`), the `field_task` and `related`. "Read more" turns the card over to its page in `_more/`. Only put a real case in `in_the_wild` if you can link to a reliable page about it.
+The card opens on the situation (`specimen`) and a `question`. A tap shows the idea: the drawing, `definition`, `why` and `counter`. Another tap shows `first_put` and `in_the_wild`, each with a "Find out more" link (`first_put_link`, `in_the_wild_link`), then the `field_task` and `related`. "Read more" turns the card over to its page in `_more/`. Only put a real case in `in_the_wild` if you can link to a reliable page about it. For the links, prefer the inspiring source (the original text, a recording, a national archive or official record) and use Wikipedia when there's nothing better. Check every link opens before you merge.
+
+**Pictures.** Every card has two painted pictures, `first_put_image` and `in_the_wild_image`, each with an `_image_alt`. `tools/README.md` says how to paint one.
+
+**Field task notes.** On the page, "Notes and done" turns the field task over to a notes box and a tick. They're saved in the visitor's own browser only (localStorage, key `mapRoom.task.<slug>`), and a ticked task shows as a stamp on the card, on the map and on All cards. Nothing is sent anywhere, and another browser starts fresh.
+
+**Decks.** The All cards page (`cards/index.html`) groups cards into one deck per hub, using each card's `kind` and `hub`. Get those two fields right and a new card lands in its deck by itself.
 
 The full list of fields is in `CLAUDE.md`, under Card fields.

@@ -19,8 +19,13 @@ counter: >-
   Judge the argument on its own merits. Track record only matters when
   you’re asked to just trust someone.
 question: "Does his CV decide whether the figures add up?"
+first_put_image: /assets/illustrations/ad-hominem-first-put.webp
+first_put_image_alt: "A painted Greek stoa with two empty speaking platforms facing each other, scrolls and an orange cloth on a bench"
 first_put: >-
   Aristotle, in Sophistical Refutations, warned against judging the person instead of the argument. John Locke took up the Latin name in 1690.
+first_put_link: https://en.wikipedia.org/wiki/Ad_hominem
+in_the_wild_image: /assets/illustrations/ad-hominem-in-the-wild.webp
+in_the_wild_image_alt: "A painted empty English courtroom, with a thick folder tied in orange ribbon on the counsel’s table"
 in_the_wild: >-
   Courts guard against it. In England and Wales, the Criminal Justice Act 2003 limits when a jury may hear of a defendant’s “bad character”.
 in_the_wild_link: "https://www.legislation.gov.uk/ukpga/2003/44/part/11/chapter/1"

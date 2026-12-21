@@ -3,7 +3,7 @@
 {%- assign hub = site.cards | where: 'slug', c.hub | first -%}
 {%- assign conf = c.confidence | downcase -%}
 {%- if c.kind == 'hub' -%}{%- assign kind_name = 'Hub card' -%}{%- elsif c.kind == 'bridge' -%}{%- assign kind_name = 'Bridge card' -%}{%- else -%}{%- assign kind_name = 'Idea card' -%}{%- endif -%}
-<article class="card" id="card" aria-labelledby="card-name">
+<article class="card" id="card" data-slug="{{ c.slug }}" aria-labelledby="card-name">
   {%- comment -%} Step 1: the situation and a question. {%- endcomment %}
   <header class="card-band">
     <div class="meta">
@@ -54,7 +54,7 @@
           <span class="label">First put</span>
           {% if c.first_put_image or c.first_put_sketch %}<button type="button" class="sketch" aria-expanded="true" aria-controls="first-put-text" aria-label="First put: show the story">{% if c.first_put_image %}<img src="{{ c.first_put_image | relative_url }}" alt="{{ c.first_put_image_alt }}" width="768" height="512">{% else %}{% include drawings/sketches/{{ c.first_put_sketch }}.svg %}{% endif %}<span class="hint" aria-hidden="true">Tap to turn over ↻</span></button>{% endif %}
           <div class="hist-text" id="first-put-text">
-            <p>{{ c.first_put }}</p>
+            <p>{{ c.first_put }}{% if c.first_put_link %} <a class="find-out" href="{{ c.first_put_link }}">Find out more</a>{% endif %}</p>
             {% if c.first_put_image or c.first_put_sketch %}<button type="button" class="back-to-sketch" hidden>↺ Back to the picture</button>{% endif %}
           </div>
         </div>{% endif %}
@@ -62,18 +62,28 @@
           <span class="label">In the wild</span>
           {% if c.in_the_wild_image or c.in_the_wild_sketch %}<button type="button" class="sketch" aria-expanded="true" aria-controls="in-the-wild-text" aria-label="In the wild: show the story">{% if c.in_the_wild_image %}<img src="{{ c.in_the_wild_image | relative_url }}" alt="{{ c.in_the_wild_image_alt }}" width="768" height="512">{% else %}{% include drawings/sketches/{{ c.in_the_wild_sketch }}.svg %}{% endif %}<span class="hint" aria-hidden="true">Tap to turn over ↻</span></button>{% endif %}
           <div class="hist-text" id="in-the-wild-text">
-            <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a href="{{ c.in_the_wild_link }}">Source</a>{% endif %}</p>
+            <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a class="find-out" href="{{ c.in_the_wild_link }}">Find out more</a>{% endif %}</p>
             {% if c.in_the_wild_image or c.in_the_wild_sketch %}<button type="button" class="back-to-sketch" hidden>↺ Back to the picture</button>{% endif %}
           </div>
         </div>{% endif %}
       </div>
       {% endif %}
       <div class="field-task">
-        <div class="text">
-          <span class="label">Field task</span>
-          <p>{{ c.field_task }}</p>
+        <div class="task-face">
+          <div class="text">
+            <span class="label">Field task</span>
+            <p>{{ c.field_task }}</p>
+            <button type="button" class="task-flip" aria-controls="task-notes" aria-expanded="false" hidden>Your notes ↻</button>
+          </div>
+          <div class="stamp" aria-hidden="true"><span class="stamp-todo">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</span><span class="stamp-done">TASK<br>DONE<br>✓</span></div>
         </div>
-        <div class="stamp" aria-hidden="true">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</div>
+        <div class="task-notes" id="task-notes" hidden>
+          <label class="label" for="task-text">Your notes on the field task</label>
+          <textarea id="task-text" rows="4" placeholder="Where did you spot it? What did you try?"></textarea>
+          <label class="task-done"><input type="checkbox" id="task-done"> I’ve done this field task</label>
+          <p class="task-saved">Saved in this browser only, as you type.</p>
+          <button type="button" class="task-back">↺ Back to the task</button>
+        </div>
       </div>
       <div class="related">
         <span class="label">Joins up with</span>

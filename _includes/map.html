@@ -81,6 +81,9 @@
     .map-svg .node:hover .card-label, .map-svg .node:focus .card-label { fill: #F5A23A; text-decoration: underline; }
     .map-svg .node:hover .dot, .map-svg .node:focus .dot { fill: #F5A23A; }
     .map-svg .hub-node:hover circle, .map-svg .hub-node:focus circle { fill: #F5A23A; }
+    .map-svg .done-ring { fill: none; stroke: #F5A23A; stroke-width: 2.5; }
+    .map-svg .done-tick { fill: none; stroke: #14213D; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .map-svg .card-node.done .dot { fill: #F5A23A; stroke: #F5A23A; }
     .map-svg a:focus { outline: none; }
     .map-svg a:focus-visible circle { stroke: #F5A23A; stroke-width: 4; }
     .map-svg text { font-family: "Inter", system-ui, sans-serif; }
@@ -162,13 +165,13 @@
           {%- if s[0] > 0 -%}{%- assign anchor = 'start' -%}{%- assign lx = kx | plus: 13 -%}{%- elsif s[0] < 0 -%}{%- assign anchor = 'end' -%}{%- assign lx = kx | minus: 13 -%}{%- else -%}{%- assign anchor = 'middle' -%}{%- endif -%}
           {%- if s[0] == 0 and s[1] < 0 -%}{%- assign ly = ky | minus: 14 -%}{%- elsif s[0] == 0 -%}{%- assign ly = ky | plus: 24 -%}{%- else -%}{%- assign ly = ky | plus: 4 -%}{%- endif -%}
           <line x1="{{ hx }}" y1="{{ hy }}" x2="{{ kx }}" y2="{{ ky }}" stroke="#F7F3EA" stroke-opacity="0.35" stroke-width="1.5"/>
-          <a class="node card-node" href="{{ k.url | relative_url }}">
+          <a class="node card-node" data-slug="{{ k.slug }}" href="{{ k.url | relative_url }}">
             <title>{{ k.title }}: {{ k.definition }}</title>
             <circle cx="{{ kx }}" cy="{{ ky }}" r="8" class="dot"/>
             <text class="card-label" x="{{ lx }}" y="{{ ly }}" text-anchor="{{ anchor }}">{{ k.title }}</text>
           </a>
         {%- endfor -%}
-        <a class="node hub-node" href="{{ h.url | relative_url }}">
+        <a class="node hub-node" data-slug="{{ h.slug }}" href="{{ h.url | relative_url }}">
           <title>{{ h.title }} (hub): {{ h.definition }}</title>
           <circle cx="{{ hx }}" cy="{{ hy }}" r="24" fill="#F7F3EA" stroke="#F5A23A" stroke-width="4"/>
           <text class="hub-num" x="{{ hx }}" y="{{ hy | plus: 5 }}" text-anchor="middle">{{ kids.size }}</text>

@@ -26,9 +26,10 @@ first_put: >-
   The metaphor goes back at least to Cicero’s Laelius de Amicitia, where affairs “glide readily down the path of ruin” once they start.
 in_the_wild_image: /assets/illustrations/slippery-slope-in-the-wild.webp
 in_the_wild_image_alt: "A painted 1950s press room: a lectern with radio microphones before a map of Southeast Asia, and a row of dominoes beginning to fall"
+first_put_link: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/Laelius_de_Amicitia/text*.html
 in_the_wild: >-
   On 7 April 1954 President Eisenhower set out the “falling domino” principle: lose Indochina and its neighbours would fall in turn.
-in_the_wild_link: "https://en.wikipedia.org/wiki/Domino_theory"
+in_the_wild_link: https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-361
 field_task: >-
   Find a slippery slope in a debate this week. Write out its links and put a
   rough percentage on each. What’s left at the bottom?
