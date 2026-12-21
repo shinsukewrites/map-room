@@ -54,3 +54,17 @@
       area: Engineering and technology
     - topic: AI's view of the world
       area: AI's view of the world
+- id: how-stories-work
+  title: How stories work
+  blurb: From a line on a napkin to what a computer can and can't see in a thousand novels.
+  keywords: [story, stories, plot, narrative, novel, novels, fiction, film, films, writing, creative writing, storytelling, Vonnegut, literature, English, sentiment, data]
+  steps:
+    - card: shapes-of-stories
+    - topic: Story structure
+      area: Language and literature
+    - topic: Myths and legends
+      area: Language and literature
+    - topic: Data science
+      area: Engineering and technology
+    - topic: Scientific method and evaluating evidence
+      area: Thinking tools

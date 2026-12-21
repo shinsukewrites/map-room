@@ -47,6 +47,7 @@ areas:
     x: 130
     y: 690
     strand: home ground, for deepening
+    next: [Story structure]
   - id: maths
     title: Mathematics
     names: [Mathematics, Maths]
