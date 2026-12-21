@@ -7,7 +7,9 @@
 - `next` lists topics coming up, shown as dashed rings. An area with no cards yet but a `next` list shows its first topic in place of the plain area marker. Take a topic out once its hub card exists, because the card then shows up in its place.
 - Cards appear on the map by themselves: hubs inside their area, idea cards round their hub.
 
-**`trails.yml`** holds the suggested trails on the home and Trails pages.
+**`trails.yml`** holds the suggested routes. The Trails page lists them all. The home page doesn't list them: its route finder (`assets/js/route-finder.js`) shows the one whose words best match what a visitor types.
+
+- Give each trail `keywords`: words people might type for it, such as a subject ("psychology") or an interest ("fake news"). The finder also searches the title, blurb and step names.
 
 - Each step is either `card: straw-man` (a card) or `topic:` and `area:` (one still to come).
 - A `topic:` step shows as "coming", and turns into a link by itself once a card with exactly that title exists.

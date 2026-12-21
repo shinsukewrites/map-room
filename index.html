@@ -6,7 +6,7 @@ description: A map of knowledge, one card at a time. Start anywhere and follow t
 <div class="wrap">
   <section class="map-intro">
     <h1>The Map Room</h1>
-    <p>A map of knowledge, one card at a time. Start anywhere: pick a card on the map, or follow a trail below. The links are the point.</p>
+    <p>A map of knowledge, one card at a time. Start anywhere: pick a card on the map, or tell it what you're studying below. The links are the point.</p>
   </section>
 
   {% include map.html %}
@@ -20,14 +20,23 @@ description: A map of knowledge, one card at a time. Start anywhere and follow t
   </ul>
   <p class="map-hint">Hover over a line to see what it links. On a phone, the map scrolls sideways.</p>
 
-  <h2 class="section-title">Suggested trails</h2>
-  <p class="section-note">Ways across the map. Dashed steps are still to come, and open up as cards arrive.</p>
-  <ul class="trails">
-    {% for t in site.data.trails %}{% include trail.html trail=t %}{% endfor %}
-  </ul>
+  <section class="route-finder" aria-labelledby="route-title">
+    <h2 class="section-title" id="route-title">Plan your route</h2>
+    <p class="section-note">Say what you're studying, or want more of, and the map suggests a way across it.</p>
+    <form class="route-form" id="route-form" role="search">
+      <label for="route-q" class="visually-hidden">What are you studying?</label>
+      <input id="route-q" type="search" placeholder="e.g. debating, biases, war, AI" autocomplete="off">
+      <button type="submit">Find a route</button>
+    </form>
+    <p class="route-none" id="route-none" hidden>No set route for that yet. The map above still has every card, or try a broader word, such as psychology, politics or AI.</p>
+    <ul class="trails" id="route-results" aria-live="polite">
+      {% for t in site.data.trails %}{% include trail.html trail=t hidden=true %}{% endfor %}
+    </ul>
+  </section>
 
   {% if latest %}
   <h2 class="section-title">Latest card</h2>
   <p class="section-note"><a href="{{ latest.url | relative_url }}"><strong>{{ latest.title }}</strong></a>: {{ latest.definition }} <a href="{{ '/cards/' | relative_url }}">All cards →</a></p>
   {% endif %}
 </div>
+<script src="{{ '/assets/js/route-finder.js' | relative_url }}" defer></script>
