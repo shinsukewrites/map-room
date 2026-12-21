@@ -23,7 +23,7 @@ first_put_image: /assets/illustrations/false-dilemma-first-put.webp
 first_put_image_alt: "A painted Greek landscape where a stone path forks, with an open meadow between the two ways"
 first_put: >-
   Aristotle drew the line it crosses. A claim and its denial leave no middle ground; opposites like hot and cold do. The fallacy passes off the second as the first.
-first_put_link: https://en.wikipedia.org/wiki/False_dilemma
+first_put_link: https://classics.mit.edu/Aristotle/categories.3.3.html
 in_the_wild_image: /assets/illustrations/false-dilemma-in-the-wild.webp
 in_the_wild_image_alt: "A painted empty House chamber at night, the rostrum lit and flags behind the lectern"
 in_the_wild: >-

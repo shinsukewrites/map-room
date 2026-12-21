@@ -6,11 +6,11 @@ title: "Aperture: read more"
 
 In photography the aperture is the opening that lets light in. A **wide** aperture lets in a lot of light and gives a **shallow** depth of field: one thing is sharp and the background melts away. A **narrow** aperture keeps near and far sharp together, a **deep** focus, but lets in less light, so the shot needs a longer exposure or a brighter scene. Neither is correct. The photographer picks the setting the picture needs.
 
-The card borrows this for reading. A reader who goes deep on one argument has a shallow focus: that argument is sharp, and the evidence round it blurs. A reader who checks everything has a deep focus, and pays for it in time. Most disagreements about essays, books and lessons are partly about where the focus was set. The metaphor is this site’s own, so treat it as a tool, not a theory.
+The card borrows this for reading. A reader who goes deep on one argument has a shallow focus: that argument is sharp, and the evidence round it blurs. A reader who checks everything has a deep focus, and pays for it in time. Most disagreements about essays, books and lessons are partly about where the focus was set. The metaphor is this site’s own, which is why the card is marked Speculative: treat it as a tool, not a theory.
 
 ## When there is a right answer
 
-The card is Debated because the idea has a hard edge. Some questions have one answer. Whether a date is right, a sum adds up or a quotation is accurate doesn’t depend on focus, and two readers who disagree can’t both be right. That is the home ground of **logic and argument**, the hub this card sits under. The first move is always to sort the question: is this a matter of fact, or of interpretation? Treating a factual slip as “just a different reading” is as much a mistake as treating an interpretation as a factual slip.
+The idea has a hard edge. Some questions have one answer. Whether a date is right, a sum adds up or a quotation is accurate doesn’t depend on focus, and two readers who disagree can’t both be right. That is the home ground of **logic and argument**, the hub this card sits under. The first move is always to sort the question: is this a matter of fact, or of interpretation? Treating a factual slip as “just a different reading” is as much a mistake as treating an interpretation as a factual slip.
 
 ## Many analysts, one data set
 
