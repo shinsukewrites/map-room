@@ -32,6 +32,27 @@
     });
   });
 
+  // First put and In the wild: a picture that turns over to its story.
+  card.querySelectorAll('.hist.has-sketch').forEach(function (box) {
+    var pic = box.querySelector('.sketch');
+    var text = box.querySelector('.hist-text');
+    var back = box.querySelector('.back-to-sketch');
+    function set(open, focus) {
+      if (!still) { box.classList.remove('turning'); void box.offsetWidth; box.classList.add('turning'); }
+      box.classList.toggle('open', open);
+      pic.hidden = open;
+      text.hidden = !open;
+      back.hidden = !open;
+      pic.setAttribute('aria-expanded', String(open));
+      if (focus) (open ? text.querySelector('p') : pic).focus();
+    }
+    text.querySelector('p').setAttribute('tabindex', '-1');
+    if (!openAll) { pic.hidden = false; text.hidden = true; pic.setAttribute('aria-expanded', 'false'); }
+    else { pic.querySelector('.hint').hidden = true; }
+    pic.addEventListener('click', function () { set(true, true); });
+    back.addEventListener('click', function () { set(false, true); });
+  });
+
   // Read more turns the card over before going to the back.
   var turn = card.querySelector('[data-turn]');
   if (turn && !still) {

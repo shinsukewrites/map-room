@@ -20,8 +20,12 @@ counter: >-
   Ask for each link and how likely it is. Some slopes are real, because
   precedent does shift norms, so judge the chain, not the shape.
 question: "Do the links in the chain hold?"
+first_put_image: /assets/illustrations/slippery-slope-first-put.webp
+first_put_image_alt: "A painted Roman temple on a hilltop at dusk, its paved road sliding away down a steep slope"
 first_put: >-
   The metaphor goes back at least to Cicero’s Laelius de Amicitia, where affairs “glide readily down the path of ruin” once they start.
+in_the_wild_image: /assets/illustrations/slippery-slope-in-the-wild.webp
+in_the_wild_image_alt: "A painted 1950s press room: a lectern with radio microphones before a map of Southeast Asia, and a row of dominoes beginning to fall"
 in_the_wild: >-
   On 7 April 1954 President Eisenhower set out the “falling domino” principle: lose Indochina and its neighbours would fall in turn.
 in_the_wild_link: "https://en.wikipedia.org/wiki/Domino_theory"

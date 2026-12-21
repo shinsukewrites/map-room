@@ -15,3 +15,7 @@ Each card page has Print buttons under the card: A4 puts the whole front on one 
 **Publishing**
 
 Merging a pull request into `main` publishes it. GitHub Pages rebuilds the site in a minute or two.
+
+**Painting a First put or In the wild picture** (on test)
+
+`OPENAI_API_KEY=... python3 tools/make-illustration.py slippery-slope-first-put "Ancient Rome at dusk: a temple on a hill, its paved road sliding down a slope"` writes a 768 × 512 picture to `assets/illustrations/`. Then add `first_put_image:` and `first_put_image_alt:` to the card. Describe a scene; don't copy a real photograph, and leave people out.

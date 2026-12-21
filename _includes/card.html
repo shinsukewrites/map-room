@@ -50,13 +50,21 @@
     <div class="card-body">
       {% if c.first_put or c.in_the_wild %}
       <div class="history">
-        {% if c.first_put %}<div>
+        {% if c.first_put %}<div class="hist{% if c.first_put_image or c.first_put_sketch %} has-sketch{% endif %}">
           <span class="label">First put</span>
-          <p>{{ c.first_put }}</p>
+          {% if c.first_put_image or c.first_put_sketch %}<button type="button" class="sketch" aria-expanded="true" aria-controls="first-put-text" aria-label="First put: show the story">{% if c.first_put_image %}<img src="{{ c.first_put_image | relative_url }}" alt="{{ c.first_put_image_alt }}" width="768" height="512">{% else %}{% include drawings/sketches/{{ c.first_put_sketch }}.svg %}{% endif %}<span class="hint" aria-hidden="true">Tap to turn over ↻</span></button>{% endif %}
+          <div class="hist-text" id="first-put-text">
+            <p>{{ c.first_put }}</p>
+            {% if c.first_put_image or c.first_put_sketch %}<button type="button" class="back-to-sketch" hidden>↺ Back to the picture</button>{% endif %}
+          </div>
         </div>{% endif %}
-        {% if c.in_the_wild %}<div>
+        {% if c.in_the_wild %}<div class="hist{% if c.in_the_wild_image or c.in_the_wild_sketch %} has-sketch{% endif %}">
           <span class="label">In the wild</span>
-          <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a href="{{ c.in_the_wild_link }}">Source</a>{% endif %}</p>
+          {% if c.in_the_wild_image or c.in_the_wild_sketch %}<button type="button" class="sketch" aria-expanded="true" aria-controls="in-the-wild-text" aria-label="In the wild: show the story">{% if c.in_the_wild_image %}<img src="{{ c.in_the_wild_image | relative_url }}" alt="{{ c.in_the_wild_image_alt }}" width="768" height="512">{% else %}{% include drawings/sketches/{{ c.in_the_wild_sketch }}.svg %}{% endif %}<span class="hint" aria-hidden="true">Tap to turn over ↻</span></button>{% endif %}
+          <div class="hist-text" id="in-the-wild-text">
+            <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a href="{{ c.in_the_wild_link }}">Source</a>{% endif %}</p>
+            {% if c.in_the_wild_image or c.in_the_wild_sketch %}<button type="button" class="back-to-sketch" hidden>↺ Back to the picture</button>{% endif %}
+          </div>
         </div>{% endif %}
       </div>
       {% endif %}
