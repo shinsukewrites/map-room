@@ -26,20 +26,19 @@ counter: >-
 first_put_image: /assets/illustrations/story-shape-first-put.webp
 first_put_image_alt: "A painted 1940s laboratory bench at night: a grey machine with dials feeding out a long paper strip of soft grey stripes, beside a microphone"
 first_put: >-
-  The sound spectrograph (Koenig, Dunn and Lacy, Bell Labs, 1946) first drew sound as pitch over time. Franco Moretti took the far view to books as “distant reading” in 2000.
+  The sound spectrograph (Bell Labs, 1946) drew sound as pitch over time. Franco Moretti took the far view to books as “distant reading” in 2000.
 first_put_link: https://languagelog.ldc.upenn.edu/myl/koenig1946.pdf
 in_the_wild_image: /assets/illustrations/story-shape-in-the-wild.webp
 in_the_wild_image_alt: "A painted candlelit wooden stage at night with a web of glowing dots and lines above it, two bright dots at its centre, one orange"
 in_the_wild: >-
-  In 2011 Moretti drew Hamlet as a network of who speaks to whom. In one
-  picture it showed that nearly everyone tied to both Claudius and Hamlet
-  ends up dead.
+  In 2011 Moretti drew Hamlet as a network of who speaks to whom. Nearly
+  everyone tied to both Claudius and Hamlet ends up dead.
 in_the_wild_link: https://newleftreview.org/issues/ii68/articles/franco-moretti-network-theory-plot-analysis
 next_label: Where has it been used?
 field_task: >-
   Take a short story you love. Mark each paragraph A, D, T, S or B (action,
   dialogue, thought, setting, backstory) and give it a 0–10 temperature. Shade
-  five rows. Ask a friend to do the same: where do you disagree?
+  five rows. Ask a friend to try it too: where do you differ?
 stamp: SEE<br>THE<br>WHOLE
 related:
   - card: shapes-of-stories
