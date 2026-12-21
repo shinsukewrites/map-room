@@ -15,10 +15,6 @@ Each card starts from a study session or from the route. Claude drafts the card 
 
 Each card has a friendly front: a definition, a real-feeling example, why it works or fails, what to do about it, a field task, and the cards it joins up with. Behind it, the read-more page has the academic layer: more depth, different positions, and sources.
 
-## Rhythm
-
-One card a day until 3 January 2027, then one a week.
-
 ## Follow along
 
 The [RSS feed]({{ '/feed.xml' | relative_url }}) shows each new card as a picture, followed by its links. Comments will come later.
