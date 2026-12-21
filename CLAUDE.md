@@ -81,6 +81,12 @@ node tools/render-cards.mjs          # all cards, or pass slugs
 
 The site builds on GitHub Pages from `main`, at https://shinsukewrites.github.io/map-room/.
 
+## How-to notes for Jim
+
+Jim wants to be able to run the site without Claude, and maybe make a card by hand that Claude then checks. Keep short how-to notes next to what they explain (`_cards/README.md`, `_more/README.md`, `_includes/drawings/README.md`, `tools/README.md`), not all in the top README. When a run changes how something works, update the note beside it. Folder READMEs inside `_cards/`, `_more/` and `_includes/` must stay in `exclude` in `_config.yml`.
+
+If a pull request has a card Jim made by hand, check it against this file, fix small slips, and list anything bigger in the PR for him.
+
 ## Later
 
 - giscus comments (GitHub Discussions).
