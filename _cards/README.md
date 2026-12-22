@@ -14,6 +14,8 @@ Each file here is one card's front. The file name is the card's slug and its web
 
 The card opens on the situation (`specimen`) and a `question`. A tap shows the idea: the drawing, `definition`, `why` and `counter`. Another tap shows `first_put` and `in_the_wild`, each with a "Find out more" link (`first_put_link`, `in_the_wild_link`), then the `field_task` and `related`. "Read more" turns the card over to its page in `_more/`. Only put a real case in `in_the_wild` if you can link to a reliable page about it. For the links, prefer the inspiring source (the original text, a recording, a national archive or official record) and use Wikipedia when there's nothing better. Check every link opens before you merge.
 
+**Bridge cards.** Set `kind: bridge`, leave out `hub`, and name the two topics in `joins`, using card slugs: `joins: [logic-and-argument, shapes-of-stories]`. An idea card's slug counts as its topic. The map draws a lit path between them; without two different written topics the card isn't on the map. If the path or its name sits on top of something, set `bend`: how far the path curves, as a percentage of its length (12 if left out; a minus number curves it the other way). The name always sits on the outside of the curve.
+
 **Headings.** “Why it fails” and “Counter-move” are the defaults, and they suit fallacies only. For any other idea, set `why_label` and `counter_label` to words that fit, such as “Where it helps and misleads” and “Use it”.
 
 **Pictures.** Every card has two painted pictures, `first_put_image` and `in_the_wild_image`, each with an `_image_alt`. `tools/README.md` says how to paint one.

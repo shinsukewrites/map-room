@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%} The words of every card, front and back, for the search box on the home page (assets/js/route-finder.js). {%- endcomment -%}
+{%- assign cards = site.cards | sort: 'number' -%}
+[
+{%- for c in cards -%}
+{%- assign back = site.more | where: 'slug', c.slug | first -%}
+{%- capture idea -%}{{ c.specimen }} {{ c.question }} {{ c.why }} {{ c.counter }}{%- endcapture -%}
+{%- capture world -%}{{ c.first_put }} {{ c.in_the_wild }} {{ c.field_task }}{%- endcapture -%}
+{%- capture links -%}{% for r in c.related %}{% if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{{ rc.title }}{% else %}{{ r.topic }}{% endif %}: {{ r.how }}. {% endfor %}{%- endcapture -%}
+{
+"slug": {{ c.slug | jsonify }},
+"url": {{ c.url | relative_url | jsonify }},
+"number": {{ c.number | jsonify }},
+"kind": {{ c.kind | jsonify }},
+"area": {{ c.area | jsonify }},
+"title": {{ c.title | jsonify }},
+"aka": {{ c.aka | default: '' | strip_html | jsonify }},
+"definition": {{ c.definition | strip_html | normalize_whitespace | jsonify }},
+"idea": {{ idea | replace: '<br>', ' ' | strip_html | normalize_whitespace | jsonify }},
+"world": {{ world | replace: '<br>', ' ' | strip_html | normalize_whitespace | jsonify }},
+"links": {{ links | strip_html | normalize_whitespace | jsonify }},
+"back": {{ back.content | default: '' | markdownify | strip_html | normalize_whitespace | jsonify }}
+}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

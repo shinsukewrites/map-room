@@ -29,16 +29,47 @@
   {%- endfor -%}
 {%- endfor -%}
 
-{%- comment -%} 2. Work out the links: "from|to|kind|label" {%- endcomment -%}
 {%- assign edges = "" | split: "" -%}
 {%- assign seen = "" | split: "" -%}
+
+{%- comment -%}
+  2. Place the bridge cards. Each is a curve between the hubs of the two cards in its `joins`,
+  with its marker halfway along: "key|x|y||x1|y1|control x|control y|x2|y2".
+  A bridge without two different written topics is left off. Pairs added to `seen` get no plain link.
+{%- endcomment -%}
+{%- assign bridges = allcards | where: 'kind', 'bridge' -%}
+{%- assign placed = "" | split: "" -%}
+{%- for b in bridges -%}
+  {%- assign ends = "" | split: "" -%}
+  {%- for j in b.joins -%}
+    {%- assign jc = allcards | where: 'slug', j | first -%}
+    {%- if jc.kind == 'hub' -%}{%- assign jkey = 'hub:' | append: jc.slug -%}{%- else -%}{%- assign jkey = 'hub:' | append: jc.hub -%}{%- endif -%}
+    {%- for p in pos -%}{%- assign f = p | split: '|' -%}{%- if f[0] == jkey -%}{%- assign ends = ends | push: p -%}{%- endif -%}{%- endfor -%}
+  {%- endfor -%}
+  {%- assign ends = ends | uniq -%}
+  {%- if ends.size == 2 -%}
+    {%- assign e1 = ends[0] | split: '|' -%}{%- assign e2 = ends[1] | split: '|' -%}
+    {%- assign bend = b.bend | default: 12 -%}
+    {%- assign ox = e1[2] | minus: e2[2] | times: bend | divided_by: 100 -%}{%- assign oy = e2[1] | minus: e1[1] | times: bend | divided_by: 100 -%}
+    {%- assign bx = e1[1] | plus: e2[1] | divided_by: 2 | plus: ox -%}{%- assign by = e1[2] | plus: e2[2] | divided_by: 2 | plus: oy -%}
+    {%- assign bkey = 'bridge:' | append: b.slug -%}
+    {%- capture k -%}{{ bkey }}|{{ bx }}|{{ by }}||{{ e1[1] }}|{{ e1[2] }}|{{ bx | plus: ox }}|{{ by | plus: oy }}|{{ e2[1] }}|{{ e2[2] }}{%- endcapture -%}
+    {%- assign pos = pos | push: k -%}
+    {%- assign placed = placed | push: bkey -%}
+    {%- capture pairs -%}{{ bkey }}>{{ e1[0] }}|{{ bkey }}>{{ e2[0] }}|{{ e1[0] }}>{{ bkey }}|{{ e2[0] }}>{{ bkey }}|{{ e1[0] }}>{{ e2[0] }}|{{ e2[0] }}>{{ e1[0] }}{%- endcapture -%}
+    {%- assign pairs = pairs | split: '|' -%}
+    {%- assign seen = seen | concat: pairs -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} 3. Work out the links: "from|to|kind|label" {%- endcomment -%}
 {%- for c in allcards -%}
-  {%- if c.kind == 'hub' -%}{%- assign okey = 'hub:' | append: c.slug -%}{%- else -%}{%- assign okey = 'hub:' | append: c.hub -%}{%- endif -%}
+  {%- if c.kind == 'hub' -%}{%- assign okey = 'hub:' | append: c.slug -%}{%- elsif c.kind == 'bridge' -%}{%- assign okey = 'bridge:' | append: c.slug -%}{%- unless placed contains okey -%}{%- continue -%}{%- endunless -%}{%- else -%}{%- assign okey = 'hub:' | append: c.hub -%}{%- endif -%}
   {%- for r in c.related -%}
     {%- assign tkey = nil -%}{%- assign kind = 'potential' -%}{%- assign label = r.topic -%}
     {%- if r.card -%}{%- assign rc = site.cards | where: 'slug', r.card | first -%}{%- else -%}{%- assign rc = site.cards | where: 'title', r.topic | first -%}{%- endif -%}
     {%- if rc -%}
-        {%- if rc.kind == 'hub' -%}{%- assign tkey = 'hub:' | append: rc.slug -%}{%- else -%}{%- assign tkey = 'hub:' | append: rc.hub -%}{%- endif -%}
+        {%- if rc.kind == 'hub' -%}{%- assign tkey = 'hub:' | append: rc.slug -%}{%- elsif rc.kind == 'bridge' -%}{%- assign tkey = 'bridge:' | append: rc.slug -%}{%- unless placed contains tkey -%}{%- assign tkey = nil -%}{%- endunless -%}{%- else -%}{%- assign tkey = 'hub:' | append: rc.hub -%}{%- endif -%}
         {%- assign kind = 'solid' -%}{%- assign label = rc.title -%}
     {%- else -%}
       {%- assign tkey = 'topic:' | append: r.topic -%}
@@ -63,7 +94,7 @@
 <div class="map-scroll">
 <svg class="map-svg" viewBox="0 0 1200 760" role="group" aria-labelledby="map-title map-desc">
   <title id="map-title">The Map Room: a map of every area, topic and card</title>
-  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines and rings are planned topics, not written yet.</desc>
+  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines and rings are planned topics, not written yet.{% if placed.size > 0 %} Glowing paths with a diamond halfway are bridge cards, each joining two topics.{% endif %}</desc>
   <style>
     .map-svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
     .map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.95; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
@@ -77,6 +108,10 @@
     .map-svg .edge { stroke: #F7F3EA; stroke-width: 2; }
     .map-svg .edge.potential { stroke-opacity: 0.45; stroke-dasharray: 6 6; }
     .map-svg .edge.solid { stroke-opacity: 0.85; }
+    .map-svg .bridge-glow { stroke: #FFE9A8; stroke-width: 13; stroke-opacity: 0.2; stroke-linecap: round; }
+    .map-svg .bridge-line { stroke: #FFE9A8; stroke-width: 4; stroke-linecap: round; }
+    .map-svg .bridge-node .halo { fill: #FFE9A8; fill-opacity: 0.25; }
+    .map-svg .bridge-node .dot { fill: #FFE9A8; }
     .map-svg .node { cursor: pointer; }
     .map-svg .node:hover .card-label, .map-svg .node:focus .card-label { fill: #F5A23A; text-decoration: underline; }
     .map-svg .node:hover .dot, .map-svg .node:focus .dot { fill: #F5A23A; }
@@ -113,6 +148,20 @@
     {%- assign ddx = x2 | minus: x1 | abs -%}{%- assign ddy = y2 | minus: y1 | abs -%}{%- assign bow = ddx | plus: ddy | divided_by: 9 -%}
     {%- assign mx = x1 | plus: x2 | divided_by: 2 -%}{%- assign my = y1 | plus: y2 | divided_by: 2 | minus: bow -%}
     <path class="edge {{ ef[2] }}" d="M{{ x1 }} {{ y1 }} Q{{ mx }} {{ my }} {{ x2 }} {{ y2 }}" fill="none"><title>{{ ef[3] }}</title></path>
+  {%- endfor -%}
+
+  {%- comment -%} Bridge cards: the lit paths. Their markers come last, on top of everything {%- endcomment -%}
+  {%- for p in pos -%}
+    {%- assign f = p | split: '|' -%}
+    {%- if placed contains f[0] -%}
+      {%- assign bslug = f[0] | remove_first: 'bridge:' -%}
+      {%- assign b = bridges | where: 'slug', bslug | first -%}
+      <g class="bridge-path" fill="none">
+        <title>{{ b.title }} (bridge): {{ b.definition }}</title>
+        <path class="bridge-glow" d="M{{ f[4] }} {{ f[5] }} Q{{ f[6] }} {{ f[7] }} {{ f[8] }} {{ f[9] }}"/>
+        <path class="bridge-line" d="M{{ f[4] }} {{ f[5] }} Q{{ f[6] }} {{ f[7] }} {{ f[8] }} {{ f[9] }}"/>
+      </g>
+    {%- endif -%}
   {%- endfor -%}
 
   {%- comment -%} Areas {%- endcomment -%}
@@ -178,6 +227,30 @@
           <text class="hub-label" x="{{ hx }}" y="{{ hy | plus: 50 }}" text-anchor="middle">{{ h.title }}</text>
         </a>
       </g>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} Bridge cards: the markers. progress.js puts the done ring round the circle {%- endcomment -%}
+  {%- for p in pos -%}
+    {%- assign f = p | split: '|' -%}
+    {%- if placed contains f[0] -%}
+      {%- assign bslug = f[0] | remove_first: 'bridge:' -%}
+      {%- assign b = bridges | where: 'slug', bslug | first -%}
+      {%- comment -%} The name goes on the outside of the curve: beside a steep path, above or below a flat one {%- endcomment -%}
+      {%- assign bx = f[1] | plus: 0 -%}{%- assign by = f[2] | plus: 0 -%}
+      {%- assign ox = f[6] | minus: bx -%}{%- assign oy = f[7] | minus: by -%}
+      {%- assign ax = ox | abs -%}{%- assign ay = oy | abs -%}
+      {%- assign lx = bx -%}{%- assign ly = by | plus: 5 -%}{%- assign anchor = 'middle' -%}
+      {%- if ax > ay and ox > 0 -%}{%- assign lx = bx | plus: 22 -%}{%- assign anchor = 'start' -%}
+      {%- elsif ax > ay -%}{%- assign lx = bx | minus: 22 -%}{%- assign anchor = 'end' -%}
+      {%- elsif oy < 0 -%}{%- assign ly = by | minus: 22 -%}
+      {%- else -%}{%- assign ly = by | plus: 31 -%}{%- endif -%}
+      <a class="node card-node bridge-node" data-slug="{{ b.slug }}" href="{{ b.url | relative_url }}">
+        <title>{{ b.title }} (bridge): {{ b.definition }}</title>
+        <circle class="halo" cx="{{ f[1] }}" cy="{{ f[2] }}" r="17"/>
+        <path class="dot" d="M{{ f[1] }} {{ f[2] | minus: 11 }}l11 11l-11 11l-11 -11z"/>
+        <text class="card-label" x="{{ lx }}" y="{{ ly }}" text-anchor="{{ anchor }}">{{ b.title }}</text>
+      </a>
     {%- endif -%}
   {%- endfor -%}
 </svg>

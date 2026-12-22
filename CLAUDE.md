@@ -45,6 +45,8 @@ The Map Room is a public card site where Claude turns Jim's study route into a s
 | `title` | The idea's name |
 | `kind` | `hub`, `small` (shown as "Idea card") or `bridge` |
 | `hub` | Slug of the hub card (small cards) |
+| `joins` | Bridge cards only, and required there: the slugs of two cards from different topics, e.g. `[logic-and-argument, shapes-of-stories]`. The home map draws a lit path between their hubs. Check the map after building |
+| `bend` | Optional, bridge cards only: how far the path curves on the map, as a percentage of its length. Default 12; a minus number curves it the other way |
 | `number` | Running number across the whole site, never reused |
 | `area` | Route area, e.g. `Thinking tools`, `Psychology` |
 | `date` | Publish time. **Must not be in the future** at build time, or Jekyll skips the card. Use the run's date with an early time |
@@ -86,7 +88,7 @@ The academic layer: more depth, different positions, and sources. Use `##` headi
 
 ## Look and tone
 
-- The site's way in is the map (home page), then the route finder (which suggests a trail from what a visitor types), then cards. Trails aren't listed on the home page. The All cards page shows one deck per topic: the hub card on top, its idea cards dealt out when the deck is spread, so new cards join their deck by themselves. The logo is a signpost. Target or crosshair imagery belongs only in card drawings where the idea really is about aiming at something.
+- The site's way in is the map (home page), then the Plan your route box (which searches every card, front and back, and suggests a trail from what a visitor types), then cards. Trails aren't listed on the home page. The All cards page shows one deck per topic: the hub card on top, its idea cards dealt out when the deck is spread, so new cards join their deck by themselves. The logo is a signpost. Target or crosshair imagery belongs only in card drawings where the idea really is about aiming at something.
 - Navy band (`#14213D`) with a signal-orange accent (`#F5A23A`) on cream (`#F7F3EA`), over a sand ground (`#DCD6C8`). Fonts are self-hosted: Space Grotesk, Inter, JetBrains Mono.
 - Painted pictures for First put and In the wild on every card: soft and painterly, not cartoon, no people, no text, scenes rather than copies of real photos, made with `tools/make-illustration.py`. The main card drawing stays a diagram, never a generated image (Jim's call, 21 December 2026).
 - One simple drawing per card, 544 × 170 viewBox, in the style of the others: faint grid, cream shapes, orange for the point of the idea, short JetBrains Mono captions in capitals. Give the `<svg>` `role="img"` and an `aria-label` describing it. No people.
