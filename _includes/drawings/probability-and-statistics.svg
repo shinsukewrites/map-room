@@ -1,0 +1,14 @@
+<svg viewBox="0 0 544 170" role="img" aria-label="A jar of ten marbles, three of them orange, and a handful of five with two orange. An arrow marked probability runs from jar to handful; an orange arrow marked statistics runs back from handful to jar"><g stroke="#F7F3EA" stroke-opacity="0.14" stroke-width="1" aria-hidden="true"><path d="M0 42H544M0 85H544M0 128H544M68 0V170M136 0V170M204 0V170M272 0V170M340 0V170M408 0V170M476 0V170"/></g>
+<path d="M62 32H136M66 32V44C52 48 46 56 46 68V120C46 127 50 131 57 131H141C148 131 152 127 152 120V68C152 56 146 48 132 44V32" fill="none" stroke="#F7F3EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="66" cy="116" r="9" fill="#F7F3EA"/><circle cx="88" cy="116" r="9" fill="#F5A23A"/><circle cx="110" cy="116" r="9" fill="#F7F3EA"/><circle cx="132" cy="116" r="9" fill="#F7F3EA"/><circle cx="66" cy="94" r="9" fill="#F7F3EA"/><circle cx="88" cy="94" r="9" fill="#F7F3EA"/><circle cx="110" cy="94" r="9" fill="#F5A23A"/><circle cx="132" cy="94" r="9" fill="#F7F3EA"/><circle cx="77" cy="72" r="9" fill="#F5A23A"/><circle cx="121" cy="72" r="9" fill="#F7F3EA"/>
+<path d="M396 88C400 114 420 122 448 122S496 114 500 88" fill="none" stroke="#F7F3EA" stroke-width="3" stroke-linecap="round"/>
+<circle cx="424" cy="84" r="9" fill="#F5A23A"/><circle cx="448" cy="84" r="9" fill="#F7F3EA"/><circle cx="472" cy="84" r="9" fill="#F7F3EA"/><circle cx="436" cy="62" r="9" fill="#F7F3EA"/><circle cx="460" cy="62" r="9" fill="#F5A23A"/>
+<path d="M182 62H364M354 53l11 9-11 9" fill="none" stroke="#F7F3EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 104H184M194 95l-11 9 11 9" fill="none" stroke="#F5A23A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="274" y="32" text-anchor="middle" fill="#F7F3EA" fill-opacity="1" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5" font-weight="700">PROBABILITY</text>
+<text x="274" y="49" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">WHAT WILL I DRAW?</text>
+<text x="274" y="126" text-anchor="middle" fill="#F5A23A" fill-opacity="1" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5" font-weight="700">STATISTICS</text>
+<text x="274" y="143" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">WHAT’S IN THE JAR?</text>
+<text x="99" y="154" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">THE JAR</text>
+<text x="448" y="154" text-anchor="middle" fill="#F7F3EA" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">THE HANDFUL</text>
+</svg>

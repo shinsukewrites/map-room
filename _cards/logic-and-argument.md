@@ -40,8 +40,7 @@ related:
     how: the first of six everyday fallacies that live under this hub
   - card: straw-man
     how: valid reasoning, aimed at the wrong target
-  - topic: Probability and statistics
-    area: Thinking tools
+  - card: probability-and-statistics
     how: where arguments become a matter of degree
   - topic: Rhetoric and persuasion
     area: Language

@@ -33,8 +33,7 @@
   keywords: [war, conflict, risk, probability, statistics, maths, game theory, strategy, nuclear, deterrence, international relations, security, politics, geopolitics]
   steps:
     - card: slippery-slope
-    - topic: Probability and statistics
-      area: Thinking tools
+    - card: probability-and-statistics
     - topic: Game theory
       area: Economics
     - topic: Nuclear deterrence
