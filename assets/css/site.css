@@ -426,3 +426,11 @@ body.capture .card { width: 600px; }
 .route-form button:hover, .route-form button:focus-visible { background: var(--signal); color: var(--navy); }
 .route-none { color: var(--muted); margin: 0 0 20px; }
 .trail[hidden] { display: none; }
+.found-title { font-family: var(--display); font-size: 20px; margin: 0 0 12px; }
+#card-results { margin-bottom: 28px; }
+#card-results:empty { display: none; }
+#card-results .label:first-child { white-space: nowrap; }
+.found-in { margin: 0; font-size: 14px; color: var(--muted); }
+.found-in mark { background: none; color: var(--ink); font-weight: 700; }
+.tile.hub .found-in { color: #D9DEEA; }
+.tile.hub .found-in mark { color: var(--signal); }
