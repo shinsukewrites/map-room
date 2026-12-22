@@ -96,8 +96,8 @@ areas:
   - id: ai
     title: AI's view of the world
     names: [AI's view of the world, AI]
-    x: 600
-    y: 530
+    x: 660
+    y: 560
     strand: new strand
   - id: anthropology
     title: Anthropology and sociology
