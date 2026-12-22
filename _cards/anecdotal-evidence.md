@@ -33,8 +33,7 @@ field_task: >-
   Next time an advert leans on one customer’s story, ask what the missing
   customers would say. Then catch one anecdote you’ve used yourself.
 related:
-  - topic: Probability and statistics
-    area: Thinking tools
+  - card: probability-and-statistics
     how: a sample of one is a sample-size problem
   - topic: Cognitive biases
     area: Psychology

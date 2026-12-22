@@ -10,7 +10,7 @@ areas:
     x: 250
     y: 350
     route: 1
-    next: [Probability and statistics, Scientific method and evaluating evidence]
+    next: [Scientific method and evaluating evidence]
   - id: psychology
     title: Psychology
     names: [Psychology]

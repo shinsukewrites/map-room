@@ -35,8 +35,7 @@ field_task: >-
   rough percentage on each. What’s left at the bottom?
 stamp: LINKS<br>SHOWN<br>OR SAID?
 related:
-  - topic: Probability and statistics
-    area: Thinking tools
+  - card: probability-and-statistics
     how: chained odds multiply down
   - topic: Nuclear deterrence
     area: Geopolitics
