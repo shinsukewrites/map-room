@@ -45,6 +45,8 @@ The Map Room is a public card site where Claude turns Jim's study route into a s
 | `title` | The idea's name |
 | `kind` | `hub`, `small` (shown as "Idea card") or `bridge` |
 | `hub` | Slug of the hub card (small cards) |
+| `joins` | Bridge cards only, and required there: the slugs of two cards from different topics, e.g. `[logic-and-argument, shapes-of-stories]`. The home map draws a lit path between their hubs. Check the map after building |
+| `bend` | Optional, bridge cards only: how far the path curves on the map, as a percentage of its length. Default 12; a minus number curves it the other way |
 | `number` | Running number across the whole site, never reused |
 | `area` | Route area, e.g. `Thinking tools`, `Psychology` |
 | `date` | Publish time. **Must not be in the future** at build time, or Jekyll skips the card. Use the run's date with an early time |
