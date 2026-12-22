@@ -27,14 +27,18 @@ description: A map of knowledge, one card at a time. Start anywhere and follow t
 
   <section class="route-finder" aria-labelledby="route-title">
     <h2 class="section-title" id="route-title">Plan your route</h2>
-    <p class="section-note">Say what you're studying, or want more of, and the map suggests a way across it.</p>
-    <form class="route-form" id="route-form" role="search">
-      <label for="route-q" class="visually-hidden">What are you studying?</label>
-      <input id="route-q" type="search" placeholder="e.g. debating, biases, war, AI" autocomplete="off">
-      <button type="submit">Find a route</button>
+    <p class="section-note">Say what you're studying, or what you half remember. The map finds the cards that touch on it, and suggests a way across.</p>
+    <form class="route-form" id="route-form" role="search" data-index="{{ '/search.json' | relative_url }}">
+      <label for="route-q" class="visually-hidden">What are you studying, or trying to remember?</label>
+      <input id="route-q" type="search" placeholder="e.g. debating, war, Vonnegut" autocomplete="off">
+      <button type="submit">Find it</button>
     </form>
-    <p class="route-none" id="route-none" hidden>No set route for that yet. The map above still has every card, or try a broader word, such as psychology, politics or AI.</p>
-    <ul class="trails" id="route-results" aria-live="polite">
+    <p class="route-none" id="route-none" hidden>Nothing on that yet. Try another word, or a broader one, such as psychology, politics or AI.</p>
+    <p class="visually-hidden" id="route-status" role="status"></p>
+    <h3 class="found-title" id="cards-title" hidden>Cards</h3>
+    <ul class="tiles" id="card-results"></ul>
+    <h3 class="found-title" id="trails-title" hidden>Routes</h3>
+    <ul class="trails" id="route-results">
       {% for t in site.data.trails %}{% include trail.html trail=t hidden=true %}{% endfor %}
     </ul>
   </section>
