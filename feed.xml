@@ -9,6 +9,11 @@ layout: null
   <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
   <description>{{ site.description | xml_escape }}</description>
   <language>en-gb</language>
+  <image>
+    <url>{{ '/assets/lantern/feed.png' | absolute_url }}</url>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ '/' | absolute_url }}</link>
+  </image>
   <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
   {%- assign cards = site.cards | sort: 'date' | reverse %}
   {%- for c in cards limit: 30 %}

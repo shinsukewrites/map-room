@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/lantern/touch-icon.png' | relative_url }}">
 </head>
 <body{% if page.capture %} class="capture"{% endif %}>
 {% unless page.capture %}
@@ -14,7 +15,7 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true" fill="none" stroke-linejoin="round"><path d="M10 2v21" stroke="#F7F3EA" stroke-width="2" stroke-linecap="round"/><path d="M11 4h8l2.5 2.5L19 9h-8z" fill="#F5A23A" stroke="#F5A23A" stroke-width="1.5"/><path d="M9 11H3L.8 13.5 3 16h6z" fill="#F7F3EA" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+      <img class="brand-lantern" src="{{ '/assets/lantern/lantern.webp' | relative_url }}" alt="" width="31" height="40">
       The Map Room
     </a>
     <nav class="site-nav" aria-label="Main">
