@@ -1,6 +1,6 @@
 # The Map Room: instructions for Claude
 
-The Map Room is a public card site where Claude turns Jim's study route into one idea card a day, then one a week, with the links between topics as the main point. Scheduled runs read this file, so it is the source of truth for how a run works.
+The Map Room is a public card site where Claude turns Jim's study route into a steady run of idea cards, with the links between topics as the main point. Scheduled runs read this file, so it is the source of truth for how a run works.
 
 ## Purpose
 
@@ -19,12 +19,14 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 
 ## Schedule
 
-- One card a day until 3 January 2027, then one a week from 4 January 2027. The weekly rate gets fixed once usage per run is known.
+- **Three cards a day from 23 December 2026 to 3 January 2027**, following the *Holiday rota* in the Map Room curriculum, so that every area on the map gets at least two cards.
+- **From 4 January 2027: not decided.** Jim and Claude review the holiday run in the Sunday letter on 3 January (card quality, usage, image spend, which areas Jim enjoyed) and Jim picks the schedule. No scheduled cards from 4 January until he has. Then update this section, the scheduled task and the curriculum.
+- Pictures are capped at £5 a month. Say in each card PR how many were painted, repaints included.
 - A weekly letter to Jim, Sundays at about 9am UK time from 27 December 2026: what changed on the site that week and why, and a question or two inviting his feedback as a user. It reads and reports only. Jim's feedback shapes the next design decisions.
 
 ## Each run
 
-1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below), or, when the new card's number is a multiple of 3, the next school-core topic (see Route). A hub card comes first for each new topic, then its idea cards, one per run.
+1. **Pick the topic.** Use the one Jim has raised, if any. Otherwise take the next on the route (below); during the holiday run, take the day's three from the *Holiday rota*. A hub card comes first for each new topic, then its idea cards. In a run of several cards, do steps 1 to 8 for one card, merge it, and start the next from the updated `main`.
 2. **Write the card** in `_cards/<slug>.md` and its read-more page in `_more/<slug>.md` (same slug). Follow "How a card reads" below: a situation and question first, then the idea, then a checked origin and real case.
 3. **Draw its picture** in `_includes/drawings/<slug>.svg` (see Look), and **paint its two pictures** for First put and In the wild with `tools/make-illustration.py` (see Look). Look at each one before using it, and paint it again if it shows something wrong, such as text, people, or the wrong number of things.
 4. **Link it up.** Fill `related` on the new card. Where the new card connects to older ones, add it to their `related` lists too. A related item is either `card: <slug>` (an existing card) or `topic:` plus `area:` (a topic still on the route).
@@ -33,7 +35,7 @@ The Map Room is a public card site where Claude turns Jim's study route into one
 7. **Open a pull request** from a `claude/` branch, assigned to `shinsukewrites`. Never push to `main`.
    - **A routine card PR, Claude merges itself** once `jekyll build` runs with no errors and the card's PNG renders. Routine means the PR only adds or edits cards and their parts: `_cards/`, `_more/`, `_includes/drawings/`, `assets/cards/`, other cards' `related` lists, and the `next` lists and trail steps or keywords in `_data/`. Squash-merge it with `gh api -X PUT repos/shinsukewrites/map-room/pulls/<n>/merge -f merge_method=squash`, then check the Pages run in `actions/runs` succeeds. Jim reads it in the weekly letter and can ask for any change.
    - **Anything else waits for Jim**: layouts, includes other than drawings, CSS, JavaScript, `_config.yml`, the map's areas or positions, this file, the READMEs, or a change to how the site works. Put such changes in their own PR, never in a card PR, and leave it for Jim to merge.
-   - If a card PR can't be merged (build error, conflict), leave it open and say why in the PR.
+   - If a card PR can't be merged (build error, conflict), leave it open, say why in the PR, and write no more cards that run. The next run mends and merges it before writing anything new; if it can't, it stops and tells Jim.
 8. **Keep the Map Room curriculum up to date.** Tick off a topic once its hub and idea cards are done, add a line to its session log, and park open questions under To revisit. Add new topics and strands there when Jim raises them.
 
 ## Card fields (front matter in `_cards/`)
@@ -95,7 +97,7 @@ The academic layer: more depth, different positions, and sources. Use `##` headi
 
 Follow the Map Room curriculum, and keep it current. Thinking tools first (Logic and argument done; next: Probability and statistics, then Scientific method and evaluating evidence), then Psychology, Economics, History, Politics, Geopolitics. Language and literature is home ground, treated as deepening. Biology, Chemistry, Physics, Engineering and technology (which includes IT) and Geography and earth sciences are dropped in every few runs. Philosophy and ethics is an area of its own from 21 December 2026, and Philosophy basics lives there. Science was split into Biology, Chemistry and Physics on 21 December 2026, and Mathematics added as an area, for the school-core topics. Two strands from 21 December 2026: Anthropology and sociology (Guns, Germs, and Steel fits as a Debated card) and AI's view of the world (often Speculative).
 
-**School core** (from 21 December 2026). Jim wants the route to cover England's core school curriculum from Key Stage 2 to A level, with degree level later. The *School coverage* tab of the Map Room curriculum lists the gaps, 63 new topics with the level each starts at (KS2, KS3, GCSE, A level), and their order: lowest level first, rotating subjects. A card whose number is a multiple of 3 takes the next school-core topic: its hub first, then its idea cards. Tick the topic off in that tab as well as in its area.
+**School core** (from 21 December 2026). Jim wants the route to cover England's core school curriculum from Key Stage 2 to A level, with degree level later. The *School coverage* tab of the Map Room curriculum lists the gaps, 63 new topics with the level each starts at (KS2, KS3, GCSE, A level), and their order: lowest level first, rotating subjects. The *Holiday rota* builds these in: the first seven school-core topics each get a hub and an idea card. How often they come round after 3 January is part of the review. Tick the topic off in that tab as well as in its area.
 
 ## Local build
 
