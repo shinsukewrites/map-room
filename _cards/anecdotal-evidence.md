@@ -35,8 +35,7 @@ field_task: >-
 related:
   - card: probability-and-statistics
     how: a sample of one is a sample-size problem
-  - topic: Cognitive biases
-    area: Psychology
+  - card: cognitive-biases
     how: the availability bias makes vivid cases feel common
   - card: bandwagon
     how: the mirror image, with one voice standing in for many
