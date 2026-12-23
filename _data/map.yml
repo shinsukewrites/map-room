@@ -54,7 +54,6 @@ areas:
     x: 120
     y: 80
     strand: school core
-    next: [Number and place value]
   - id: biology
     title: Biology
     names: [Biology, Science]
