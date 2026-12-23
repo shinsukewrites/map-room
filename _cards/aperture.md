@@ -43,8 +43,7 @@ stamp: WHAT’S<br>IN<br>FOCUS?
 related:
   - card: story-shape
     how: signed readings side by side show each reader’s focus
-  - topic: Cognitive biases
-    area: Psychology
+  - card: cognitive-biases
     how: when a narrow focus stops being chosen and becomes habit
   - topic: Comparing AI models
     area: AI's view of the world

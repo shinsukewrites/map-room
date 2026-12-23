@@ -43,8 +43,7 @@ related:
   - topic: Scientific method and evaluating evidence
     area: Thinking tools
     how: which counts to trust
-  - topic: Cognitive biases
-    area: Psychology
+  - card: cognitive-biases
     how: why gut feeling misjudges chance
 script: >-
   The app said a thirty per cent chance of rain, and it poured. So was the
