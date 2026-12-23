@@ -42,12 +42,14 @@ field_task: >-
 stamp: WHAT’S<br>IN<br>FOCUS?
 related:
   - card: story-shape
-    how: signed readings side by side show each reader’s focus
+    how: each reader’s focus, side by side
   - card: cognitive-biases
     how: when a narrow focus stops being chosen and becomes habit
   - topic: Comparing AI models
     area: AI's view of the world
-    how: run one task through several models to see each focus, not crown a winner
+    how: each model has its own focus
+  - card: philosophy-basics
+    how: when facts won’t settle it
 script: >-
   Three teachers mark one essay and land in three places. Who’s right? Maybe
   nobody slipped. Every reading has an aperture: shallow focus makes one thing

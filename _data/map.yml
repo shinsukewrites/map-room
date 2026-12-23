@@ -85,7 +85,6 @@ areas:
     x: 760
     y: 330
     strand: new area
-    next: [Philosophy basics]
   - id: earth
     title: Geography and earth sciences
     names: [Geography and earth sciences, Earth sciences, Geography]
