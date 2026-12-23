@@ -169,7 +169,10 @@
     {%- assign ahubs = hubcards | where: 'area', a.title -%}
     {%- if ahubs.size > 0 -%}
     <circle cx="{{ a.x }}" cy="{{ a.y }}" r="125" fill="#F7F3EA" fill-opacity="0.05"/>
-    <text class="area-label live" x="{{ a.x }}" y="{{ a.y | minus: 140 }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
+    {%- comment -%} The first two idea cards sit either side of the hub, so the area's name can stay close above it until there's a third {%- endcomment -%}
+    {%- assign akids = allcards | where: 'hub', ahubs[0].slug -%}
+    {%- if akids.size > 2 -%}{%- assign up = 140 -%}{%- else -%}{%- assign up = 42 -%}{%- endif -%}
+    <text class="area-label live" x="{{ a.x }}" y="{{ a.y | minus: up }}" text-anchor="middle">{% if a.route %}{{ a.route }} · {% endif %}{{ a.title | upcase }}</text>
     {%- else -%}
     <g class="area-node">
       {%- if a.next -%}

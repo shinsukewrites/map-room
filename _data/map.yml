@@ -14,32 +14,32 @@ areas:
   - id: psychology
     title: Psychology
     names: [Psychology]
-    x: 640
-    y: 250
+    x: 590
+    y: 310
     route: 2
   - id: economics
     title: Economics
     names: [Economics]
-    x: 900
+    x: 960
     y: 150
     route: 3
   - id: history
     title: History
     names: [History]
-    x: 1080
-    y: 320
+    x: 985
+    y: 395
     route: 4
   - id: politics
     title: Politics
     names: [Politics]
-    x: 860
-    y: 440
+    x: 765
+    y: 395
     route: 5
   - id: geopolitics
     title: Geopolitics
     names: [Geopolitics]
-    x: 1090
-    y: 570
+    x: 985
+    y: 510
     route: 6
   - id: language
     title: Language and literature
@@ -51,57 +51,57 @@ areas:
   - id: maths
     title: Mathematics
     names: [Mathematics, Maths]
-    x: 120
+    x: 130
     y: 80
     strand: school core
   - id: biology
     title: Biology
     names: [Biology, Science]
     x: 390
-    y: 95
+    y: 70
     strand: dropped in along the way
   - id: chemistry
     title: Chemistry
     names: [Chemistry]
-    x: 560
-    y: 60
+    x: 600
+    y: 130
     strand: dropped in along the way
   - id: physics
     title: Physics
     names: [Physics]
-    x: 710
-    y: 95
+    x: 800
+    y: 60
     strand: dropped in along the way
     next: [Forces and motion]
   - id: engineering
     title: Engineering and technology
     names: [Engineering and technology, Information technology, IT, Engineering]
-    x: 430
-    y: 690
+    x: 470
+    y: 668
     strand: dropped in along the way
   - id: philosophy
     title: Philosophy and ethics
     names: [Philosophy and ethics, Philosophy, Ethics]
-    x: 760
-    y: 330
+    x: 860
+    y: 290
     strand: new area
   - id: earth
     title: Geography and earth sciences
     names: [Geography and earth sciences, Earth sciences, Geography]
-    x: 720
-    y: 700
+    x: 740
+    y: 695
     strand: dropped in along the way
   - id: ai
     title: AI's view of the world
     names: [AI's view of the world, AI]
-    x: 660
-    y: 560
+    x: 740
+    y: 525
     strand: new strand
   - id: anthropology
     title: Anthropology and sociology
     names: [Anthropology and sociology, Anthropology, Sociology]
-    x: 1010
-    y: 650
+    x: 990
+    y: 625
     strand: new strand
 
 # Strands that feed an area, drawn as links in potential.
@@ -129,15 +129,17 @@ hub_slots:
   - [10, -230]
   - [240, 250]
 
-# Where idea cards sit round their hub, clockwise from the top. The bottom is left clear for the hub's name.
+# Where idea cards sit round their hub: the first two either side, then the top, then the gaps.
+# The bottom is left clear for the hub's name. Until an area's first hub has three idea cards, the area's
+# name sits close above the hub instead of above the ring of cards.
 card_slots:
+  - [95, 0]
+  - [-95, 0]
   - [0, -95]
   - [67, -67]
-  - [95, 0]
+  - [-67, -67]
   - [73, 61]
   - [-73, 61]
-  - [-95, 0]
-  - [-67, -67]
   - [40, -86]
   - [-40, -86]
   - [89, -32]
