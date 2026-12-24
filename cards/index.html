@@ -8,6 +8,11 @@ description: "Every card in The Map Room, as decks: one per topic, with the hub 
   <section class="hero">
     <h1>All cards</h1>
     <p>Every card so far, as decks. Each topic is a deck with its hub card on top; spread a deck to see its idea cards. For the bigger picture, see <a href="{{ '/' | relative_url }}">the map</a>.</p>
+    <div class="clear-all" hidden>
+      <p>Your field task notes and ticks are saved on this device only. On a shared device, clear them when you finish.</p>
+      <button type="button">Clear all my notes and ticks</button>
+    </div>
+    <p class="clear-all-said" role="status"></p>
   </section>
   {% assign areas = site.cards | sort: 'number' | map: 'area' | uniq %}
   {% for area in areas %}

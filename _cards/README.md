@@ -20,7 +20,7 @@ The card opens on the situation (`specimen`) and a `question`. A tap shows the i
 
 **Pictures.** Every card has two painted pictures, `first_put_image` and `in_the_wild_image`, each with an `_image_alt`. `tools/README.md` says how to paint one.
 
-**Field task notes.** On the page, "Notes and done" turns the field task over to a notes box and a tick. They're saved in the visitor's own browser only (localStorage, key `mapRoom.task.<slug>`), and a ticked task shows as a stamp on the card, on the map and on All cards. Nothing is sent anywhere, and another browser starts fresh.
+**Field task notes.** On the page, "Notes and done" turns the field task over to a notes box and a tick. They're saved in the visitor's own browser only (localStorage, key `mapRoom.task.<slug>`), and a ticked task shows as a stamp on the card, on the map and on All cards. Nothing is sent anywhere, and another browser starts fresh. "Clear notes and tick" in the box clears one card; "Clear all my notes and ticks" on All cards, shown only when something is saved, clears every card.
 
 **Decks.** The All cards page (`cards/index.html`) groups cards into one deck per hub, using each card's `kind` and `hub`. Get those two fields right and a new card lands in its deck by itself.
 
