@@ -17,8 +17,12 @@ layout: null
   <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
   {%- assign cards = site.cards | sort: 'date' | reverse %}
   {%- for c in cards limit: 30 %}
+  {%- comment %} The small WebP picture; the older PNG if a card has no WebP yet. {% endcomment %}
+  {%- assign pic = '/assets/cards/' | append: c.slug | append: '.webp' %}
+  {%- assign small = site.static_files | where: 'path', pic | first %}
+  {%- unless small %}{% assign pic = '/assets/cards/' | append: c.slug | append: '.png' %}{% endunless %}
   {%- capture body -%}
-  <p><a href="{{ c.url | absolute_url }}"><img src="{{ '/assets/cards/' | append: c.slug | append: '.png' | absolute_url }}" alt="The {{ c.title }} card: {{ c.definition | xml_escape }}" width="648"></a></p>
+  <p><a href="{{ c.url | absolute_url }}"><img src="{{ pic | absolute_url }}" loading="lazy" alt="The {{ c.title }} card: {{ c.definition | xml_escape }}" width="648"></a></p>
   <p><em>{{ c.specimen }}</em>{% if c.question %} {{ c.question }}{% endif %}</p>
   <p><strong>{{ c.title }}</strong>: {{ c.definition }}</p>
   {%- if c.in_the_wild %}
