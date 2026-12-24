@@ -20,7 +20,7 @@ One wet day can’t refute a 30% forecast, but many can test it. Gather every da
 
 ## Three traps
 
-**Relative risk without the baseline.** “Doubles your risk” sounds the same whether the risk goes from 1 in 7,000 to 2 in 7,000 or from 1 in 7 to 2 in 7. The first adds one case in 7,000 people; the second adds 1,000. Gerd Gigerenzer argues that giving the absolute figure in 1995 would have prevented much of the alarm.
+**[Relative risk]({{ '/cards/relative-and-absolute-risk/' | relative_url }}) without the baseline.** “Doubles your risk” sounds the same whether the risk goes from 1 in 7,000 to 2 in 7,000 or from 1 in 7 to 2 in 7. The first adds one case in 7,000 people; the second adds 1,000. Gerd Gigerenzer argues that giving the absolute figure in 1995 would have prevented much of the alarm.
 
 **Forgetting the base rate.** Suppose a disease affects 1 person in 1,000, and a test never misses it but wrongly flags 5% of healthy people. You test positive. How likely is it that you have the disease? Out of 1,000 people, about 1 is ill and about 50 are false alarms, so the answer is about 2%. When Casscells and colleagues put a question like this to 60 staff and students at Harvard teaching hospitals in 1978, fewer than one in five got it right, and the commonest answer was 95%. Counting people makes it easier. This is a bridge to **cognitive biases**.
 
