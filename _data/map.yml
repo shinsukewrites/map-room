@@ -72,7 +72,6 @@ areas:
     x: 800
     y: 60
     strand: dropped in along the way
-    next: [Forces and motion]
   - id: engineering
     title: Engineering and technology
     names: [Engineering and technology, Information technology, IT, Engineering]
