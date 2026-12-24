@@ -66,6 +66,8 @@
     var flip = task.querySelector('.task-flip');
     var text = task.querySelector('#task-text');
     var done = task.querySelector('#task-done');
+    var clear = task.querySelector('.task-clear');
+    var sure = false;
     var saved = {};
     try { saved = JSON.parse(store.getItem(key)) || {}; } catch (e) { saved = {}; }
     text.value = saved.notes || '';
@@ -73,6 +75,13 @@
     function mark() {
       task.classList.toggle('done', done.checked);
       flip.textContent = done.checked ? 'Done ✓ · your notes ↻' : (text.value ? 'Your notes ↻' : 'Notes and done ↻');
+      clear.hidden = !text.value && !done.checked;
+      askClear(false);
+    }
+    // Clearing takes two taps, so a stray one can't lose someone's notes.
+    function askClear(on) {
+      sure = on;
+      clear.textContent = on ? 'Tap again to clear' : 'Clear notes and tick';
     }
     function save() {
       if (!text.value && !done.checked) store.removeItem(key);
@@ -90,6 +99,14 @@
     mark();
     text.addEventListener('input', save);
     done.addEventListener('change', save);
+    clear.addEventListener('blur', function () { askClear(false); });
+    clear.addEventListener('click', function () {
+      if (!sure) { askClear(true); return; }
+      text.value = '';
+      done.checked = false;
+      save();
+      text.focus();
+    });
     flip.addEventListener('click', function () { turnTask(true); });
     task.querySelector('.task-back').addEventListener('click', function () { turnTask(false); });
   }

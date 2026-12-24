@@ -6,7 +6,7 @@ You need Ruby. In this folder, run once: `bundle config set --local path vendor/
 
 **Make the card pictures for the feed**
 
-You need Node and Google Chrome. Build the site first (`bundle exec jekyll build`), run `npm install` once, then `node tools/render-cards.mjs straw-man` for one card, or with no name for all of them. The pictures go in `assets/cards/`, with all three steps of the front open. Point it at Chrome with `CHROME=/path/to/chrome` if it isn't in the usual place.
+You need Node and Google Chrome. Build the site first (`bundle exec jekyll build`), run `npm install` once, then `node tools/render-cards.mjs straw-man` for one card, or with no name for all of them. The pictures go in `assets/cards/` as small WebP files (about 150 KB each, to save feed readers' mobile data), with all three steps of the front open. The older `.png` files there are only kept so entries people's feed readers saved earlier still show; nothing new uses them. Point it at Chrome with `CHROME=/path/to/chrome` if it isn't in the usual place.
 
 **Printing a card**
 

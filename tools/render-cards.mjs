@@ -1,7 +1,7 @@
-// Renders each card's front as a PNG for the RSS feed and the home page.
+// Renders each card's front as a WebP picture for the RSS feed.
 // Usage: build the site first (bundle exec jekyll build), then
 //   CHROME=/path/to/chrome node tools/render-cards.mjs [slug ...]
-// With no slugs it renders every card. Output: assets/cards/<slug>.png
+// With no slugs it renders every card. Output: assets/cards/<slug>.webp
 import { createServer } from 'node:http';
 import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
@@ -33,7 +33,7 @@ const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--font-render-hinting=none'],
 });
 const page = await browser.newPage();
-await page.setViewport({ width: 700, height: 1400, deviceScaleFactor: 2 });
+await page.setViewport({ width: 700, height: 1400, deviceScaleFactor: 1.5 });
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await mkdir(join(root, 'assets/cards'), { recursive: true });
 for (const slug of slugs) {
@@ -42,7 +42,7 @@ for (const slug of slugs) {
   // A ground-coloured margin round the card, as in the mock-up.
   await page.addStyleTag({ content: '.card-stage{padding:24px;background:#DCD6C8;width:648px;margin:0 auto}' });
   const el = await page.$('.card-stage');
-  await el.screenshot({ path: join(root, 'assets/cards', `${slug}.png`) });
+  await el.screenshot({ path: join(root, 'assets/cards', `${slug}.webp`), type: 'webp', quality: 80 });
   console.log('rendered', slug);
 }
 await browser.close();
