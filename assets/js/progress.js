@@ -41,4 +41,31 @@
   });
   var key = document.querySelector('.map-key .key-done');
   if (key && count) key.hidden = false;
+
+  // On the All cards page: one button that clears every card's notes and tick.
+  // It takes two taps, and touches only this site's field task entries.
+  var box = document.querySelector('.clear-all');
+  if (!box) return;
+  var btn = box.querySelector('button');
+  var said = document.querySelector('.clear-all-said');
+  var sure = false;
+  function saved() {
+    return Object.keys(store).filter(function (k) { return k.indexOf('mapRoom.task.') === 0; });
+  }
+  function ask(on) {
+    sure = on;
+    btn.textContent = on ? 'Tap again to clear every card' : 'Clear all my notes and ticks';
+  }
+  function show() { box.hidden = !saved().length; ask(false); }
+  show();
+  // Coming back with the Back button can show this page as it was before.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { said.textContent = ''; show(); } });
+  btn.addEventListener('blur', function () { ask(false); });
+  btn.addEventListener('click', function () {
+    if (!sure) { ask(true); return; }
+    saved().forEach(function (k) { store.removeItem(k); });
+    document.querySelectorAll('.tile-done').forEach(function (s) { s.remove(); });
+    show();
+    said.textContent = 'Cleared. No notes or ticks are left in this browser.';
+  });
 })();

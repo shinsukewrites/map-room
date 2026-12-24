@@ -244,6 +244,12 @@ body.capture .card { width: 600px; }
 .deck:not(.thick) .deck-top { box-shadow: 6px 6px 0 -1px var(--cream), 6px 6px 0 0 #C9C1AF; }
 .tile-done { align-self: flex-start; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--signal); color: var(--navy); padding: 3px 8px; border-radius: 6px; transform: rotate(-3deg); }
 .map-key li[hidden] { display: none; }
+.clear-all { margin-top: 18px; padding: 14px 18px; max-width: 620px; border: 2px dashed var(--navy); border-radius: 12px; }
+.clear-all[hidden], .clear-all-said:empty { display: none; }
+.hero .clear-all p, .hero .clear-all-said { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.hero .clear-all-said { margin: 18px 0 0; font-weight: 600; }
+.clear-all button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 2px solid var(--navy); border-radius: 8px; background: transparent; color: var(--navy); cursor: pointer; }
+.clear-all button:hover, .clear-all button:focus-visible { background: var(--signal); }
 .deck-count { margin-top: 4px; color: var(--signal) !important; }
 .deck-spread summary { display: inline-block; cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 16px; padding: 8px 16px; border: 2px solid var(--navy); border-radius: 10px; background: var(--cream); color: var(--navy); list-style: none; }
 .deck-spread summary::-webkit-details-marker { display: none; }
