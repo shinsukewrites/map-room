@@ -43,6 +43,8 @@ related:
   - topic: The security dilemma
     area: Geopolitics
     how: why both sides buy the bomber
+  - card: relative-and-absolute-risk
+    how: how many treated to help one?
 script: >-
   Come to the gig on Saturday. It’s free! I can’t afford it. But it’s free! So
   how can a free ticket cost too much? Because Saturday night can only be spent
