@@ -66,7 +66,8 @@
     var flip = task.querySelector('.task-flip');
     var text = task.querySelector('#task-text');
     var done = task.querySelector('#task-done');
-    var clear = task.querySelector('.task-clear');
+    // The stand-in keeps the card working if a browser still holds an older page.
+    var clear = task.querySelector('.task-clear') || document.createElement('button');
     var sure = false;
     var saved = {};
     try { saved = JSON.parse(store.getItem(key)) || {}; } catch (e) { saved = {}; }
