@@ -69,3 +69,17 @@
       area: Engineering and technology
     - topic: Scientific method and evaluating evidence
       area: Thinking tools
+- id: what-it-really-costs
+  title: What it really costs
+  blurb: From a free ticket that isn't free to why rivals keep buying bombers.
+  keywords: [economics, money, cost, costs, opportunity cost, budget, budgets, choice, choices, trade-off, trade-offs, spending, saving, shopping, price, prices, time, defence, business studies]
+  steps:
+    - card: scarcity
+    - card: false-dilemma
+    - card: cognitive-biases
+    - topic: Behavioural economics
+      area: Economics
+    - topic: Game theory
+      area: Economics
+    - topic: The security dilemma
+      area: Geopolitics

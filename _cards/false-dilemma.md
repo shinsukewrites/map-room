@@ -42,6 +42,8 @@ related:
     how: how framing narrows the options people even see
   - card: slippery-slope
     how: both shrink the future, to two roads or to one slide
+  - card: scarcity
+    how: when the either/or is real
 script: >-
   “Either we build the bypass, or the town dies.” Two choices, and one looks
   terrible, so the other wins. That’s a false dilemma. Real life usually has
