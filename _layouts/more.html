@@ -14,7 +14,8 @@ layout: default
     <div class="back-body">
       <p class="kicker"><span class="badge {{ c.confidence | downcase }}">{{ c.confidence }}</span></p>
       <p class="standfirst">{{ c.definition }}</p>
-      {{ content }}
+      {%- comment -%} Links to other sites open in a new tab; links within the Map Room stay in this one. {%- endcomment %}
+      {{ content | replace: '<a href="http', '<a target="_blank" rel="noopener" title="Opens in a new tab" href="http' }}
       <footer class="card-foot">
         <span class="site">The Map Room</span>
         <a href="{{ c.url | relative_url }}#front">↺ Back to the front</a>

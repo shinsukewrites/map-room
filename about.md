@@ -28,6 +28,6 @@ Each card has a friendly front: a definition, a real-feeling example, why it wor
 
 The [RSS feed]({{ '/feed.xml' | relative_url }}) shows each new card as a picture, followed by its links. Comments will come later.
 
-The Map Room is a sister site to [Unquiet Fabrications and Offerings](https://shinsukewrites.github.io/ufo/).
+The Map Room is a sister site to [Unquiet Fabrications and Offerings](https://shinsukewrites.github.io/ufo/){:target="_blank" rel="noopener" title="Opens in a new tab"}.
 
 </div>
