@@ -44,6 +44,8 @@ related:
   - topic: Scientific method and evaluating evidence
     area: Thinking tools
     how: strip away what hides the rule
+  - card: prehistoric-britain
+    how: hauling six tonnes without wheels
 script: >-
   Stop pushing the trolley and it stops. So moving things need a push. Then what
   pushes a puck across the ice? Nothing does. The trolley didn’t run out of push.
