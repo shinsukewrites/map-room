@@ -93,3 +93,14 @@
     - card: aperture
     - topic: Scientific method and evaluating evidence
       area: Thinking tools
+- id: why-neighbours-disagree
+  title: Why neighbours disagree
+  blurb: From two choices that should have been three to the point where a view becomes a team.
+  keywords: [politics, political, left, right, left wing, right wing, ideology, ideologies, socialism, conservatism, liberalism, conservative, liberal, socialist, government, voting, elections, parties, council, disagreement, values]
+  steps:
+    - card: false-dilemma
+    - card: political-ideologies
+    - card: scarcity
+    - card: straw-man
+    - topic: Polarisation
+      area: Politics
