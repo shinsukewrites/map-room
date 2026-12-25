@@ -51,8 +51,7 @@
       area: Science
     - topic: Artificial intelligence
       area: Engineering and technology
-    - topic: AI's view of the world
-      area: AI's view of the world
+    - card: ais-view-of-the-world
 - id: how-stories-work
   title: How stories work
   blurb: From a line on a napkin to what a computer can and can't see in a thousand novels.
@@ -83,3 +82,14 @@
       area: Economics
     - topic: The security dilemma
       area: Geopolitics
+- id: how-do-we-know
+  title: How do we know?
+  blurb: Reading a world you can't ask, from an old stone to a machine that has only read about lemons.
+  keywords: [knowledge, know, evidence, source, sources, clues, history, archaeology, archaeologist, prehistory, Stonehenge, Stone Age, dating, proof, trust, facts, checking, ChatGPT, Claude, chatbot, chatbots]
+  steps:
+    - card: prehistoric-britain
+    - card: probability-and-statistics
+    - card: ais-view-of-the-world
+    - card: aperture
+    - topic: Scientific method and evaluating evidence
+      area: Thinking tools

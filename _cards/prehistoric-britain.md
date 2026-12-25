@@ -44,6 +44,8 @@ related:
   - topic: How geography shapes cultures
     area: Anthropology and sociology
     how: when the sea made Britain an island
+  - card: ais-view-of-the-world
+    how: another reader of second-hand clues
 script: >-
   That big stone in the middle came from Scotland. They left no writing. Who
   says? The stone does. But how can a stone say where it’s from? Its grains have
