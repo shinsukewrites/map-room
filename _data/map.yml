@@ -32,8 +32,8 @@ areas:
   - id: politics
     title: Politics
     names: [Politics]
-    x: 765
-    y: 395
+    x: 822
+    y: 412
     route: 5
   - id: geopolitics
     title: Geopolitics
@@ -45,7 +45,7 @@ areas:
     title: Language and literature
     names: [Language, Language and literature]
     x: 130
-    y: 690
+    y: 604
     strand: home ground, for deepening
     next: [Story structure]
   - id: maths
@@ -75,8 +75,8 @@ areas:
   - id: engineering
     title: Engineering and technology
     names: [Engineering and technology, Information technology, IT, Engineering]
-    x: 470
-    y: 668
+    x: 545
+    y: 655
     strand: dropped in along the way
   - id: philosophy
     title: Philosophy and ethics
@@ -94,7 +94,7 @@ areas:
     title: AI's view of the world
     names: [AI's view of the world, AI]
     x: 740
-    y: 525
+    y: 538
     strand: new strand
   - id: anthropology
     title: Anthropology and sociology
@@ -121,7 +121,7 @@ feeds:
 hub_slots:
   - [0, 0]
   - [215, 100]
-  - [30, 225]
+  - [128, 162]
   - [180, -150]
   - [-170, -170]
   - [-170, 190]
