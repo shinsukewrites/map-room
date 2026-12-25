@@ -40,6 +40,8 @@ related:
     how: part of the persuader’s toolkit, and easy to miss in a speech
   - card: false-dilemma
     how: often teamed up, with the other view pushed to an extreme and set as the only alternative
+  - card: political-ideologies
+    how: name the value first, then argue
 script: >-
   “We should cut screen time.” “So you want to ban computers?” That’s a straw
   man: swap the real argument for a flimsy one, then knock it over. It looks
