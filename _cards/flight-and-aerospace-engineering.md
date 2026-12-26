@@ -38,8 +38,8 @@ stamp: WHAT<br>HOLDS<br>IT UP?
 related:
   - card: forces-and-motion
     how: push air down, get pushed up
-  - card: states-of-matter-and-particles
-    how: lift is countless particles hitting a wing
+  - card: thin-air
+    how: why a hot day can ground a plane
   - card: number-and-place-value
     how: pounds read as kilograms emptied the 767
   - topic: The history of flight and air power
