@@ -42,6 +42,8 @@ related:
     how: escalation ladders are slopes that sometimes really are slippery
   - card: false-dilemma
     how: both shrink the future, to two roads or to one slide
+  - card: the-security-dilemma
+    how: when each step really does push the next
 script: >-
   “Let them resit one test and soon grades mean nothing.” That’s a slippery
   slope. Each step might happen, but chance shrinks as the steps stack up:

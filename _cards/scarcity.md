@@ -40,8 +40,7 @@ related:
     how: some either/ors are real
   - card: cognitive-biases
     how: we forget the option no one mentions
-  - topic: The security dilemma
-    area: Geopolitics
+  - card: the-security-dilemma
     how: why both sides buy the bomber
   - card: relative-and-absolute-risk
     how: how many treated to help one?
