@@ -61,5 +61,22 @@ description: "Every card in The Map Room, as decks: one per topic, with the hub 
     {% endfor %}
   </ul>
   {% endif %}
+  {% assign more_kinds = 'thinker,landmark' | split: ',' %}
+  {% for kind in more_kinds %}
+  {%- assign marks = site.cards | where: 'kind', kind | sort: 'number' -%}
+  {% if marks.size > 0 %}
+  <h2 class="section-title">{{ kind | capitalize }} cards</h2>
+  <p class="section-note">{% if kind == 'thinker' %}People whose ideas run through several topics.{% else %}Named things somebody made that changed what people thought or did.{% endif %}</p>
+  <ul class="tiles">
+    {% for c in marks %}
+    <li class="tile" data-slug="{{ c.slug }}">
+      <div class="top"><span class="label">No. {{ c.number | prepend: '00' | slice: -3, 3 }} · {{ c.made | default: kind | capitalize }}</span></div>
+      <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
+      <p class="tile-def">{{ c.definition }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
 </div>
 <script src="{{ '/assets/js/progress.js' | relative_url }}" defer></script>

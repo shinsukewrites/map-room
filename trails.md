@@ -42,12 +42,19 @@ The cards are written along a self-study route through eleven areas and about 18
 - **Anthropology.** Culture, kinship, human origins, and how geography and resources shape cultures. This links the earth sciences to everything else.
 - **AI's view of the world.** How AI sees the world, acts in it and changes it, linked to philosophy of mind and the hard problem of consciousness. Many of these cards will carry the Speculative badge.
 
-## Three kinds of card
+## Kinds of card
 
 - **Hub cards**, one per topic on the route.
 - **Idea cards**, one per idea under a hub. They grow over time.
 - **Bridge cards**, once there are enough cards. Each takes two topics and shows how they feed or clash. Links are looked for, not forced.
+- **Thinker cards**, for a person whose ideas run through several topics.
+- **Landmark cards**, for one named thing somebody made that changed what people thought or did, such as a book, an invention or a building.
 
-Every card has a confidence badge: **Established** (broad agreement), **Debated** (serious disagreement among people who know the field) or **Speculative** (an open question or a bet).
+Every card has a confidence badge. Thinker and landmark cards have one for each claim instead.
+
+- **Established:** separate teams have repeated it, or most experts accept it.
+- **Debated:** experts disagree, or the retests point both ways.
+- **Speculative:** it could be true, but nobody has tested it properly.
+- **Debunked:** it failed fair retests, and few experts still defend it. “Probably debunked” means it has failed retests, but the verdict isn’t in.
 
 </div>

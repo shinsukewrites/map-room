@@ -7,9 +7,9 @@ sitemap: false
 [
 {%- for c in cards -%}
 {%- assign back = site.more | where: 'slug', c.slug | first -%}
-{%- capture idea -%}{{ c.specimen }} {{ c.question }} {{ c.why }} {{ c.counter }}{%- endcapture -%}
+{%- capture idea -%}{{ c.specimen }} {{ c.question }} {{ c.why }} {{ c.counter }} {{ c.answer }} {{ c.changed }} {% for k in c.claims %}{{ k.claim }}. {{ k.text }} {% endfor %}{%- endcapture -%}
 {%- capture world -%}{{ c.first_put }} {{ c.in_the_wild }} {{ c.field_task }}{%- endcapture -%}
-{%- capture links -%}{% for r in c.related %}{% if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{{ rc.title }}{% else %}{{ r.topic }}{% endif %}: {{ r.how }}. {% endfor %}{%- endcapture -%}
+{%- capture links -%}{% for r in c.related %}{% if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{{ rc.title }}{% else %}{{ r.topic }}{% endif %}: {{ r.how }}. {% endfor %}{% for g in c.lines %}{% for r in g.items %}{% if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{{ rc.title }}{% else %}{{ r.name | default: r.topic }}{% endif %}: {{ r.how }}. {% endfor %}{% endfor %}{%- endcapture -%}
 {
 "slug": {{ c.slug | jsonify }},
 "url": {{ c.url | relative_url | jsonify }},

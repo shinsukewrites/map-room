@@ -7,6 +7,7 @@
 - `next` lists topics coming up, shown as dashed rings. An area with no cards yet but a `next` list shows its first topic in place of the plain area marker. Take a topic out once its hub card exists, because the card then shows up in its place.
 - Cards appear on the map by themselves: hubs inside their area, idea cards round their hub.
 - A bridge card is a lit path between two topics, with a diamond halfway along. It takes the place of the plain link between them. The two topics come from the card's `joins` field (see `_cards/README.md`).
+- A thinker card is a star and a landmark card is a square. Each sits where its own `map` field says, and its lines come from its `joins` field. They light up when someone points at the mark, or taps it on a phone (`assets/js/map.js`).
 
 **`trails.yml`** holds the suggested routes. The Trails page lists them all. The home page doesn't list them: its route finder (`assets/js/route-finder.js`) shows the ones whose words best match what a visitor types, under any matching cards.
 
