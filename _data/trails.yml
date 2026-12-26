@@ -104,3 +104,14 @@
     - card: straw-man
     - topic: Polarisation
       area: Politics
+- id: how-does-it-stay-up
+  title: How does it stay up?
+  blurb: From the bubbles in a pan to an airliner with no engines, by way of a lot of small pushes.
+  keywords: [flight, flying, fly, plane, planes, aeroplane, aircraft, wing, wings, lift, gravity, air, pressure, aviation, engineering, aerospace, physics, chemistry, science, particles, gas, forces, glider, RAF]
+  steps:
+    - card: states-of-matter-and-particles
+    - card: forces-and-motion
+    - card: flight-and-aerospace-engineering
+    - card: number-and-place-value
+    - topic: Design and failure
+      area: Engineering and technology

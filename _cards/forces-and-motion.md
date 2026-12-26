@@ -38,8 +38,7 @@ stamp: WHAT<br>STOPPED<br>IT?
 related:
   - card: cognitive-biases
     how: a wrong hunch most of us share
-  - topic: Flight and aerospace engineering
-    area: Engineering and technology
+  - card: flight-and-aerospace-engineering
     how: four forces, held in balance
   - topic: Scientific method and evaluating evidence
     area: Thinking tools
