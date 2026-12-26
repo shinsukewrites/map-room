@@ -40,8 +40,8 @@ related:
     how: random hits add up to a steady push
   - card: forces-and-motion
     how: particles keep going until something stops them
-  - card: flight-and-aerospace-engineering
-    how: a wing pushes on these particles
+  - card: thin-air
+    how: heat them and a wing has less to push on
   - topic: Atoms and the periodic table
     area: Chemistry
     how: what the particles are
