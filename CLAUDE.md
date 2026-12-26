@@ -87,12 +87,12 @@ Keep the front short enough that the rendered picture stays under about 1,700 px
 Jim's idea, agreed 26 December 2026. A **thinker** card is one person; a **landmark** card is one named thing somebody made (book, invention, artwork, music, building, vehicle). `_cards/README.md` has the test for each type and how to fill in the fields: `claims`, `lines`, `joins`, `map`, `aka`, `made`, `answer`, `changed`, `claims_note`, `drawing_credit`.
 
 - **Topics stay at the centre.** Make one only if it helps join topics already on the map, never just because the person or thing is important. A thinker needs at least three topics; a landmark needs a name, a date and a change it made.
-- **They stay rare:** about one to every ten hub and idea cards. No further new card types for a few months.
+- **They stay rare:** about one to every ten hub and idea cards. Bridge cards sit outside that limit, because joining topics is what the site is for. No further new card types for a few months.
 - **Every claim has its own `confidence`**, because one person or book can hold ideas that lasted and ideas that didn't. Link the retest or the card that shows it.
 - **Each card links to at least one Thinking tools card**, in a "Thinking tools to test it with" group.
 - **Link them in pairs** where both exist: a thinker to what they made, and a landmark to its maker.
 - No painted pictures. A thinker's drawing holds a portrait, public domain or openly licensed only, credited in `drawing_credit`. A landmark's drawing is a diagram, never a copy of a book cover or artwork still in copyright.
-- Their fronts may run past the 1,700 px limit and print on two A4 pages. Hub and idea cards keep the one-page front.
+- Their fronts may run past the 1,700 px limit and print on two A4 pages. Hub, idea and bridge cards keep the one-page front.
 - Once the layout is merged, a new thinker or landmark card is a routine card PR; portraits in `assets/portraits/` count as card parts.
 
 ## Read-more pages (`_more/`)
