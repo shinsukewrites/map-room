@@ -3,7 +3,7 @@ layout: default
 ---
 {%- assign ordered = site.cards | sort: 'number' -%}
 {%- for x in ordered -%}{%- if x.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
-{%- assign hubc = site.cards | where: 'slug', page.hub | first -%}
+{%- if page.hub -%}{%- assign hubc = site.cards | where: 'slug', page.hub | first -%}{%- endif -%}
 <div class="wrap">
   <nav class="crumbs" aria-label="You are here">
     <ol>
@@ -21,8 +21,8 @@ layout: default
       <span class="label">Print this card</span>
       <button type="button" data-print="a4">Front, A4</button>
       <button type="button" data-print="a5">Front, A5</button>
-      <button type="button" data-print="both">Both sides, two A4 pages</button>
-      <button type="button" data-print="twoup">Both sides, one A4 sheet</button>
+      <button type="button" data-print="both">Both sides, {% if page.kind == 'thinker' or page.kind == 'landmark' %}A4{% else %}two A4 pages{% endif %}</button>
+      {% unless page.kind == 'thinker' or page.kind == 'landmark' %}<button type="button" data-print="twoup">Both sides, one A4 sheet</button>{% endunless %}
       <label><input type="checkbox" id="ink-saver"> Ink saver</label>
     </div>
     <nav class="card-nav" aria-label="Cards">

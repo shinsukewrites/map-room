@@ -1,0 +1,18 @@
+{%- comment -%} Thinker and landmark cards: each idea or claim with its own confidence label. {%- endcomment -%}
+{%- assign c = include.card -%}
+{%- if c.answer %}<p class="answer">{{ c.answer }}</p>{% endif %}
+{%- if c.changed %}<p class="changed"><strong>What it changed.</strong> {{ c.changed }}</p>{% endif %}
+<div class="claims">
+  <h2>{% if c.claims_title %}{{ c.claims_title }}{% elsif c.kind == 'thinker' %}Ideas in brief{% else %}What has lasted?{% endif %}</h2>
+  <ul>
+  {%- for k in c.claims %}
+    {%- assign kc = nil -%}{%- if k.card %}{% assign kc = site.cards | where: 'slug', k.card | first %}{% endif %}
+    <li>
+      <h3>{{ k.claim }}</h3>
+      <p>{{ k.text }}</p>
+      <p class="to"><span class="dot {{ k.confidence | downcase | split: ' ' | last }}"></span>{{ k.confidence }}{% if kc %} · <a href="{{ kc.url | relative_url }}">{{ kc.title }}</a>{% elsif k.link %} · <a href="{{ k.link }}" target="_blank" rel="noopener" title="Opens in a new tab">{{ k.link_text | default: 'See the evidence' }}</a>{% elsif k.topic %} · <span class="soon">{{ k.topic }}</span> (card planned){% endif %}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+  {%- if c.claims_note %}<p class="claims-note">{{ c.claims_note }}</p>{% endif %}
+</div>

@@ -43,14 +43,14 @@ The Map Room is a public card site where Claude turns Jim's study route into a s
 | Field | Notes |
 |---|---|
 | `title` | The idea's name |
-| `kind` | `hub`, `small` (shown as "Idea card") or `bridge` |
+| `kind` | `hub`, `small` (shown as "Idea card"), `bridge`, `thinker` or `landmark` (see Thinker and landmark cards below) |
 | `hub` | Slug of the hub card (small cards) |
 | `joins` | Bridge cards only, and required there: the slugs of two cards from different topics, e.g. `[logic-and-argument, shapes-of-stories]`. The home map draws a lit path between their hubs. Check the map after building |
-| `bend` | Optional, bridge cards only: how far the path curves on the map, as a percentage of its length. Default 12; a minus number curves it the other way |
+| `bend` | Optional, for bridge, thinker and landmark cards: how far the path or lines curve on the map, as a percentage of their length. Default 12 for a bridge, 10 for the others; a minus number curves it the other way |
 | `number` | Running number across the whole site, never reused |
 | `area` | Route area, e.g. `Thinking tools`, `Psychology` |
 | `date` | Publish time. **Must not be in the future** at build time, or Jekyll skips the card. Use the run's date with an early time |
-| `confidence` | `Established`, `Debated` or `Speculative` |
+| `confidence` | `Established` (separate teams have repeated it, or most experts accept it), `Debated` (experts disagree, or retests point both ways), `Speculative` (could be true, not properly tested) or `Debunked` (failed fair retests, and few experts still defend it). `Probably debunked` when it has failed retests but the verdict isn’t in |
 | `aka` | Optional: other name or Latin |
 | `definition` | One line |
 | `specimen` | The situation: a short, real-feeling exchange or claim, shown first in the navy band. `<br>` between speakers. (`specimen_label` renames the label, default "The situation") |
@@ -81,6 +81,19 @@ The front opens in three steps, one tap or scroll at a time:
 Keep the front short enough that the rendered picture stays under about 1,700 px tall at 1x (with the two pictures) and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link. Keep the read-more page short enough (about 800 words at most) that both sides still fit on one A4 sheet.
 
 **Find out more links.** First put and In the wild each end with a "Find out more" link (`first_put_link`, `in_the_wild_link`) wherever one can be checked. Prefer the inspiring source: the original text, recording or video, a national archive or official record, a museum or a well-known investigation (for example the 1923 Loeb text of Cicero, the National Archives' White House page for a speech, legislation.gov.uk for a law, the journal that published a study). Use Wikipedia when nothing better can be checked in the run. Only link pages you have confirmed exist this run; never guess a URL. Videos must be from the rights holder or an archive, not a re-upload.
+
+## Thinker and landmark cards
+
+Jim's idea, agreed 26 December 2026. A **thinker** card is one person; a **landmark** card is one named thing somebody made (book, invention, artwork, music, building, vehicle). `_cards/README.md` has the test for each type and how to fill in the fields: `claims`, `lines`, `joins`, `map`, `aka`, `made`, `answer`, `changed`, `claims_note`, `drawing_credit`.
+
+- **Topics stay at the centre.** Make one only if it helps join topics already on the map, never just because the person or thing is important. A thinker needs at least three topics; a landmark needs a name, a date and a change it made.
+- **They stay rare:** about one to every ten hub and idea cards. No further new card types for a few months.
+- **Every claim has its own `confidence`**, because one person or book can hold ideas that lasted and ideas that didn't. Link the retest or the card that shows it.
+- **Each card links to at least one Thinking tools card**, in a "Thinking tools to test it with" group.
+- **Link them in pairs** where both exist: a thinker to what they made, and a landmark to its maker.
+- No painted pictures. A thinker's drawing holds a portrait, public domain or openly licensed only, credited in `drawing_credit`. A landmark's drawing is a diagram, never a copy of a book cover or artwork still in copyright.
+- Their fronts may run past the 1,700 px limit and print on two A4 pages. Hub and idea cards keep the one-page front.
+- Once the layout is merged, a new thinker or landmark card is a routine card PR; portraits in `assets/portraits/` count as card parts.
 
 ## Read-more pages (`_more/`)
 

@@ -24,6 +24,7 @@
   --established: #1F5E4B;
   --debated: #9A4A0C;
   --speculative: #5B3E8F;
+  --debunked: #8E1F2F;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -110,6 +111,7 @@ main { padding: 40px 0 72px; }
 .badge.established { color: var(--established); }
 .badge.debated { color: var(--debated); }
 .badge.speculative { color: var(--speculative); }
+.badge.debunked { color: var(--debunked); }
 .kind-tag { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .specimen { background: var(--panel); border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
 .specimen p { margin: 0; font-size: 18px; line-height: 1.45; font-style: italic; }
@@ -161,6 +163,34 @@ main { padding: 40px 0 72px; }
 .card-foot a.turn { background: var(--navy); color: var(--cream); border-radius: 999px; padding: 12px 20px; }
 .card-foot a.turn:hover { color: var(--cream); }
 .card-foot a:hover { text-decoration: underline; }
+
+/* Thinker and landmark cards: claims with their own labels, and grouped lines */
+.drawing .credit { margin: 10px 0 0; font-size: 13px; color: #D9DEEA; }
+.drawing .credit a { color: #D9DEEA; }
+.claims h2, .line-box h2 { font-family: var(--display); font-size: 22px; line-height: 1.2; margin: 0 0 12px; }
+.answer { margin: 0; background: var(--panel); border-radius: 12px; padding: 14px 18px; font-size: 16px; line-height: 1.5; }
+.changed { margin: 0; font-size: 16px; line-height: 1.5; }
+.claims ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.claims li { background: var(--panel); border-radius: 12px; padding: 12px 16px; }
+.claims h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+.claims p { margin: 2px 0 0; font-size: 15px; line-height: 1.45; }
+.claims .to { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+.claims .to a, .claims .soon, .lines a, .lines .soon { font-weight: 600; }
+.claims .soon, .lines .soon { color: var(--muted); }
+.claims .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+.claims .claims-note { margin-top: 12px; }
+.lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.lines section:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.lines h3 { margin: 0 0 6px; }
+.lines ul { list-style: none; margin: 0; padding: 0 0 0 6px; }
+.lines li { position: relative; padding: 0 0 12px 20px; font-size: 15px; line-height: 1.4; border-left: 2px solid #C9C1AF; }
+.lines li:last-child { padding-bottom: 0; }
+.lines li::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid var(--navy); }
+.lines li.here::before { background: var(--signal); }
+.lines li.planned::before { border-style: dashed; border-color: var(--muted); }
+.lines .out a::after { content: " ↗"; font-weight: 400; }
+.lines .how { display: block; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 430px) { .lines { grid-template-columns: minmax(0, 1fr); } }
 
 /* Turning the card over */
 @keyframes turn-out { to { transform: perspective(1600px) rotateY(90deg); } }
@@ -267,6 +297,7 @@ body.capture .card { width: 600px; }
 .dot.established { background: var(--established); }
 .dot.debated { background: var(--debated); }
 .dot.speculative { background: var(--speculative); }
+.tile .dot.debunked, .claims .dot.debunked { background: var(--debunked); border-radius: 0; transform: rotate(45deg); }
 .tile.hub .dot.established { background: #7FD1B0; }
 .tile.hub .label { color: #D9DEEA; }
 
@@ -391,6 +422,18 @@ body.capture .card { width: 600px; }
   .stamp { width: calc(var(--s) * 22mm); height: calc(var(--s) * 22mm); font-size: calc(var(--s) * 7.5pt); }
   .card-foot { padding-top: calc(var(--s) * 4mm); flex-direction: column; align-items: flex-start; }
   .card-foot::after { content: "Read more on the back: " attr(data-more); font-size: calc(var(--s) * 8.5pt); color: #4A5468; }
+  /* Thinker and landmark cards run to two pages: the person or thing, then its lines. */
+  .card.card-long { display: block; overflow: visible; border: 0; border-radius: 0; break-inside: auto; }
+  .card-long .card-band { border-radius: 4mm 4mm 0 0; }
+  .card.card-long > .step[data-step="2"] { break-before: page; border-left: 0; }
+  .card-long .claims li, .card-long .lines section, .card-long .field-task { break-inside: avoid; }
+  .card-long .drawing svg { width: 74%; }
+  .card-long .claims ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--s) * 3mm); }
+  .card-long .claims h2, .card-long .line-box h2 { font-size: calc(var(--s) * 16pt); }
+  .card-long .claims h3 { font-size: calc(var(--s) * 12.5pt); }
+  .card-long .answer, .card-long .changed, .card-long .claims p, .card-long .lines li { font-size: calc(var(--s) * 11.5pt); }
+  .card-long .claims .to, .card-long .lines .how, .card-long .credit { font-size: calc(var(--s) * 10.5pt); }
+  html.ink-saver .card-long .drawing { background: var(--navy); }
   html.ink-saver .card-band { background: #fff !important; color: #14213D; border-bottom: 0.4mm solid #14213D; }
   html.ink-saver .card-band .label, html.ink-saver .card-band .meta .area { color: #9A4A0C; }
   /* The back of the card prints as an ordinary article. */

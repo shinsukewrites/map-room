@@ -29,6 +29,13 @@ layout: null
   <p>In the wild: {{ c.in_the_wild }}{% if c.in_the_wild_link %} (<a href="{{ c.in_the_wild_link }}">find out more</a>){% endif %}</p>
   {%- endif %}
   <p><a href="{{ c.url | absolute_url }}">See the card</a> · <a href="{{ c.url | append: 'more/' | absolute_url }}">Read more on the back: depth, positions and sources</a></p>
+  {%- if c.claims %}
+  <ul>
+  {%- for k in c.claims %}
+    <li>{{ k.claim }} ({{ k.confidence }}). {{ k.text }}</li>
+  {%- endfor %}
+  </ul>
+  {%- endif %}
   <p>Joins up with:</p>
   <ul>
   {%- for r in c.related %}
@@ -36,6 +43,10 @@ layout: null
     <li>{% if r.card and rc %}<a href="{{ rc.url | absolute_url }}">{{ rc.title }}</a>{% else %}{{ r.topic }}{% if r.area %} ({{ r.area }}, coming later){% endif %}{% endif %}: {{ r.how }}</li>
     {%- assign rc = nil %}
   {%- endfor %}
+  {%- for g in c.lines %}{% for r in g.items %}
+    {%- assign rc = nil %}{% if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
+    <li>{% if rc %}<a href="{{ rc.url | absolute_url }}">{{ rc.title }}</a>{% elsif r.link %}<a href="{{ r.link }}">{{ r.name }}</a>{% else %}{{ r.topic | default: r.name }}{% endif %}: {{ r.how }}</li>
+  {%- endfor %}{% endfor %}
   </ul>
   {%- endcapture %}
   <item>

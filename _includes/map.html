@@ -62,14 +62,26 @@
   {%- endif -%}
 {%- endfor -%}
 
+{%- comment -%}
+  Thinker and landmark cards sit where their `map` field says: "mark:slug|x|y". Without `map` they're
+  left off. Their lines come from `joins`, and stay hidden until the mark is pointed at (assets/js/map.js).
+{%- endcomment -%}
+{%- assign marks = "" | split: "" -%}
+{%- for c in allcards -%}{%- if c.kind == 'thinker' or c.kind == 'landmark' -%}{%- if c.map -%}
+  {%- assign marks = marks | push: c -%}
+  {%- capture k -%}mark:{{ c.slug }}|{{ c.map[0] }}|{{ c.map[1] }}|{%- endcapture -%}
+  {%- assign pos = pos | push: k -%}
+{%- endif -%}{%- endif -%}{%- endfor -%}
+
 {%- comment -%} 3. Work out the links: "from|to|kind|label" {%- endcomment -%}
 {%- for c in allcards -%}
+  {%- if c.kind == 'thinker' or c.kind == 'landmark' -%}{%- continue -%}{%- endif -%}
   {%- if c.kind == 'hub' -%}{%- assign okey = 'hub:' | append: c.slug -%}{%- elsif c.kind == 'bridge' -%}{%- assign okey = 'bridge:' | append: c.slug -%}{%- unless placed contains okey -%}{%- continue -%}{%- endunless -%}{%- else -%}{%- assign okey = 'hub:' | append: c.hub -%}{%- endif -%}
   {%- for r in c.related -%}
     {%- assign tkey = nil -%}{%- assign kind = 'potential' -%}{%- assign label = r.topic -%}
     {%- if r.card -%}{%- assign rc = site.cards | where: 'slug', r.card | first -%}{%- else -%}{%- assign rc = site.cards | where: 'title', r.topic | first -%}{%- endif -%}
     {%- if rc -%}
-        {%- if rc.kind == 'hub' -%}{%- assign tkey = 'hub:' | append: rc.slug -%}{%- elsif rc.kind == 'bridge' -%}{%- assign tkey = 'bridge:' | append: rc.slug -%}{%- unless placed contains tkey -%}{%- assign tkey = nil -%}{%- endunless -%}{%- else -%}{%- assign tkey = 'hub:' | append: rc.hub -%}{%- endif -%}
+        {%- if rc.kind == 'hub' -%}{%- assign tkey = 'hub:' | append: rc.slug -%}{%- elsif rc.kind == 'bridge' -%}{%- assign tkey = 'bridge:' | append: rc.slug -%}{%- unless placed contains tkey -%}{%- assign tkey = nil -%}{%- endunless -%}{%- elsif rc.kind == 'thinker' or rc.kind == 'landmark' -%}{%- assign tkey = nil -%}{%- else -%}{%- assign tkey = 'hub:' | append: rc.hub -%}{%- endif -%}
         {%- assign kind = 'solid' -%}{%- assign label = rc.title -%}
     {%- else -%}
       {%- assign tkey = 'topic:' | append: r.topic -%}
@@ -94,7 +106,7 @@
 <div class="map-scroll">
 <svg class="map-svg" viewBox="0 0 1200 760" role="group" aria-labelledby="map-title map-desc">
   <title id="map-title">The Map Room: a map of every area, topic and card</title>
-  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines and rings are planned topics, not written yet.{% if placed.size > 0 %} Glowing paths with a diamond halfway are bridge cards, each joining two topics.{% endif %}</desc>
+  <desc id="map-desc">Areas of study are spread across a chart. Written topics show as filled circles with their idea cards around them. The orange line is the main study route. Dashed lines and rings are planned topics, not written yet.{% if placed.size > 0 %} Glowing paths with a diamond halfway are bridge cards, each joining two topics.{% endif %}{% if marks.size > 0 %} Stars are people and squares are things people made; each lights up its lines when chosen.{% endif %}</desc>
   <style>
     .map-svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
     .map-svg .area-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; fill: #F7F3EA; fill-opacity: 0.95; paint-order: stroke; stroke: #14213D; stroke-width: 5px; }
@@ -112,6 +124,12 @@
     .map-svg .bridge-line { stroke: #FFE9A8; stroke-width: 4; stroke-linecap: round; }
     .map-svg .bridge-node .halo { fill: #FFE9A8; fill-opacity: 0.25; }
     .map-svg .bridge-node .dot { fill: #FFE9A8; }
+    .map-svg .rays { display: none; }
+    .map-svg .rays.on { display: inline; }
+    .map-svg .rays .planned { stroke-dasharray: 9 8; }
+    .map-svg.lit .edge, .map-svg.lit .feed, .map-svg.lit .route-line, .map-svg.lit .bridge-path { opacity: 0.16; }
+    .map-svg .mark-node .halo { fill: #FFE9A8; fill-opacity: 0.25; }
+    .map-svg .mark-node .dot { fill: #FFE9A8; }
     .map-svg .node { cursor: pointer; }
     .map-svg .node:hover .card-label, .map-svg .node:focus .card-label { fill: #F5A23A; text-decoration: underline; }
     .map-svg .node:hover .dot, .map-svg .node:focus .dot { fill: #F5A23A; }
@@ -162,6 +180,30 @@
         <path class="bridge-line" d="M{{ f[4] }} {{ f[5] }} Q{{ f[6] }} {{ f[7] }} {{ f[8] }} {{ f[9] }}"/>
       </g>
     {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} The lines of the thinker and landmark cards, one group for each {%- endcomment -%}
+  {%- for c in marks -%}
+    {%- assign drawn = "" | split: "" -%}{%- assign bend = c.bend | default: 10 -%}
+    <g class="rays" data-for="{{ c.slug }}" fill="none">
+    {%- for j in c.joins -%}
+      {%- assign jkey = nil -%}{%- assign style = '' -%}
+      {%- assign jc = allcards | where: 'slug', j | first -%}
+      {%- if jc.kind == 'hub' -%}{%- assign jkey = 'hub:' | append: jc.slug -%}
+      {%- elsif jc.kind == 'thinker' or jc.kind == 'landmark' -%}{%- assign jkey = 'mark:' | append: jc.slug -%}
+      {%- elsif jc.kind == 'bridge' -%}{%- assign jkey = 'bridge:' | append: jc.slug -%}
+      {%- elsif jc -%}{%- assign jkey = 'hub:' | append: jc.hub -%}
+      {%- else -%}{%- assign ja = M.areas | where: 'title', j | first -%}{%- if ja -%}{%- assign jkey = 'area:' | append: ja.id -%}{%- assign style = ' planned' -%}{%- endif -%}{%- endif -%}
+      {%- if jkey -%}{%- unless drawn contains jkey -%}
+        {%- assign drawn = drawn | push: jkey -%}
+        {%- for p in pos -%}{%- assign f = p | split: '|' -%}{%- if f[0] == jkey -%}
+          {%- assign ox = c.map[1] | minus: f[2] | times: bend | divided_by: 100 -%}{%- assign oy = f[1] | minus: c.map[0] | times: bend | divided_by: 100 -%}
+          {%- capture d -%}M{{ c.map[0] }} {{ c.map[1] }} Q{{ c.map[0] | plus: f[1] | divided_by: 2 | plus: ox }} {{ c.map[1] | plus: f[2] | divided_by: 2 | plus: oy }} {{ f[1] }} {{ f[2] }}{%- endcapture -%}
+          <path class="bridge-glow" d="{{ d }}"/><path class="bridge-line{{ style }}" d="{{ d }}"/>
+        {%- endif -%}{%- endfor -%}
+      {%- endunless -%}{%- endif -%}
+    {%- endfor -%}
+    </g>
   {%- endfor -%}
 
   {%- comment -%} Areas {%- endcomment -%}
@@ -255,6 +297,20 @@
         <text class="card-label" x="{{ lx }}" y="{{ ly }}" text-anchor="{{ anchor }}">{{ b.title }}</text>
       </a>
     {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} Thinker cards (a star) and landmark cards (a square) {%- endcomment -%}
+  {%- for c in marks -%}
+    {%- assign mx = c.map[0] -%}{%- assign my = c.map[1] -%}
+    <a class="node card-node mark-node" data-slug="{{ c.slug }}" href="{{ c.url | relative_url }}">
+      <title>{{ c.title }} ({{ c.kind }}): {{ c.definition }}</title>
+      <circle class="halo" cx="{{ mx }}" cy="{{ my }}" r="22"/>
+      {%- if c.kind == 'thinker' -%}<path class="dot" d="M{{ mx }} {{ my | minus: 20 }}l5.5 14.5l14.5 5.5l-14.5 5.5l-5.5 14.5l-5.5 -14.5l-14.5 -5.5l14.5 -5.5z"/>
+      {%- else -%}<path class="dot" d="M{{ mx | minus: 10 }} {{ my | minus: 10 }}h20v20h-20z"/>{%- endif -%}
+      {%- comment -%} A person's name goes below the star; a landmark's goes to the right of the square {%- endcomment -%}
+      {%- if c.kind == 'thinker' -%}<text class="card-label" x="{{ mx }}" y="{{ my | plus: 40 }}" text-anchor="middle">{{ c.title }}</text>
+      {%- else -%}<text class="card-label" x="{{ mx | plus: 26 }}" y="{{ my | plus: 5 }}">{{ c.title }}</text>{%- endif -%}
+    </a>
   {%- endfor -%}
 </svg>
 </div>

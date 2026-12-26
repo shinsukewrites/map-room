@@ -1,13 +1,15 @@
 {%- assign c = include.card -%}
 {%- assign num = c.number | prepend: '00' | slice: -3, 3 -%}
-{%- assign hub = site.cards | where: 'slug', c.hub | first -%}
+{%- assign hub = nil -%}{%- if c.hub -%}{%- assign hub = site.cards | where: 'slug', c.hub | first -%}{%- endif -%}
 {%- assign conf = c.confidence | downcase -%}
-{%- if c.kind == 'hub' -%}{%- assign kind_name = 'Hub card' -%}{%- elsif c.kind == 'bridge' -%}{%- assign kind_name = 'Bridge card' -%}{%- else -%}{%- assign kind_name = 'Idea card' -%}{%- endif -%}
-<article class="card" id="card" data-slug="{{ c.slug }}" aria-labelledby="card-name">
+{%- if c.kind == 'hub' -%}{%- assign kind_name = 'Hub card' -%}{%- elsif c.kind == 'bridge' -%}{%- assign kind_name = 'Bridge card' -%}{%- elsif c.kind == 'thinker' -%}{%- assign kind_name = 'Thinker card' -%}{%- elsif c.kind == 'landmark' -%}{%- assign kind_name = 'Landmark card' -%}{%- else -%}{%- assign kind_name = 'Idea card' -%}{%- endif -%}
+{%- comment -%} Thinker and landmark cards: claims and lines in place of the pair, history and related. They print over two pages. {%- endcomment -%}
+{%- assign long = false -%}{%- if c.kind == 'thinker' or c.kind == 'landmark' -%}{%- assign long = true -%}{%- endif -%}
+<article class="card{% if long %} card-long{% endif %}" id="card" data-slug="{{ c.slug }}" aria-labelledby="card-name">
   {%- comment -%} Step 1: the situation and a question. {%- endcomment %}
   <header class="card-band">
     <div class="meta">
-      <span class="area">{{ c.area }}{% if hub and c.kind != 'hub' %} · {{ hub.title }}{% endif %}</span>
+      <span class="area">{{ c.area }}{% if hub and c.kind != 'hub' %} · {{ hub.title }}{% endif %}{% if c.made %} · {{ c.made }}{% endif %}</span>
       <span>No. {{ num }}</span>
     </div>
     <span class="label">{{ c.specimen_label | default: 'The situation' }}</span>
@@ -18,12 +20,12 @@
 
   {%- comment -%} Step 2: the drawing and the idea in brief. {%- endcomment %}
   <section class="step" data-step="1" aria-label="The idea">
-    <div class="drawing">{% include drawings/{{ c.drawing | default: c.slug }}.svg %}</div>
+    <div class="drawing">{% include drawings/{{ c.drawing | default: c.slug }}.svg %}{% if c.drawing_credit %}<p class="credit">{{ c.drawing_credit }}</p>{% endif %}</div>
     <div class="card-body">
       <div class="card-title">
         <div class="badge-row">
           <span class="kind-tag">{{ kind_name }}</span>
-          <span class="badge {{ conf }}" title="Confidence: {{ c.confidence }}">{{ c.confidence }}</span>
+          {% if c.confidence %}<span class="badge {{ conf }}" title="Confidence: {{ c.confidence }}">{{ c.confidence }}</span>{% endif %}
         </div>
         <div class="name-row">
           <h1 id="card-name">{{ c.title }}</h1>
@@ -31,6 +33,7 @@
         </div>
         <p class="definition">{{ c.definition }}</p>
       </div>
+      {% if long %}{% include claims.html card=c %}{% else %}
       <div class="pair">
         <div>
           <span class="label">{{ c.why_label | default: 'Why it fails' }}</span>
@@ -41,6 +44,7 @@
           <p>{{ c.counter }}</p>
         </div>
       </div>
+      {% endif %}
       <button type="button" class="step-btn outline" data-next hidden>{{ c.next_label | default: 'Where has it happened?' }} <span aria-hidden="true">↓</span></button>
     </div>
   </section>
@@ -48,6 +52,7 @@
   {%- comment -%} Step 3: where it came from, a real case, the field task and the links. {%- endcomment %}
   <section class="step" data-step="2" aria-label="In the world">
     <div class="card-body">
+      {% if long %}{% include lines.html card=c %}{% endif %}
       {% if c.first_put or c.in_the_wild %}
       <div class="history">
         {% if c.first_put %}<div class="hist{% if c.first_put_image or c.first_put_sketch %} has-sketch{% endif %}">
@@ -89,7 +94,7 @@
           </div>
         </div>
       </div>
-      <div class="related">
+      {% if c.related %}<div class="related">
         <span class="label">Joins up with</span>
         <ul>
         {%- for r in c.related %}
@@ -98,7 +103,7 @@
           {%- assign rc = nil %}
         {%- endfor %}
         </ul>
-      </div>
+      </div>{% endif %}
       <footer class="card-foot" data-more="{{ c.url | append: 'more/' | absolute_url }}">
         <span class="site">The Map Room</span>
         <a class="turn" href="{{ c.url | append: 'more/' | relative_url }}" data-turn>Read more: turn the card over <span aria-hidden="true">↻</span></a>

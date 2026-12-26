@@ -1,0 +1,24 @@
+{%- comment -%}
+  Thinker and landmark cards: the people, works and cards this one connects to, in groups.
+  Orange dot: a card here. Dashed dot: a card still to come. Hollow dot: a page on another site.
+{%- endcomment -%}
+{%- assign c = include.card -%}
+<div class="line-box">
+  <h2>{% if c.lines_title %}{{ c.lines_title }}{% elsif c.kind == 'thinker' %}People, works and tools{% else %}Maker, sources and tools{% endif %}</h2>
+  <div class="lines">
+  {%- for g in c.lines %}
+    <section>
+      <h3 class="label">{{ g.label }}</h3>
+      <ul>
+      {%- for r in g.items %}
+        {%- assign rc = nil -%}
+        {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% elsif r.topic %}{% assign rc = site.cards | where: 'title', r.topic | first %}{% endif %}
+        {% if rc %}<li class="here"><a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>
+        {%- elsif r.link %}<li class="out"><a href="{{ r.link }}" target="_blank" rel="noopener" title="Opens in a new tab">{{ r.name }}</a>
+        {%- else %}<li class="planned"><span class="soon">{{ r.topic | default: r.name }}</span>{% endif %}<span class="how">{{ r.how }}</span></li>
+      {%- endfor %}
+      </ul>
+    </section>
+  {%- endfor %}
+  </div>
+</div>

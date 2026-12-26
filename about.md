@@ -18,7 +18,7 @@ The Map Room is Jim's map of knowledge first, and a public site second. The card
 
 Each card starts from a study session or from the route. Claude writes the card and its read-more page, checks the facts against sources, draws its picture, looks for links to older cards and publishes it. Jim doesn't check each card before it goes up. He guides the project: he raises topics, uses the cards to learn, says what's wrong or unclear, and has the final say on how the site looks and works.
 
-Claude is an AI and can make mistakes. Each card links to its sources so you can check for yourself, and carries a badge that says how settled the idea is: Established, Debated or Speculative.
+Claude is an AI and can make mistakes. Each card links to its sources so you can check for yourself, and carries a badge that says how settled the idea is: Established, Debated, Speculative or Debunked.
 
 Most of the map is still a plan. Dashed rings, dashed lines and steps marked “planned” are topics whose cards haven't been written yet. They turn into links as the cards arrive.
 
