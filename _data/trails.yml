@@ -117,3 +117,15 @@
     - card: number-and-place-value
     - topic: Design and failure
       area: Engineering and technology
+- id: does-place-make-people
+  title: Does place make people?
+  blurb: From lines on a map to what we eat, what we share and who we think we are.
+  keywords: [geography, place, land, landscape, climate, weather, culture, cultures, customs, food, spice, village, villages, anthropology, sociology, travel, countries, mountains, island]
+  steps:
+    - card: maps-and-map-reading
+    - card: how-geography-shapes-cultures
+    - card: prehistoric-britain
+    - card: scarcity
+    - card: political-ideologies
+    - topic: Borders and sea routes
+      area: Geopolitics
