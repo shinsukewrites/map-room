@@ -10,7 +10,7 @@ You need Node and Google Chrome. Build the site first (`bundle exec jekyll build
 
 **Printing a card**
 
-Each card page has Print buttons under the card: A4 puts the whole front on one side in two columns, flowing down the left and on into the right, A5 is smaller for a revision pack, and Ink saver drops the navy band. The styles are at the end of `assets/css/site.css`; the buttons and the tap for the answer are in `assets/js/card.js`.
+Each card page has Print buttons under the card: A4 puts the whole front on one side in two columns, flowing down the left and on into the right, the two "Both sides" buttons add the back, and Ink saver drops the navy band. The styles are at the end of `assets/css/site.css`; the buttons and the tap for the answer are in `assets/js/card.js`.
 
 **Publishing**
 

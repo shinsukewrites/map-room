@@ -383,7 +383,7 @@ body.capture .card { width: 600px; }
 
 @media print {
   html { --s: 0.86; }
-  html.print-a5 { --s: 0.6; }
+  html.print-a5 { --s: 0.65; } /* the front as an A5 panel, for both sides on one A4 sheet */
   html.print-a5 .history .sketch, html.print-a5 .history img { display: none; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -466,7 +466,7 @@ body.capture .card { width: 600px; }
   /* ...or both halves side by side on one A4 sheet, with a dashed line to cut or fold along. */
   html.print-twoup .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; align-items: start; }
   html.print-twoup .card-stage { padding-right: 5mm; }
-  html.print-twoup .print-back { border-left: 0.3mm dashed #8A8F9C; padding-left: 5mm; min-height: 192mm; }
+  html.print-twoup .print-back { --s: 0.6; border-left: 0.3mm dashed #8A8F9C; padding-left: 5mm; min-height: 192mm; }
   html.print-twoup .print-back .back-band { padding-bottom: 2mm; }
   html.print-twoup .print-back .back-band .meta { font-size: 6.5pt; }
   html.print-twoup .print-back .more .back-band p.back-title { font-size: 13pt; }
@@ -475,8 +475,8 @@ body.capture .card { width: 600px; }
   html.print-twoup .print-back .kicker { margin: 0 0 1mm; font-size: 6pt; }
   html.print-twoup .print-back .back-body { column-count: 2; column-gap: 4mm; }
   html.print-twoup .print-back .kicker, html.print-twoup .print-back .standfirst { column-span: all; }
-  html.print-twoup .print-back .more p, html.print-twoup .print-back .more li { font-size: 6.5pt; line-height: 1.3; margin: 0 0 1.4mm; }
-  html.print-twoup .print-back .more h2 { font-size: 7.5pt; margin: 1.6mm 0 0.8mm; }
+  html.print-twoup .print-back .more p, html.print-twoup .print-back .more li { font-size: 6.7pt; line-height: 1.3; margin: 0 0 1.4mm; }
+  html.print-twoup .print-back .more h2 { font-size: 7.7pt; margin: 1.1mm 0 0.6mm; padding-top: 1.1mm; }
   html.print-twoup .print-back .more ul, html.print-twoup .print-back .more ol { padding-left: 4mm; margin: 0 0 1.4mm; }
 }
 

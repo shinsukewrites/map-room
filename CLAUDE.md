@@ -78,7 +78,7 @@ The front has one tap for the answer, then reads straight down as one argument (
 5. **Joins up with**, always in view, because the links are the point.
 6. **The field task**, folded behind a second tap because it's for later, with the visitor's own notes and a "done" tick.
 
-"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has print buttons: the front alone on one A4 side in two columns, or on A5; or both sides, as two A4 pages or as two A5 panels side by side on one A4 sheet to cut or fold (an ink saver too). The back is fetched from the read-more page for "both sides". The feed picture shows the whole front, field task included.
+"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has print buttons: the front alone on one A4 side in two columns, or both sides, as two A4 pages or as two A5 panels side by side on one A4 sheet to cut or fold (an ink saver too). The back is fetched from the read-more page for "both sides". The feed picture shows the whole front, field task included.
 
 Keep the front short enough that the rendered picture stays under about 2,000 px tall at 1x (with the two pictures) and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link. Keep the read-more page short enough (about 800 words at most) that both sides still fit on one A4 sheet.
 
