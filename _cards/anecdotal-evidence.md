@@ -39,6 +39,8 @@ related:
     how: the availability bias makes vivid cases feel common
   - card: bandwagon
     how: the mirror image, with one voice standing in for many
+  - card: confirmation-bias
+    how: we keep the stories that fit
 script: >-
   Your grandad smoked forty a day and lived to 94. Great story, but it isn’t
   evidence. For every grandad like that, there are many who didn’t make it,
