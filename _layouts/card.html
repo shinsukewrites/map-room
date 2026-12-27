@@ -20,7 +20,6 @@ layout: default
     <div class="print-tools" hidden>
       <span class="label">Print this card</span>
       <button type="button" data-print="a4">Front, A4</button>
-      <button type="button" data-print="a5">Front, A5</button>
       <button type="button" data-print="both">Both sides, {% if page.kind == 'thinker' or page.kind == 'landmark' %}A4{% else %}two A4 pages{% endif %}</button>
       {% unless page.kind == 'thinker' or page.kind == 'landmark' %}<button type="button" data-print="twoup">Both sides, one A4 sheet</button>{% endunless %}
       <label><input type="checkbox" id="ink-saver"> Ink saver</label>

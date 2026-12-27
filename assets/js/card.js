@@ -100,7 +100,7 @@
     });
   }
 
-  // Print: the front on A4 or A5, or both sides (front and back) as two A4 pages
+  // Print: the front on A4, or both sides (front and back) as two A4 pages
   // or as two A5 panels side by side on one A4 sheet, to cut out and fold.
   // The back is fetched from the read-more page when it is first needed.
   var tools = document.querySelector('.print-tools');
@@ -128,12 +128,12 @@
         return backBox;
       });
     }
-    var sizes = { a4: 'A4 portrait', a5: 'A5 portrait', both: 'A4 portrait', twoup: 'A4 landscape' };
+    var sizes = { a4: 'A4 portrait', both: 'A4 portrait', twoup: 'A4 landscape' };
     tools.querySelectorAll('[data-print]').forEach(function (b) {
       b.addEventListener('click', function () {
         var size = b.getAttribute('data-print');
         var both = size === 'both' || size === 'twoup';
-        root.classList.toggle('print-a5', size === 'a5' || size === 'twoup');
+        root.classList.toggle('print-a5', size === 'twoup');
         root.classList.toggle('print-both', size === 'both');
         root.classList.toggle('print-twoup', size === 'twoup');
         root.classList.toggle('ink-saver', document.getElementById('ink-saver').checked);

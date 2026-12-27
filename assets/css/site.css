@@ -383,7 +383,7 @@ body.capture .card { width: 600px; }
 
 @media print {
   html { --s: 0.86; }
-  html.print-a5 { --s: 0.6; }
+  html.print-a5 { --s: 0.6; } /* the front as an A5 panel, for both sides on one A4 sheet */
   html.print-a5 .history .sketch, html.print-a5 .history img { display: none; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
