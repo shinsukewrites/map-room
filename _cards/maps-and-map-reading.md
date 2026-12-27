@@ -42,8 +42,7 @@ related:
     how: 1:25,000 or 1:250,000? Count the zeros
   - card: ais-view-of-the-world
     how: right directions from a wrong map
-  - topic: How geography shapes cultures
-    area: Anthropology and sociology
+  - card: how-geography-shapes-cultures
     how: from where to why
 script: >-
   The pub’s eight centimetres away. That’s two kilometres. Half an hour, tops.

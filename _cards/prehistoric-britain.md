@@ -41,8 +41,7 @@ related:
     how: six tonnes, no wheels, a lot of friction
   - card: probability-and-statistics
     how: ancient dates come as ranges
-  - topic: How geography shapes cultures
-    area: Anthropology and sociology
+  - card: how-geography-shapes-cultures
     how: when the sea made Britain an island
   - card: ais-view-of-the-world
     how: another reader of second-hand clues
