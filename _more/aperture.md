@@ -31,7 +31,7 @@ Isaiah Berlin’s *The Hedgehog and the Fox* (1953) gives the same split as two 
 
 ## Using it
 
-Lay readings side by side, as the **Story shape** card does with signed spectrograms, and name what each one sharpens and blurs. The most useful finding is often what *every* reader blurred: a shared blind spot that no single reading would reveal. When a narrow focus stops being a choice and becomes a habit, it starts to look like **confirmation bias**. The same habit of mind applies to **comparing AI models**: running one task through several models shows each one’s focus, not a single winner.
+Lay readings side by side, as the **Story shape** card does with signed spectrograms, and name what each one sharpens and blurs. The most useful finding is often what *every* reader blurred: a shared blind spot that no single reading would reveal. When a narrow focus stops being a choice and becomes a habit, it starts to look like [confirmation bias]({{ '/cards/confirmation-bias/' | relative_url }}). The same habit of mind applies to **comparing AI models**: running one task through several models shows each one’s focus, not a single winner.
 
 ## Sources
 
