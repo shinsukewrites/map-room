@@ -458,7 +458,7 @@ body.capture .card { width: 600px; }
   html.print-both .print-back .kicker, html.print-both .print-back .standfirst { column-span: all; }
   html.print-both .print-back .standfirst { font-size: 11.5pt; margin: 0 0 4mm; }
   html.print-both .print-back .more p, html.print-both .print-back .more li { font-size: 9pt; line-height: 1.38; margin: 0 0 1.8mm; }
-  html.print-both .print-back .more h2 { font-size: 11pt; margin: 3.5mm 0 1.2mm; }
+  html.print-both .print-back .more h2 { font-size: 11pt; margin: 1.6mm 0 0.8mm; padding-top: 1.8mm; }
   html .print-back .more table { width: 100%; break-inside: avoid; margin: 0 0 2mm; border-collapse: collapse; }
   html .print-back .more th, html .print-back .more td { padding: 0.8mm 1.5mm 0.8mm 0; text-align: left; vertical-align: top; }
   html.print-both .print-back .more th, html.print-both .print-back .more td { font-size: 8.5pt; }
