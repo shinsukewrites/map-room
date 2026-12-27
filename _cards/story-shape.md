@@ -34,7 +34,6 @@ in_the_wild: >-
   In 2011 Moretti drew Hamlet as a network of who speaks to whom. Nearly
   everyone tied to both Claudius and Hamlet ends up dead.
 in_the_wild_link: https://newleftreview.org/issues/ii68/articles/franco-moretti-network-theory-plot-analysis
-next_label: Where has it been used?
 field_task: >-
   Take a short story you love. Mark each paragraph A, D, T, S or B (action,
   dialogue, thought, setting, backstory) and give it a 0–10 temperature. Shade

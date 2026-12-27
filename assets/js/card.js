@@ -1,5 +1,5 @@
-/* The Map Room card page: step through the front, turn to the back, print.
-   Without this script every step simply shows, so nothing is lost. */
+/* The Map Room card page: one tap for the answer, turn to the back, print.
+   Without this script the whole card simply shows, so nothing is lost. */
 (function () {
   var card = document.getElementById('card');
   if (!card) return;
@@ -7,96 +7,75 @@
   var steps = card.querySelectorAll('.step');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Open every step for the feed picture (#all), on return from the back (#front),
+  // Show the whole card for the feed picture (#all), on return from the back (#front),
   // and for printing. Otherwise start on the situation.
   var openAll = /^#(all|front)$/.test(location.hash) || document.body.classList.contains('capture');
-  var shown = openAll ? steps.length : 0;
+  var open = openAll;
 
-  function show(n) {
-    shown = n;
-    steps.forEach(function (s, i) { s.hidden = i >= n; });
-    card.querySelectorAll('[data-next]').forEach(function (b, i) { b.hidden = i !== n; });
+  function show(on) {
+    open = on;
+    steps.forEach(function (s) { s.hidden = !on; });
+    card.querySelectorAll('[data-next]').forEach(function (b, i) { b.hidden = on || i > 0; });
   }
-  show(shown);
+  show(open);
   if (location.hash === '#front' && !still) card.classList.add('turn-in');
 
-  card.querySelectorAll('[data-next]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      show(shown + 1);
-      var next = steps[shown - 1];
-      if (next) {
-        next.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-        var h = next.querySelector('h1, .label');
-        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-      }
+  var answer = card.querySelector('[data-next]');
+  if (answer) {
+    answer.addEventListener('click', function () {
+      show(true);
+      steps[0].scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      var h = steps[0].querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
-  });
+  }
 
-  // First put and In the wild: a picture that turns over to its story.
-  card.querySelectorAll('.hist.has-sketch').forEach(function (box) {
-    var pic = box.querySelector('.sketch');
-    var text = box.querySelector('.hist-text');
-    var back = box.querySelector('.back-to-sketch');
-    function set(open, focus) {
-      if (!still) { box.classList.remove('turning'); void box.offsetWidth; box.classList.add('turning'); }
-      box.classList.toggle('open', open);
-      pic.hidden = open;
-      text.hidden = !open;
-      back.hidden = !open;
-      pic.setAttribute('aria-expanded', String(open));
-      if (focus) (open ? text.querySelector('p') : pic).focus();
-    }
-    text.querySelector('p').setAttribute('tabindex', '-1');
-    if (!openAll) { pic.hidden = false; text.hidden = true; pic.setAttribute('aria-expanded', 'false'); }
-    else { pic.querySelector('.hint').hidden = true; }
-    pic.addEventListener('click', function () { set(true, true); });
-    back.addEventListener('click', function () { set(false, true); });
-  });
-
-  // Field task: turn the box over to write notes and tick it done. Saved only in
-  // this browser (localStorage), under mapRoom.task.<slug>; the map reads it too.
+  // Field task: folded behind its button until opened, with a notes box and a done
+  // tick. Saved only in this browser (localStorage), under mapRoom.task.<slug>; the
+  // map reads it too. The feed picture (#all) keeps the plain task.
   var task = card.querySelector('.field-task');
+  var opener = task && task.querySelector('.task-open');
+  if (opener && location.hash !== '#all') {
+    var fold = function (on) {
+      task.classList.toggle('folded', on);
+      opener.setAttribute('aria-expanded', String(!on));
+    };
+    task.classList.add('has-opener');
+    opener.hidden = false;
+    fold(true);
+    opener.addEventListener('click', function () { fold(!task.classList.contains('folded')); });
+  }
   var slug = card.getAttribute('data-slug');
   var store = null;
   try { store = window.localStorage; store.setItem('mapRoom.test', '1'); store.removeItem('mapRoom.test'); } catch (e) { store = null; }
-  if (task && slug && store && location.hash !== '#all') {
+  if (opener && slug && store && location.hash !== '#all') {
     var key = 'mapRoom.task.' + slug;
-    var face = task.querySelector('.task-face');
-    var notes = task.querySelector('.task-notes');
-    var flip = task.querySelector('.task-flip');
     var text = task.querySelector('#task-text');
     var done = task.querySelector('#task-done');
-    // The stand-in keeps the card working if a browser still holds an older page.
-    var clear = task.querySelector('.task-clear') || document.createElement('button');
+    var clear = task.querySelector('.task-clear');
+    var state = task.querySelector('.task-state');
     var sure = false;
     var saved = {};
     try { saved = JSON.parse(store.getItem(key)) || {}; } catch (e) { saved = {}; }
     text.value = saved.notes || '';
     done.checked = !!saved.done;
-    function mark() {
-      task.classList.toggle('done', done.checked);
-      flip.textContent = done.checked ? 'Done ✓ · your notes ↻' : (text.value ? 'Your notes ↻' : 'Notes and done ↻');
-      clear.hidden = !text.value && !done.checked;
-      askClear(false);
-    }
+    task.querySelector('.task-notes').hidden = false;
     // Clearing takes two taps, so a stray one can't lose someone's notes.
-    function askClear(on) {
+    var askClear = function (on) {
       sure = on;
       clear.textContent = on ? 'Tap again to clear' : 'Clear notes and tick';
-    }
-    function save() {
+    };
+    var mark = function () {
+      task.classList.toggle('done', done.checked);
+      state.textContent = done.checked ? ' · done ✓' : (text.value ? ' · your notes' : '');
+      clear.hidden = !text.value && !done.checked;
+      askClear(false);
+    };
+    var save = function () {
       if (!text.value && !done.checked) store.removeItem(key);
       else store.setItem(key, JSON.stringify({ notes: text.value, done: done.checked, at: new Date().toISOString() }));
       mark();
-    }
-    function turnTask(open) {
-      if (!still) { task.classList.remove('turning'); void task.offsetWidth; task.classList.add('turning'); }
-      face.hidden = open;
-      notes.hidden = !open;
-      flip.setAttribute('aria-expanded', String(open));
-      (open ? text : flip).focus();
-    }
-    flip.hidden = false;
+    };
     mark();
     text.addEventListener('input', save);
     done.addEventListener('change', save);
@@ -108,8 +87,6 @@
       save();
       text.focus();
     });
-    flip.addEventListener('click', function () { turnTask(true); });
-    task.querySelector('.task-back').addEventListener('click', function () { turnTask(false); });
   }
 
   // Read more turns the card over before going to the back.
@@ -131,7 +108,7 @@
     tools.hidden = false;
     var page = document.createElement('style');
     document.head.appendChild(page);
-    var before = shown;
+    var before = open;
     var backBox = null;
     function getBack() {
       if (backBox) return Promise.resolve(backBox);
@@ -161,8 +138,8 @@
         root.classList.toggle('print-twoup', size === 'twoup');
         root.classList.toggle('ink-saver', document.getElementById('ink-saver').checked);
         page.textContent = '@page { size: ' + sizes[size] + '; margin: ' + (size === 'twoup' ? '8mm' : '9mm') + '; }';
-        before = shown;
-        show(steps.length);
+        before = open;
+        show(true);
         if (!both) { window.print(); return; }
         getBack().then(function () { window.print(); }, function () {
           root.classList.remove('print-both', 'print-twoup');
@@ -171,6 +148,6 @@
       });
     });
     window.addEventListener('afterprint', function () { show(before); });
-    window.addEventListener('beforeprint', function () { if (shown < steps.length) { before = shown; show(steps.length); } });
+    window.addEventListener('beforeprint', function () { if (!open) { before = open; show(true); } });
   }
 })();

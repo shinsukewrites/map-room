@@ -32,4 +32,4 @@ layout: default
     <p class="feedback">Card {{ page.number }}, added {{ page.date | date: '%-d %B %Y' }}. Spotted a mistake, or a link worth adding? Jim would like to hear.</p>
   </div>
 </div>
-<script src="{{ '/assets/js/card.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/card.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
