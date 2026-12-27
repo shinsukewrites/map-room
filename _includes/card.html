@@ -6,7 +6,7 @@
 {%- comment -%} Thinker and landmark cards: claims and lines in place of the pair, history and related. They print over two pages. {%- endcomment -%}
 {%- assign long = false -%}{%- if c.kind == 'thinker' or c.kind == 'landmark' -%}{%- assign long = true -%}{%- endif -%}
 <article class="card{% if long %} card-long{% endif %}" id="card" data-slug="{{ c.slug }}" aria-labelledby="card-name">
-  {%- comment -%} Step 1: the situation and a question. {%- endcomment %}
+  {%- comment -%} The situation and a question. One tap shows everything below. {%- endcomment %}
   <header class="card-band">
     <div class="meta">
       <span class="area">{{ c.area }}{% if hub and c.kind != 'hub' %} · {{ hub.title }}{% endif %}{% if c.made %} · {{ c.made }}{% endif %}</span>
@@ -18,7 +18,7 @@
     <button type="button" class="step-btn solid" data-next hidden>Show the answer <span aria-hidden="true">↓</span></button>
   </header>
 
-  {%- comment -%} Step 2: the drawing and the idea in brief. {%- endcomment %}
+  {%- comment -%} The idea: the drawing, its name, and why it works or fails. {%- endcomment %}
   <section class="step" data-step="1" aria-label="The idea">
     <div class="drawing">{% include drawings/{{ c.drawing | default: c.slug }}.svg %}{% if c.drawing_credit %}<p class="credit">{{ c.drawing_credit }}</p>{% endif %}</div>
     <div class="card-body">
@@ -34,76 +34,65 @@
         <p class="definition">{{ c.definition }}</p>
       </div>
       {% if long %}{% include claims.html card=c %}{% else %}
-      <div class="pair">
-        <div>
-          <span class="label">{{ c.why_label | default: 'Why it fails' }}</span>
-          <p>{{ c.why }}</p>
-        </div>
-        <div>
-          <span class="label">{{ c.counter_label | default: 'Counter-move' }}</span>
-          <p>{{ c.counter }}</p>
-        </div>
+      <div class="told">
+        <span class="label">{{ c.why_label | default: 'Why it fails' }}</span>
+        <p>{{ c.why }}</p>
       </div>
       {% endif %}
-      <button type="button" class="step-btn outline" data-next hidden>{{ c.next_label | default: 'Where has it happened?' }} <span aria-hidden="true">↓</span></button>
     </div>
   </section>
 
-  {%- comment -%} Step 3: where it came from, a real case, the field task and the links. {%- endcomment %}
+  {%- comment -%} In the world: where it came from, a real case, what to do about it, the links and the field task. {%- endcomment %}
   <section class="step" data-step="2" aria-label="In the world">
     <div class="card-body">
       {% if long %}{% include lines.html card=c %}{% endif %}
       {% if c.first_put or c.in_the_wild %}
       <div class="history">
-        {% if c.first_put %}<div class="hist{% if c.first_put_image or c.first_put_sketch %} has-sketch{% endif %}">
+        {% if c.first_put %}<div class="hist">
           <span class="label">First put</span>
-          {% if c.first_put_image or c.first_put_sketch %}<button type="button" class="sketch" aria-expanded="true" aria-controls="first-put-text" aria-label="First put: show the story">{% if c.first_put_image %}<img src="{{ c.first_put_image | relative_url }}" alt="{{ c.first_put_image_alt }}" width="768" height="512">{% else %}{% include drawings/sketches/{{ c.first_put_sketch }}.svg %}{% endif %}<span class="hint" aria-hidden="true">Tap to turn over ↻</span></button>{% endif %}
-          <div class="hist-text" id="first-put-text">
-            <p>{{ c.first_put }}{% if c.first_put_link %} <a class="find-out" href="{{ c.first_put_link }}" target="_blank" rel="noopener" title="Opens in a new tab">Find out more</a>{% endif %}</p>
-            {% if c.first_put_image or c.first_put_sketch %}<button type="button" class="back-to-sketch" hidden>↺ Back to the picture</button>{% endif %}
-          </div>
+          {% if c.first_put_image %}<img src="{{ c.first_put_image | relative_url }}" alt="{{ c.first_put_image_alt }}" width="768" height="512">{% elsif c.first_put_sketch %}<div class="sketch">{% include drawings/sketches/{{ c.first_put_sketch }}.svg %}</div>{% endif %}
+          <p>{{ c.first_put }}{% if c.first_put_link %} <a class="find-out" href="{{ c.first_put_link }}" target="_blank" rel="noopener" title="Opens in a new tab">Find out more</a>{% endif %}</p>
         </div>{% endif %}
-        {% if c.in_the_wild %}<div class="hist{% if c.in_the_wild_image or c.in_the_wild_sketch %} has-sketch{% endif %}">
+        {% if c.in_the_wild %}<div class="hist">
           <span class="label">In the wild</span>
-          {% if c.in_the_wild_image or c.in_the_wild_sketch %}<button type="button" class="sketch" aria-expanded="true" aria-controls="in-the-wild-text" aria-label="In the wild: show the story">{% if c.in_the_wild_image %}<img src="{{ c.in_the_wild_image | relative_url }}" alt="{{ c.in_the_wild_image_alt }}" width="768" height="512">{% else %}{% include drawings/sketches/{{ c.in_the_wild_sketch }}.svg %}{% endif %}<span class="hint" aria-hidden="true">Tap to turn over ↻</span></button>{% endif %}
-          <div class="hist-text" id="in-the-wild-text">
-            <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a class="find-out" href="{{ c.in_the_wild_link }}" target="_blank" rel="noopener" title="Opens in a new tab">Find out more</a>{% endif %}</p>
-            {% if c.in_the_wild_image or c.in_the_wild_sketch %}<button type="button" class="back-to-sketch" hidden>↺ Back to the picture</button>{% endif %}
-          </div>
+          {% if c.in_the_wild_image %}<img src="{{ c.in_the_wild_image | relative_url }}" alt="{{ c.in_the_wild_image_alt }}" width="768" height="512">{% elsif c.in_the_wild_sketch %}<div class="sketch">{% include drawings/sketches/{{ c.in_the_wild_sketch }}.svg %}</div>{% endif %}
+          <p>{{ c.in_the_wild }}{% if c.in_the_wild_link %} <a class="find-out" href="{{ c.in_the_wild_link }}" target="_blank" rel="noopener" title="Opens in a new tab">Find out more</a>{% endif %}</p>
         </div>{% endif %}
       </div>
       {% endif %}
-      <div class="field-task">
-        <div class="task-face">
-          <img class="task-guide" src="{{ '/assets/lantern/lantern.webp' | relative_url }}" alt="" width="50" height="64">
-          <div class="text">
-            <span class="label">Field task</span>
-            <p>{{ c.field_task }}</p>
-            <button type="button" class="task-flip" aria-controls="task-notes" aria-expanded="false" hidden>Your notes ↻</button>
-          </div>
-          <div class="stamp" aria-hidden="true"><span class="stamp-todo">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</span><span class="stamp-done">TASK<br>DONE<br>✓</span></div>
-        </div>
-        <div class="task-notes" id="task-notes" hidden>
-          <label class="label" for="task-text">Your notes on the field task</label>
-          <textarea id="task-text" rows="4" placeholder="Where did you spot it? What did you try?"></textarea>
-          <label class="task-done"><input type="checkbox" id="task-done"> I’ve done this field task</label>
-          <p class="task-saved">Saved on this device only, as you type. Anyone who uses this browser can read it, so don’t write names or private details.</p>
-          <div class="task-buttons">
-            <button type="button" class="task-back">↺ Back to the task</button>
-            <button type="button" class="task-clear" hidden>Clear notes and tick</button>
-          </div>
-        </div>
-      </div>
+      {% if c.counter %}<div class="told">
+        <span class="label">{{ c.counter_label | default: 'Counter-move' }}</span>
+        <p>{{ c.counter }}</p>
+      </div>{% endif %}
       {% if c.related %}<div class="related">
         <span class="label">Joins up with</span>
         <ul>
         {%- for r in c.related %}
           {%- if r.card %}{% assign rc = site.cards | where: 'slug', r.card | first %}{% endif %}
-          <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}">{{ rc.title }}</a>{% else %}<span class="soon">{{ r.topic }}</span>{% if r.area %} <span class="how">({{ r.area }}, card planned)</span>{% endif %}{% endif %} <span class="how">· {{ r.how }}</span></li>
+          <li>{% if r.card and rc %}<a href="{{ rc.url | relative_url }}"><b>{{ rc.title }}</b> <span class="how">{{ r.how }}</span><span class="go" aria-hidden="true">→</span></a>{% else %}<div class="soon"><b>{{ r.topic }}</b> <span class="how">{{ r.how }}</span><span class="go">Planned</span></div>{% endif %}</li>
           {%- assign rc = nil %}
         {%- endfor %}
         </ul>
       </div>{% endif %}
+      {%- comment -%} The field task shows in full without the script, in print and in the feed picture. card.js folds it behind the button. {%- endcomment %}
+      <div class="field-task">
+        <button type="button" class="task-open" aria-expanded="true" aria-controls="task-body" hidden><span aria-hidden="true" class="arrow"></span>Try it: field task<span class="task-state"></span></button>
+        <span class="label task-label">Field task</span>
+        <div class="task-body" id="task-body">
+          <div class="task-face">
+            <img class="task-guide" src="{{ '/assets/lantern/lantern.webp' | relative_url }}" alt="" width="50" height="64">
+            <p>{{ c.field_task }}</p>
+            <div class="stamp" aria-hidden="true"><span class="stamp-todo">{{ c.stamp | default: 'SPOTTED<br>IN THE<br>WILD' }}</span><span class="stamp-done">TASK<br>DONE<br>✓</span></div>
+          </div>
+          <div class="task-notes" hidden>
+            <label class="label" for="task-text">Your notes on the field task</label>
+            <textarea id="task-text" rows="3" placeholder="Where did you spot it? What did you try?"></textarea>
+            <label class="task-done"><input type="checkbox" id="task-done"> I’ve done this field task</label>
+            <p class="task-saved">Saved on this device only, as you type. Anyone who uses this browser can read it, so don’t write names or private details.</p>
+            <button type="button" class="task-clear" hidden>Clear notes and tick</button>
+          </div>
+        </div>
+      </div>
       <footer class="card-foot" data-more="{{ c.url | append: 'more/' | absolute_url }}">
         <span class="site">The Map Room</span>
         <a class="turn" href="{{ c.url | append: 'more/' | relative_url }}" data-turn>Read more: turn the card over <span aria-hidden="true">↻</span></a>

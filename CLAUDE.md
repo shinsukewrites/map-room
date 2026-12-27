@@ -60,25 +60,27 @@ The Map Room is a public card site where Claude turns Jim's study route into a s
 | `first_put` | Where the idea was first named or set out, and by whom, in one or two sentences. Say "first named" or "goes back at least to" honestly; leave the field out rather than guess |
 | `in_the_wild` | One real, checkable case of the idea at work (a dated event, study or law), in one or two sentences. Never invented. If no case can be checked, leave it out and add the card to To revisit |
 | `in_the_wild_link` | A "Find out more" link for that case (see Find out more links below) |
-| `first_put_image`, `in_the_wild_image` | A painted picture (`/assets/illustrations/<slug>-first-put.webp`, `-in-the-wild.webp`), shown in place of the text until tapped. Every card has them (Jim's call, 21 December 2026). Give each an `_image_alt` that says what the scene shows |
+| `first_put_image`, `in_the_wild_image` | A painted picture (`/assets/illustrations/<slug>-first-put.webp`, `-in-the-wild.webp`), shown above the text. Every card has them (Jim's call, 21 December 2026). Give each an `_image_alt` that says what the scene shows |
 | `first_put_sketch`, `in_the_wild_sketch` | Optional: a line sketch from `_includes/drawings/sketches/` instead of a painted picture |
-| `next_label` | Optional: the button under the idea; default "Where has it happened?" |
-| `field_task` | Something to think about, watch, read or spot. On the page the box turns over to a notes box and a "done" tick, saved in the visitor's browser, with a warning not to write private details and a button to clear them; a done task shows as a stamp on the card, the map and All cards |
+| `field_task` | Something to think about, watch, read or spot. On the page it opens with a tap, with a notes box and a "done" tick, saved in the visitor's browser, with a warning not to write private details and a button to clear them; a done task shows as a stamp on the card, the map and All cards |
 | `stamp` | Optional: three short words for the stamp, `<br>` between |
 | `related` | 2 to 4 items, each with a few words in `how` |
 | `script` | A 30-second spoken line for the video: the situation, the question, then the idea in brief |
 
 ## How a card reads
 
-The front opens in three steps, one tap or scroll at a time:
+The front has one tap for the answer, then reads straight down as one argument (Jim's call, 27 December 2026):
 
-1. **The situation** (navy band): `specimen` and `question`. Nothing gives the answer away.
-2. **The idea**: the drawing, name, definition, why it fails and the counter-move.
-3. **In the world**: `first_put`, `in_the_wild`, the field task, then Joins up with. First put and In the wild each show their painted picture first and turn over to the text, with its Find out more link, when tapped (later perhaps a short narrated video). The field task turns over to the visitor's own notes and a "done" tick.
+1. **The situation** (navy band): `specimen` and `question`. Nothing gives the answer away. A tap shows all the rest.
+2. **The idea**: the drawing, name, definition and why it fails.
+3. **In the world**: `first_put` and `in_the_wild`, each a painted picture with its text and Find out more link below.
+4. **What to do about it**: the counter-move, after the reader has seen the idea at work.
+5. **Joins up with**, always in view, because the links are the point.
+6. **The field task**, folded behind a second tap because it's for later, with the visitor's own notes and a "done" tick.
 
-"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has print buttons: the front alone on one A4 side in two columns, or on A5; or both sides, as two A4 pages or as two A5 panels side by side on one A4 sheet to cut or fold (an ink saver too). The back is fetched from the read-more page for "both sides". The feed picture shows all three steps open.
+"Read more: turn the card over" goes to the back (`_more/`), the academic page with sources. Every card page has print buttons: the front alone on one A4 side in two columns, or on A5; or both sides, as two A4 pages or as two A5 panels side by side on one A4 sheet to cut or fold (an ink saver too). The back is fetched from the read-more page for "both sides". The feed picture shows the whole front, field task included.
 
-Keep the front short enough that the rendered picture stays under about 1,700 px tall at 1x (with the two pictures) and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link. Keep the read-more page short enough (about 800 words at most) that both sides still fit on one A4 sheet.
+Keep the front short enough that the rendered picture stays under about 2,000 px tall at 1x (with the two pictures) and the front prints on one A4 side. Real cases and origins must be ones you have checked against a reliable page in this run; give the link. Keep the read-more page short enough (about 800 words at most) that both sides still fit on one A4 sheet.
 
 **Find out more links.** First put and In the wild each end with a "Find out more" link (`first_put_link`, `in_the_wild_link`) wherever one can be checked. Prefer the inspiring source: the original text, recording or video, a national archive or official record, a museum or a well-known investigation (for example the 1923 Loeb text of Cicero, the National Archives' White House page for a speech, legislation.gov.uk for a law, the journal that published a study). Use Wikipedia when nothing better can be checked in the run. Only link pages you have confirmed exist this run; never guess a URL. Videos must be from the rights holder or an archive, not a re-upload.
 
@@ -92,7 +94,7 @@ Jim's idea, agreed 26 December 2026. A **thinker** card is one person; a **landm
 - **Each card links to at least one Thinking tools card**, in a "Thinking tools to test it with" group.
 - **Link them in pairs** where both exist: a thinker to what they made, and a landmark to its maker.
 - No painted pictures. A thinker's drawing holds a portrait, public domain or openly licensed only, credited in `drawing_credit`. A landmark's drawing is a diagram, never a copy of a book cover or artwork still in copyright.
-- Their fronts may run past the 1,700 px limit and print on two A4 pages. Hub, idea and bridge cards keep the one-page front.
+- Their fronts may run past the 2,000 px limit and print on two A4 pages. Hub, idea and bridge cards keep the one-page front.
 - Once the layout is merged, a new thinker or landmark card is a routine card PR; portraits in `assets/portraits/` count as card parts.
 
 ## Read-more pages (`_more/`)
