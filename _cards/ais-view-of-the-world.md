@@ -39,8 +39,7 @@ related:
     how: people who left nothing to read
   - card: aperture
     how: every model has its own focus
-  - topic: Maps and map-reading
-    area: Geography and earth sciences
+  - card: maps-and-map-reading
     how: a map can work and still be wrong
   - topic: Artificial intelligence
     area: Engineering and technology
