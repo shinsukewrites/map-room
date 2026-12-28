@@ -20,6 +20,7 @@
   keywords: [psychology, bias, biases, belief, evidence, conspiracy, fake news, misinformation, social media, peer pressure, decisions, mind, advertising]
   steps:
     - card: anecdotal-evidence
+    - card: base-rates
     - card: bandwagon
     - topic: Cognitive biases
       area: Psychology
@@ -130,3 +131,14 @@
     - card: political-ideologies
     - topic: Borders and sea routes
       area: Geopolitics
+- id: sorting-it-out
+  title: Sorting it out
+  blurb: From naming a bat to telling a real alarm from a false one.
+  keywords: [animals, animal, biology, wildlife, nature, bird, birds, bat, bats, fish, species, classification, classify, sorting, groups, family tree, test, tests, testing, screening, diagnosis, medicine, false alarm, facial recognition]
+  steps:
+    - card: classifying-living-things
+    - card: base-rates
+    - card: relative-and-absolute-risk
+    - card: confirmation-bias
+    - topic: Evolution
+      area: Biology

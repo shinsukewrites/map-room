@@ -44,6 +44,8 @@ related:
     how: the big number gets there first
   - card: scarcity
     how: what else would treating 100 people buy?
+  - card: base-rates
+    how: how common it was before the test
 script: >-
   This tablet halves your risk of a heart attack. Halves it? Where do I sign?
   Wait. What would you ask first? Ask: from what, to what? If twenty people in a
