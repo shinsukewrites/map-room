@@ -38,6 +38,8 @@ related:
   - topic: Scientific method and evaluating evidence
     area: Thinking tools
     how: the method can make the pattern
+  - card: myths-and-legends
+    how: older stories, and what they were for
 script: >-
   “Nothing happens, then everything goes wrong, then it’s fine.” Draw it on a
   napkin: a line that drops into a pit and climbs out higher. Kurt Vonnegut

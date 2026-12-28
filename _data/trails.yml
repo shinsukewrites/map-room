@@ -56,15 +56,14 @@
 - id: how-stories-work
   title: How stories work
   blurb: From a line on a napkin to what a computer can and can't see in a thousand novels.
-  keywords: [story, stories, plot, reading, interpretation, marking, disagreement, pace, pacing, spectrogram, distant reading, narrative, novel, novels, fiction, film, films, writing, creative writing, storytelling, Vonnegut, literature, English, sentiment, data]
+  keywords: [story, stories, plot, reading, interpretation, marking, disagreement, pace, pacing, spectrogram, distant reading, narrative, novel, novels, fiction, film, films, writing, creative writing, storytelling, Vonnegut, literature, English, sentiment, data, myth, myths, legend, legends, folktale, folktales, fairy tale, fairy tales, King Arthur]
   steps:
     - card: shapes-of-stories
     - card: story-shape
     - card: aperture
     - topic: Story structure
       area: Language and literature
-    - topic: Myths and legends
-      area: Language and literature
+    - card: myths-and-legends
     - topic: Data science
       area: Engineering and technology
     - topic: Scientific method and evaluating evidence
@@ -89,6 +88,7 @@
   keywords: [knowledge, know, evidence, source, sources, clues, history, archaeology, archaeologist, prehistory, Stonehenge, Stone Age, dating, proof, trust, facts, checking, map, maps, map reading, ChatGPT, Claude, chatbot, chatbots]
   steps:
     - card: prehistoric-britain
+    - card: myths-and-legends
     - card: probability-and-statistics
     - card: maps-and-map-reading
     - card: ais-view-of-the-world
