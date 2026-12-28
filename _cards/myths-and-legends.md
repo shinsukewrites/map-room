@@ -45,8 +45,7 @@ related:
     how: old tales have shapes that keep coming back
   - card: anecdotal-evidence
     how: a good story isn’t proof
-  - topic: Classifying living things
-    area: Biology
+  - card: classifying-living-things
     how: tales have family trees too
 script: >-
   A prince killed his faithful dog here by mistake. Look, there’s the grave. So
