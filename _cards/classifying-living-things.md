@@ -42,8 +42,7 @@ stamp: SORTED<br>BY<br>WHAT
 related:
   - card: myths-and-legends
     how: folk tales have been put on a family tree too
-  - topic: Base rates
-    area: Thinking tools
+  - card: base-rates
     how: is it the rare one, or the common one that looks like it?
   - topic: Evolution
     area: Biology
