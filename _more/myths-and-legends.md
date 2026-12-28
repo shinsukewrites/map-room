@@ -24,7 +24,7 @@ The plot is far older. In the Indian *Panchatantra* a mongoose saves a child fro
 
 ## A family tree for tales
 
-If a tale changes a little each time it is copied, its versions should form a family tree, as living things do. In 2013 the anthropologist Jamshid Tehrani took 58 versions of tales like *Little Red Riding Hood* and ran them through software that biologists use to group species by descent, the job of **classifying living things**. It put *Little Red Riding Hood* on a branch that had split from an older tale, *The Wolf and the Kids*. The East Asian versions looked like a blend of the two, not the ancestor some had proposed.
+If a tale changes a little each time it is copied, its versions should form a family tree, as living things do. In 2013 the anthropologist Jamshid Tehrani took 58 versions of tales like *Little Red Riding Hood* and ran them through software that biologists use to group species by descent, the job of [classifying living things]({{ '/cards/classifying-living-things/' | relative_url }}). It put *Little Red Riding Hood* on a branch that had split from an older tale, *The Wolf and the Kids*. The East Asian versions looked like a blend of the two, not the ancestor some had proposed.
 
 The usual objection is that tales, unlike most animals, can borrow freely from one another, so a tree may be too tidy.
 
