@@ -46,6 +46,8 @@ related:
     how: same facts, different values, different answers
   - card: bandwagon
     how: “everyone does it” is only an “is”
+  - card: sunk-cost
+    how: “we’ve paid for it” is an “is” as well
 script: >-
   Teenagers’ body clocks run late. That’s a fact. So school should start at
   eleven. The fact is sound. So what’s missing? A value. The fact says how

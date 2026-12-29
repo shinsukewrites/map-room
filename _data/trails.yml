@@ -72,9 +72,10 @@
 - id: what-it-really-costs
   title: What it really costs
   blurb: From a free ticket that isn't free to why rivals keep buying bombers.
-  keywords: [economics, money, cost, costs, opportunity cost, budget, budgets, choice, choices, trade-off, trade-offs, spending, saving, shopping, price, prices, time, defence, business studies]
+  keywords: [economics, money, cost, costs, opportunity cost, budget, budgets, choice, choices, trade-off, trade-offs, spending, saving, shopping, price, prices, time, defence, business studies, sunk cost, waste, wasted, quitting, giving up, Concorde]
   steps:
     - card: scarcity
+    - card: sunk-cost
     - card: false-dilemma
     - card: cognitive-biases
     - topic: Behavioural economics
