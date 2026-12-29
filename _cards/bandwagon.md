@@ -41,6 +41,8 @@ related:
     how: what happens when a whole group climbs aboard
   - card: anecdotal-evidence
     how: the mirror image, with one voice instead of a crowd
+  - card: is-and-ought
+    how: what people do isn’t yet what they should do
 script: >-
   Two million people have switched, so should you? Maybe, but not because of
   the number. Popularity tells you what people think, not whether they’re
