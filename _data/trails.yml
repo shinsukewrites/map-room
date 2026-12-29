@@ -142,3 +142,16 @@
     - card: confirmation-bias
     - topic: Evolution
       area: Biology
+- id: fingers-to-computers
+  title: From fingers to computers
+  blurb: How far you can get with a place, a rule and two signs.
+  keywords: [binary, computer, computers, computing, bits, bytes, code, coding, programming, digital, numbers, counting, maths, IT, computer science, Leibniz, switch, switches]
+  steps:
+    - card: number-and-place-value
+    - card: counting-in-twos
+    - card: logic-and-argument
+    - topic: How computers work
+      area: Engineering and technology
+    - topic: Artificial intelligence
+      area: Engineering and technology
+    - card: ais-view-of-the-world

@@ -41,9 +41,8 @@ related:
   - topic: Fractions, ratio and proportion
     area: Mathematics
     how: places past the point
-  - topic: How computers work
-    area: Engineering and technology
-    how: the trick with two digits
+  - card: counting-in-twos
+    how: the same trick with two digits
   - topic: Early Islamic civilisation
     area: History
     how: how the numerals reached Europe
