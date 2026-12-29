@@ -99,10 +99,11 @@
 - id: why-neighbours-disagree
   title: Why neighbours disagree
   blurb: From two choices that should have been three to the point where a view becomes a team.
-  keywords: [politics, political, left, right, left wing, right wing, ideology, ideologies, socialism, conservatism, liberalism, conservative, liberal, socialist, government, voting, elections, parties, council, disagreement, values]
+  keywords: [politics, political, left, right, left wing, right wing, ideology, ideologies, socialism, conservatism, liberalism, conservative, liberal, socialist, government, voting, elections, parties, council, disagreement, values, ethics, morals, morality, right and wrong, Hume, should]
   steps:
     - card: false-dilemma
     - card: political-ideologies
+    - card: is-and-ought
     - card: scarcity
     - card: straw-man
     - topic: Polarisation
