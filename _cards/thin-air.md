@@ -44,6 +44,8 @@ related:
     how: what the wing does with the air
   - card: probability-and-statistics
     how: countless random hits make one steady push
+  - card: free-fall
+    how: what falling is like when there’s no air at all
 script: >-
   Why are we still at the gate? It’s too hot to take off. The engines are too
   hot? No, the air is. So what has hot air got to do with holding up a plane?
