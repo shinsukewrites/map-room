@@ -2,6 +2,7 @@
 # areas: each area of the route. `names` are the area labels cards use (in `area:` and in related `area:`).
 # `next`: upcoming topics shown as rings on the map, so links can point at them before they're written.
 #   When a run writes a topic's hub card, take that topic out of `next`.
+# `cards_first: left`: put the area's first idea card on the left of its hub instead of the right, when the right is full.
 # Hubs are placed automatically in the area's slots, in card-number order, followed by `next` topics.
 areas:
   - id: thinking-tools
@@ -35,6 +36,7 @@ areas:
     x: 822
     y: 412
     route: 5
+    cards_first: left
   - id: geopolitics
     title: Geopolitics
     names: [Geopolitics]

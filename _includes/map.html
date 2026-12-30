@@ -251,13 +251,16 @@
       {%- assign h = site.cards | where: 'slug', hslug | first -%}
       {%- assign hx = f[1] | plus: 0 -%}{%- assign hy = f[2] | plus: 0 -%}
       {%- assign kids = allcards | where: 'hub', hslug -%}
+      {%- assign harea = M.areas | where: 'title', h.area | first -%}
       <g class="cluster">
         {%- for k in kids -%}
           {%- assign s = M.card_slots[forloop.index0] -%}
-          {%- assign kx = s[0] | plus: hx -%}{%- assign ky = s[1] | plus: hy -%}
+          {%- comment -%} `cards_first: left` mirrors the slots, so an area's first idea card goes on its left {%- endcomment -%}
+          {%- assign sx = s[0] -%}{%- if harea.cards_first == 'left' -%}{%- assign sx = sx | times: -1 -%}{%- endif -%}
+          {%- assign kx = sx | plus: hx -%}{%- assign ky = s[1] | plus: hy -%}
           {%- assign lx = kx -%}
-          {%- if s[0] > 0 -%}{%- assign anchor = 'start' -%}{%- assign lx = kx | plus: 13 -%}{%- elsif s[0] < 0 -%}{%- assign anchor = 'end' -%}{%- assign lx = kx | minus: 13 -%}{%- else -%}{%- assign anchor = 'middle' -%}{%- endif -%}
-          {%- if s[0] == 0 and s[1] < 0 -%}{%- assign ly = ky | minus: 14 -%}{%- elsif s[0] == 0 -%}{%- assign ly = ky | plus: 24 -%}{%- else -%}{%- assign ly = ky | plus: 4 -%}{%- endif -%}
+          {%- if sx > 0 -%}{%- assign anchor = 'start' -%}{%- assign lx = kx | plus: 13 -%}{%- elsif sx < 0 -%}{%- assign anchor = 'end' -%}{%- assign lx = kx | minus: 13 -%}{%- else -%}{%- assign anchor = 'middle' -%}{%- endif -%}
+          {%- if sx == 0 and s[1] < 0 -%}{%- assign ly = ky | minus: 14 -%}{%- elsif sx == 0 -%}{%- assign ly = ky | plus: 24 -%}{%- else -%}{%- assign ly = ky | plus: 4 -%}{%- endif -%}
           <line x1="{{ hx }}" y1="{{ hy }}" x2="{{ kx }}" y2="{{ ky }}" stroke="#F7F3EA" stroke-opacity="0.35" stroke-width="1.5"/>
           <a class="node card-node" data-slug="{{ k.slug }}" href="{{ k.url | relative_url }}">
             <title>{{ k.title }}: {{ k.definition }}</title>
