@@ -26,7 +26,7 @@ A right answer, then, doesn’t prove a right picture. That holds for people too
 
 ## Whose world?
 
-Text isn’t a fair sample of life. One study of a large web archive widely used in training found that about 44% of it was in English, and only 14 of 160 languages had more than 1% each. When a Harvard team compared a model’s answers with surveys from many countries, the answers looked most like those from Western, educated, rich societies, and less so the further a culture was from the United States.
+Text isn’t a [fair sample of life]({{ '/cards/whose-normal/' | relative_url }}). One study of a large web archive widely used in training found that about 44% of it was in English, and only 14 of 160 languages had more than 1% each. When a Harvard team compared a model’s answers with surveys from many countries, the answers looked most like those from Western, educated, rich societies, and less so the further a culture was from the United States.
 
 What was never written down is missing altogether. An AI meets [prehistoric Britain]({{ '/cards/prehistoric-britain/' | relative_url }}) only through people who dug it up and argued about it. So do most of us.
 

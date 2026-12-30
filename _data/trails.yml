@@ -45,7 +45,7 @@
 - id: minds-human-and-machine
   title: Minds, human and machine
   blurb: A trail still in potential. It opens as the psychology and AI cards arrive.
-  keywords: [AI, artificial intelligence, machine learning, consciousness, brain, neuroscience, computers, computing, technology, robots, mind]
+  keywords: [AI, artificial intelligence, machine learning, consciousness, brain, neuroscience, computers, computing, technology, robots, mind, bias, training data, stereotype, stereotypes, WEIRD, soap, wedding]
   steps:
     - topic: Consciousness and automatic processes
       area: Psychology
@@ -54,6 +54,7 @@
     - topic: Artificial intelligence
       area: Engineering and technology
     - card: ais-view-of-the-world
+    - card: whose-normal
 - id: how-stories-work
   title: How stories work
   blurb: From a line on a napkin to what a computer can and can't see in a thousand novels.
@@ -130,6 +131,7 @@
   steps:
     - card: maps-and-map-reading
     - card: how-geography-shapes-cultures
+    - card: whose-normal
     - card: prehistoric-britain
     - card: scarcity
     - card: political-ideologies
