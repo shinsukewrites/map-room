@@ -16,7 +16,7 @@ There are many more. **Nationalism** starts from the nation, **feminism** from t
 
 Michael Freeden, a political theorist, suggests looking at an ideology as furniture in a room. The same pieces, such as liberty, equality, order and nation, turn up in many rooms. What differs is which stand in the middle and what they are next to.
 
-That is why two people can both say “freedom” and mean different things. One means being left alone. The other means having the money and schooling to do something with it. An ideology, Freeden says, tries to settle what such words mean. This is the [same puzzle as “the same band”]({{ '/cards/philosophy-basics/' | relative_url }}), with votes attached.
+That is why two people can both say “freedom” and mean [different things]({{ '/cards/two-kinds-of-freedom/' | relative_url }}). One means being left alone. The other means having the money and schooling to do something with it. An ideology, Freeden says, tries to settle what such words mean. This is the [same puzzle as “the same band”]({{ '/cards/philosophy-basics/' | relative_url }}), with votes attached.
 
 ## Left and right
 
