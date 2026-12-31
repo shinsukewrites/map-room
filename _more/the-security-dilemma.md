@@ -17,7 +17,7 @@ In 1978 Robert Jervis asked why some rivals spiral and others don’t. He pointe
 - **Can you tell a shield from a sword?** A bunker can’t invade anyone. A tank can defend or attack, so buying one sends a muddled signal.
 - **Does striking first pay?** If attack is easier than defence, waiting is dangerous, and everyone’s finger moves closer to the button.
 
-The worst case is yes to the second and no to the first. This is also where geography comes in: seas and mountains make neighbours calmer.
+The worst case is yes to the second and no to the first. This is also where geography comes in: seas and mountains make neighbours calmer, and [a narrow strait]({{ '/cards/chokepoints/' | relative_url }}) does the opposite.
 
 ## Able Archer, 1983
 
