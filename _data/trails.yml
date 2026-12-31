@@ -115,13 +115,14 @@
 - id: how-does-it-stay-up
   title: How does it stay up?
   blurb: From the bubbles in a pan to an airliner with no engines, by way of a lot of small pushes.
-  keywords: [flight, flying, fly, plane, planes, aeroplane, aircraft, wing, wings, lift, gravity, air, pressure, aviation, engineering, aerospace, physics, chemistry, science, particles, gas, forces, glider, RAF, falling, fall, drop, Galileo, Moon, Apollo, feather]
+  keywords: [flight, flying, fly, plane, planes, aeroplane, aircraft, wing, wings, lift, gravity, air, pressure, aviation, engineering, aerospace, physics, chemistry, science, particles, gas, forces, glider, RAF, falling, fall, drop, Galileo, Moon, Apollo, feather, stall, stalling, spin, pilot, crash, Air France, Wright brothers]
   steps:
     - card: states-of-matter-and-particles
     - card: forces-and-motion
     - card: free-fall
     - card: flight-and-aerospace-engineering
     - card: thin-air
+    - card: the-stall
     - card: number-and-place-value
     - topic: Design and failure
       area: Engineering and technology

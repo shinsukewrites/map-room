@@ -18,7 +18,7 @@ It survives because half of it is true. The air on top does move faster, and its
 
 A wing meets the air at a slight tilt, and its shape bends the flow so that air leaves heading downwards. Push air down, and by Newton’s third law it pushes you up. Upside down, a pilot tilts the nose until the wing still turns air down.
 
-Tilt too far and the smooth flow breaks away from the top. Lift collapses. That is a **stall**, and it has nothing to do with the engine.
+Tilt too far and the smooth flow breaks away from the top. Lift collapses. That is a [stall]({{ '/cards/the-stall/' | relative_url }}), and it has nothing to do with the engine.
 
 ## Seventeen minutes
 
