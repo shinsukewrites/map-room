@@ -33,7 +33,7 @@ How the stone travelled is open too. A 2026 study asked whether ice could have c
 
 ## Different positions
 
-**Did people move, or ideas?** Ancient DNA has reopened an old quarrel. Britain’s first farmers were mostly descended from people who had come from the continent, not from local hunters who took up farming. Then, after about 2500 BC, newcomers linked with Beaker pottery replaced around 90% of Britain’s gene pool within a few hundred years. Genes can’t say how. Invasion, disease and slow mixing would leave similar traces, and archaeologists warn against jumping to the first.
+**[Did people move, or ideas?]({{ '/cards/pots-or-people/' | relative_url }})** Ancient DNA has reopened an old quarrel. Britain’s first farmers were mostly descended from people who had come from the continent, not from local hunters who took up farming. Then, after about 2500 BC, newcomers linked with Beaker pottery replaced around 90% of Britain’s gene pool within a few hundred years. Genes can’t say how. Invasion, disease and slow mixing would leave similar traces, and archaeologists warn against jumping to the first.
 
 **What was Stonehenge for?** It lines up with the midsummer sunrise and the midwinter sunset, and people were buried there for centuries. A temple, a cemetery and a gathering place are all possible, and it could have been all three. The alignment is a find. The purpose is worked out.
 
