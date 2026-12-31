@@ -79,6 +79,7 @@ areas:
     x: 545
     y: 655
     strand: dropped in along the way
+    cards_first: left
   - id: philosophy
     title: Philosophy and ethics
     names: [Philosophy and ethics, Philosophy, Ethics]
