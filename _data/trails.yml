@@ -45,12 +45,13 @@
 - id: minds-human-and-machine
   title: Minds, human and machine
   blurb: A trail still in potential. It opens as the psychology and AI cards arrive.
-  keywords: [AI, artificial intelligence, machine learning, consciousness, brain, neuroscience, computers, computing, technology, robots, mind, bias, training data, stereotype, stereotypes, WEIRD, soap, wedding]
+  keywords: [AI, artificial intelligence, machine learning, consciousness, brain, neuroscience, computers, computing, technology, robots, mind, bias, training data, stereotype, stereotypes, WEIRD, soap, wedding, emergence, emergent, crowd, crowds, traffic, traffic jam]
   steps:
     - topic: Consciousness and automatic processes
       area: Psychology
     - topic: Neuroscience
       area: Science
+    - card: emergence
     - topic: Artificial intelligence
       area: Engineering and technology
     - card: ais-view-of-the-world
