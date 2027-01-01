@@ -30,7 +30,7 @@ Until about 6500 BC you could walk from [Britain]({{ '/cards/prehistoric-britain
 
 “Climate makes character” has usually flattered whoever was saying it. The Hippocratic writer found Europeans braver than Asians, though he gave part of the credit to living without kings.
 
-In 1911 Ellen Churchill Semple opened a widely used textbook with the line that man is a product of the earth’s surface. Ideas like that were used to make empire look natural. Many geographers then backed away from the whole subject. Big claims about place still start arguments, as **Guns, Germs, and Steel** did.
+In 1911 Ellen Churchill Semple opened a widely used textbook with the line that man is a product of the earth’s surface. Ideas like that were used to make empire look natural. Many geographers then backed away from the whole subject. Big claims about place still start arguments, as [Guns, Germs, and Steel]({{ '/cards/guns-germs-and-steel/' | relative_url }}) did.
 
 ## Different positions
 
