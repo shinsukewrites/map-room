@@ -42,8 +42,7 @@ related:
     how: the sea rose, and Britain became an island
   - card: scarcity
     how: the land sets the budget; people spend it
-  - topic: Guns, Germs, and Steel
-    area: Anthropology and sociology
+  - card: guns-germs-and-steel
     how: the big claim for place
 script: >-
   Hot countries eat spicy food. It’s the climate. But chillies come from the

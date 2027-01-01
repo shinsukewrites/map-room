@@ -130,10 +130,11 @@
 - id: does-place-make-people
   title: Does place make people?
   blurb: From lines on a map to what we eat, what we share and who we think we are.
-  keywords: [geography, place, land, landscape, climate, weather, culture, cultures, customs, food, spice, village, villages, anthropology, sociology, travel, countries, mountains, island, sea, strait, canal, Suez, Hormuz, shipping, ships, trade, oil]
+  keywords: [geography, place, land, landscape, climate, weather, culture, cultures, customs, food, spice, village, villages, anthropology, sociology, travel, countries, mountains, island, sea, strait, canal, Suez, Hormuz, shipping, ships, trade, oil, Jared Diamond, Inca, Incas, conquest, empire, farming, crops]
   steps:
     - card: maps-and-map-reading
     - card: how-geography-shapes-cultures
+    - card: guns-germs-and-steel
     - card: whose-normal
     - card: prehistoric-britain
     - card: scarcity
