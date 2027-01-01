@@ -28,7 +28,7 @@ The case is disputed. Ayton, Murray and Hampton (2019) point to work finding tha
 
 ## Why knowing isn’t enough
 
-Emily Pronin and colleagues (2002) named the **bias blind spot**: people see bias in others more readily than in themselves. Looking inward doesn’t help much, because a bias doesn’t feel like anything. So the better defences are outside the head: a checklist, a figure written down before the discussion, a colleague asked to argue the other side. This leads to **decision making** and to **scientific method and evaluating evidence**.
+Emily Pronin and colleagues (2002) named the **bias blind spot**: people see bias in others more readily than in themselves. Looking inward doesn’t help much, because a bias doesn’t feel like anything. ([Nobody can make a toaster]({{ '/cards/nobody-can-make-a-toaster/' | relative_url }}) is a quick way to catch one.) So the better defences are outside the head: a checklist, a figure written down before the discussion, a colleague asked to argue the other side. This leads to **decision making** and to **scientific method and evaluating evidence**.
 
 One warning. “That’s just your bias” can be a lazy way to win. Naming a bias shows where a mistake might be. It doesn’t show that the claim is false, and used that way it becomes an [ad hominem]({{ '/cards/ad-hominem/' | relative_url }}).
 
