@@ -31,7 +31,7 @@ So a limit like this isn’t the point where a wing stops working. It is the edg
 
 **Hits or flow?** Newton’s method treated the particles as if each one struck alone and ignored the rest. For a wing at a slight tilt, that predicts far too little lift, and some people used it to argue that heavy flying machines could never work. Real particles knock into each other all the time. The crowd bends and flows round the wing, above as well as below, which one particle at a time can’t show.
 
-So is lift “really” particles? Yes, but you can’t get it by watching one. Engineers design airliners by treating air as a smooth fluid and never mention particles. Both descriptions are right at their own scale. This is **emergence** again: the crowd does something no member does.
+So is lift “really” particles? Yes, but you can’t get it by watching one. Engineers design airliners by treating air as a smooth fluid and never mention particles. Both descriptions are right at their own scale. This is [emergence]({{ '/cards/emergence/' | relative_url }}) again: the crowd does something no member does.
 
 **When does the simple picture win?** Where the crowd breaks up. At the edge of space the particles are so far apart that they do strike a spacecraft almost one by one. At very high speeds Newton’s rule gives sensible answers too. A wrong model in one place can be the right one in another.
 

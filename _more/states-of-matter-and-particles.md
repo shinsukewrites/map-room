@@ -38,7 +38,7 @@ Proof took much longer. Pollen grains in water release tiny specks that jitter f
 
 **When is a solid a solid?** Pitch shatters under a hammer, yet it flows. In a Queensland experiment begun in 1927, nine drops had fallen from the funnel by 2014. “Solid” partly depends on how long you are prepared to wait.
 
-**Can one particle be a liquid?** No. A single water molecule isn’t wet, or solid, or boiling. Those words only fit crowds. Philosophers call this **emergence**, and it returns with minds made of brain cells.
+**Can one particle be a liquid?** No. A single water molecule isn’t wet, or solid, or boiling. Those words only fit crowds. Philosophers call this [emergence]({{ '/cards/emergence/' | relative_url }}), and it returns with minds made of brain cells.
 
 ## Sources
 
