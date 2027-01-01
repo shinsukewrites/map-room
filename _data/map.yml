@@ -104,6 +104,7 @@ areas:
     x: 990
     y: 625
     strand: new strand
+    cards_first: left
 
 # Strands that feed an area, drawn as links in potential.
 feeds:
