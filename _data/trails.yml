@@ -17,7 +17,7 @@
 - id: why-we-fall-for-it
   title: Why we fall for it
   blurb: From bad evidence to the minds that find it convincing.
-  keywords: [psychology, bias, biases, belief, evidence, conspiracy, fake news, misinformation, social media, peer pressure, decisions, mind, advertising]
+  keywords: [psychology, bias, biases, belief, evidence, conspiracy, fake news, misinformation, social media, peer pressure, decisions, mind, advertising, understanding, explain, explaining, expert, experts, toaster, bicycle]
   steps:
     - card: anecdotal-evidence
     - card: base-rates
@@ -25,6 +25,7 @@
     - topic: Cognitive biases
       area: Psychology
     - card: confirmation-bias
+    - card: nobody-can-make-a-toaster
     - topic: Social proof and peer pressure
       area: Psychology
     - topic: Decision making

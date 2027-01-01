@@ -44,8 +44,8 @@ related:
     how: same particles, new behaviour
   - card: the-security-dilemma
     how: an arms race that neither side wanted
-  - card: probability-and-statistics
-    how: chancy one by one, steady in the mass
+  - card: nobody-can-make-a-toaster
+    how: no one knows how, but everyone does
   - topic: Philosophy of mind
     area: Philosophy and ethics
     how: can thought come from cells that don’t think?
