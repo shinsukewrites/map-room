@@ -42,7 +42,7 @@ This is how a tradition can count as evidence: not alone, but beside clues that 
 
 **Myths do a job.** The anthropologist Bronisław Malinowski, writing in 1926, saw a myth as a charter: it backs up the customs of those who tell it. This leads to **social identity** and to **national myths** in politics.
 
-**Myths share deep patterns.** Joseph Campbell’s *The Hero with a Thousand Faces* (1949) found one hero’s journey everywhere. Many folklorists think he chose the tales that fitted, a case of [confirmation bias]({{ '/cards/confirmation-bias/' | relative_url }}).
+**Myths share deep patterns.** Joseph Campbell’s *The Hero with a Thousand Faces* (1949) found one [hero’s journey]({{ '/cards/the-heros-journey/' | relative_url }}) everywhere. Many folklorists think he chose the tales that fitted, a case of [confirmation bias]({{ '/cards/confirmation-bias/' | relative_url }}).
 
 ## Sources
 
