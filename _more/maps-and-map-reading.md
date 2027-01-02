@@ -36,7 +36,7 @@ In 1774 the Astronomer Royal, Nevil Maskelyne, hung a plumb line beside Schiehal
 
 **Are maps neutral?** The historian J. B. Harley argued in 1989 that maps carry the interests of whoever pays for them: whose names are used, which borders are drawn firm. Others reply that a map can serve someone’s interest and still be accurate enough to get you home. This returns with **territorial disputes** and **borders and sea routes**.
 
-**Does a map that works have to be right?** [An AI in one study]({{ '/cards/ais-view-of-the-world/' | relative_url }}) gave near-perfect New York directions from an inner map full of streets that don’t exist. It failed once a few roads closed. Good results test a map only where someone has walked.
+**Does a map that works have to be right?** [An AI in one study]({{ '/cards/ais-view-of-the-world/' | relative_url }}) gave near-perfect New York directions from an inner map full of streets that don’t exist. It failed once a few roads closed. Good results test a map only where someone has walked. Nobody had walked on any of the [phantom islands]({{ '/cards/phantom-islands/' | relative_url }}).
 
 ## Sources
 

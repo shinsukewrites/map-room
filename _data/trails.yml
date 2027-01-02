@@ -90,13 +90,14 @@
 - id: how-do-we-know
   title: How do we know?
   blurb: Reading a world you can't ask, from an old stone to a machine that has only read about lemons.
-  keywords: [knowledge, know, evidence, source, sources, clues, history, archaeology, archaeologist, prehistory, Stonehenge, Stone Age, dating, DNA, pots, pottery, migration, Beaker, proof, trust, facts, checking, map, maps, map reading, ChatGPT, Claude, chatbot, chatbots]
+  keywords: [knowledge, know, evidence, source, sources, clues, history, archaeology, archaeologist, prehistory, Stonehenge, Stone Age, dating, DNA, pots, pottery, migration, Beaker, proof, trust, facts, checking, map, maps, map reading, island, islands, phantom island, Sandy Island, copying, sources, witness, witnesses, ChatGPT, Claude, chatbot, chatbots]
   steps:
     - card: prehistoric-britain
     - card: pots-or-people
     - card: myths-and-legends
     - card: probability-and-statistics
     - card: maps-and-map-reading
+    - card: phantom-islands
     - card: ais-view-of-the-world
     - card: aperture
     - topic: Scientific method and evaluating evidence
