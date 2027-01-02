@@ -24,7 +24,7 @@ The trouble starts when others do the scoring. The classicist Thomas Sienkewicz 
 
 Utley was being funny, but the point is serious. A test that is meant to tell myths from real lives has to give low marks to real lives. This one doesn’t do so reliably. Some points come free with a crown, and others, such as “a mysterious death”, depend on how generous the marker feels. The folklorist Alan Dundes took a different lesson: real people’s lives get told in the shape of a hero’s, whether or not they fit.
 
-That is the use of the awkward question on the front. Asking what *wouldn’t* fit is how a pattern becomes a claim you can test. **Scientific method** is built on it.
+That is the use of the awkward question on the front. Asking what *wouldn’t* fit is how a pattern becomes a claim you can test. [Scientific method]({{ '/cards/scientific-method/' | relative_url }}) is built on it.
 
 ## Different positions
 

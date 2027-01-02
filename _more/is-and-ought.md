@@ -40,7 +40,7 @@ Biology did help. At about 14 or 15 days a line called the primitive streak appe
 
 **Some facts carry values already.** Philippa Foot pointed out that calling something an injury already gives you a reason to avoid it. Alasdair MacIntyre added, in *After Virtue* (1981), that from “this watch keeps terrible time” we may fairly conclude “this is a bad watch”. If people have purposes as watches do, the gap may close. Whether they do belongs to **moral theories**.
 
-**Facts are never quite value-free.** Hilary Putnam argued that choosing what to measure, and what counts as good evidence, already takes judgement. This matters for **scientific method and evaluating evidence**.
+**Facts are never quite value-free.** Hilary Putnam argued that choosing what to measure, and what counts as good evidence, already takes judgement. This matters for [scientific method and evaluating evidence]({{ '/cards/scientific-method/' | relative_url }}).
 
 ## Sources
 

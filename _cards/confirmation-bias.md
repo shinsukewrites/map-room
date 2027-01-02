@@ -44,8 +44,7 @@ related:
     how: we keep the stories that fit
   - card: the-security-dilemma
     how: every new fence looks like proof
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: tests built so that they can fail
 script: >-
   Guess my rule. Two, four, six fits it. Does eight, ten, twelve? Yes. Fifty,

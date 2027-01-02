@@ -40,8 +40,7 @@ related:
     how: one story is a sample of one
   - card: slippery-slope
     how: chained maybes multiply down
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: which counts to trust
   - card: cognitive-biases
     how: why gut feeling misjudges chance

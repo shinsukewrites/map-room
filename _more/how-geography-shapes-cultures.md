@@ -20,7 +20,7 @@ In 2021 Lindell Bromham and colleagues tested it on 33,750 recipes from 70 cuisi
 
 John Cole and Eric Wolf studied St Felix, which speaks German, and Tret, which speaks a Romance language, and published *The Hidden Frontier* in 1974. The land is the same. St Felix is scattered farmsteads; Tret is a tight cluster of houses. St Felix held that a farm should pass whole to one son, Tret that children should share.
 
-In practice, though, both villages kept farms at about the size that could support a family on a cold hillside. So the mountain did not decide what people believed was right, but it limited what they could do about it. Neighbours make a fair test: hold the land still and see what still varies. **Scientific method** takes that further.
+In practice, though, both villages kept farms at about the size that could support a family on a cold hillside. So the mountain did not decide what people believed was right, but it limited what they could do about it. Neighbours make a fair test: hold the land still and see what still varies. [Scientific method]({{ '/cards/scientific-method/' | relative_url }}) takes that further.
 
 ## When the land itself changes
 

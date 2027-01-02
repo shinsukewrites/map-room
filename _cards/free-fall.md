@@ -45,8 +45,7 @@ related:
     how: a claim that contradicts itself has to go
   - card: thin-air
     how: air slows a feather and holds up a plane
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: a thought can sink an idea; a test must back one
 script: >-
   Which lands first, a bowling ball or a marble? The bowling ball. It’s heavier.

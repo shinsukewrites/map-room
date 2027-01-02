@@ -11,7 +11,6 @@ areas:
     x: 250
     y: 350
     route: 1
-    next: [Scientific method and evaluating evidence]
   - id: psychology
     title: Psychology
     names: [Psychology]

@@ -31,7 +31,7 @@ There is a trick to watch for. A leaflet can put the benefit in relative terms (
 Relative risk isn’t the dishonest one.
 
 - **It often travels better.** A treatment’s relative effect is often roughly similar in different groups, while the absolute effect depends on where each group starts. Halving matters more to someone at 20 in 100 than to someone at 2 in 100, so doctors combine the two.
-- **It can point to a cause.** Smokers’ risk of lung cancer is many times that of people who have never smoked. That is hard to explain away. This is a bridge to **scientific method and evaluating evidence**.
+- **It can point to a cause.** Smokers’ risk of lung cancer is many times that of people who have never smoked. That is hard to explain away. This is a bridge to [scientific method and evaluating evidence]({{ '/cards/scientific-method/' | relative_url }}).
 
 ## Different positions
 

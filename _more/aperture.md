@@ -16,7 +16,7 @@ The idea has a hard edge. Some questions have one answer. Whether a date is righ
 
 The strongest evidence that focus shapes answers comes from science, not criticism. Raphael Silberzahn, Eric Uhlmann and colleagues gave one data set to 29 teams, 61 analysts in all, with one question: are football referees more likely to give red cards to dark-skinned players? The teams made different, defensible choices about which factors to control for. Their estimates ran from an odds ratio of 0.89 (no effect) to 2.93 (a strong one). Twenty teams found a significant effect and nine did not. Neither the analysts’ prior beliefs nor their expertise explained the spread, and nor did peer ratings of each analysis.
 
-The lesson the authors drew was not that anything goes. It was that results should come with their choices on show, and that several analyses together give a truer picture than one. This is a bridge to the **scientific method**: agreement across independent setups is how a result earns trust.
+The lesson the authors drew was not that anything goes. It was that results should come with their choices on show, and that several analyses together give a truer picture than one. This is a bridge to the [scientific method]({{ '/cards/scientific-method/' | relative_url }}): agreement across independent setups is how a result earns trust.
 
 ## How many right readings?
 

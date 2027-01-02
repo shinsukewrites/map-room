@@ -36,7 +36,7 @@ A French satellite, MICROSCOPE, made the serious test. From 2016 to 2018 it comp
 
 **Did pure thought prove it?** James Robert Brown says that Galileo’s argument shows us a law of nature by reason alone. John Norton replies that a thought experiment is an ordinary argument in fancy dress. Tamar Gendler holds that the imagined scene does work a bare argument could not. All are arguing about [how we know things]({{ '/cards/philosophy-basics/' | relative_url }}).
 
-**Is there a way out for Aristotle?** Perhaps. He could say that two stones on a string are still two things, so “the weight of the pair” means nothing. The argument is strong, but the lead balls, the Moon and the satellite settle it. That is a job for **scientific method**.
+**Is there a way out for Aristotle?** Perhaps. He could say that two stones on a string are still two things, so “the weight of the pair” means nothing. The argument is strong, but the lead balls, the Moon and the satellite settle it. That is a job for [scientific method]({{ '/cards/scientific-method/' | relative_url }}).
 
 **Is a falling thing being pulled at all?** For Einstein, no. Because everything falls alike, gravity can be treated as the shape of space and time, not a pull. Astronauts in orbit float because they and their ship are falling together. **Relativity** starts there.
 

@@ -33,7 +33,7 @@ The sums are agreed. What a probability *is* remains disputed.
 - **Frequentists** say it is a long-run rate: how often something happens over many repeats. That suits dice, but is awkward for one-off events such as an election.
 - **Bayesians** say it is a degree of belief, which should be updated as evidence comes in. That handles one-off events, but people may start from different beliefs.
 
-The quarrel matters in practice. Much published research has leaned on the *p-value*: how surprising the data would be if nothing were going on. It is often misread as the chance the finding is wrong. In 2016 the American Statistical Association issued a statement on its misuse. That leads straight to **scientific method and evaluating evidence**, the next hub on the route.
+The quarrel matters in practice. Much published research has leaned on the *p-value*: how surprising the data would be if nothing were going on. It is often misread as the chance the finding is wrong. In 2016 the American Statistical Association issued a statement on its misuse. That leads straight to [scientific method and evaluating evidence]({{ '/cards/scientific-method/' | relative_url }}), the next hub on the route.
 
 ## Sources
 
