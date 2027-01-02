@@ -46,7 +46,7 @@ areas:
     title: Language and literature
     names: [Language, Language and literature]
     x: 130
-    y: 604
+    y: 624
     strand: home ground, for deepening
   - id: maths
     title: Mathematics
@@ -75,8 +75,8 @@ areas:
   - id: engineering
     title: Engineering and technology
     names: [Engineering and technology, Information technology, IT, Engineering]
-    x: 545
-    y: 655
+    x: 510
+    y: 637
     strand: dropped in along the way
     cards_first: left
   - id: philosophy
@@ -122,8 +122,8 @@ feeds:
 # Where hubs sit, relative to their area's centre.
 hub_slots:
   - [0, 0]
-  - [215, 100]
-  - [128, 162]
+  - [215, 80]
+  - [185, 170]
   - [180, -150]
   - [-170, -170]
   - [-170, 190]
