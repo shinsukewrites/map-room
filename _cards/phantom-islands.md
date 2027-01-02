@@ -44,8 +44,7 @@ related:
     how: a crowd of copies looks like a crowd of witnesses
   - card: myths-and-legends
     how: a grave made the story feel true; so did a map
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: take nobody’s word for it, and go and look
 script: >-
   It’s on all five maps. It must be there. And where did the last four maps get

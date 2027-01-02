@@ -40,8 +40,7 @@ related:
     how: a wrong hunch most of us share
   - card: flight-and-aerospace-engineering
     how: four forces, held in balance
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: strip away what hides the rule
   - card: prehistoric-britain
     how: hauling six tonnes without wheels

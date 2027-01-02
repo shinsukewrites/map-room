@@ -34,7 +34,7 @@ In 2005 Ruth Ludwin and colleagues gathered accounts of shaking and flooding fro
 
 Three other kinds of evidence agree: drowned cedars whose last ring grew in 1699, layers of sand and mud, and a wave that reached Japan with no earthquake felt there. The stories didn’t supply the exact date. Japan’s written records did.
 
-This is how a tradition can count as evidence: not alone, but beside clues that don’t depend on it. **Scientific method** makes a rule of that. See also [Prehistoric Britain]({{ '/cards/prehistoric-britain/' | relative_url }}).
+This is how a tradition can count as evidence: not alone, but beside clues that don’t depend on it. [Scientific method]({{ '/cards/scientific-method/' | relative_url }}) makes a rule of that. See also [Prehistoric Britain]({{ '/cards/prehistoric-britain/' | relative_url }}).
 
 ## Different positions
 

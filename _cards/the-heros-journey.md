@@ -47,8 +47,7 @@ related:
     how: Vonnegut drew several shapes, not one
   - card: confirmation-bias
     how: picking the tales that say yes
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: a good test is one you could fail
 script: >-
   Odysseus, Bilbo, Luke Skywalker. It’s always the same story. They leave home,

@@ -27,7 +27,7 @@ The Altar Stone lies flat near the centre of Stonehenge. For a century it was th
 
 In November 2026 another study compared the stone’s structure, minerals and chemistry with rocks from sites across that basin. None had the same set of features. The researchers now think of other parts of Scotland, northern England or Ireland.
 
-This isn’t science failing. The 2024 claim was exact enough to be tested, and it was. That is the heart of **scientific method and evaluating evidence**. Not everyone agrees that the basin is ruled out, since only some of its rocks have been sampled.
+This isn’t science failing. The 2024 claim was exact enough to be tested, and it was. That is the heart of [scientific method and evaluating evidence]({{ '/cards/scientific-method/' | relative_url }}). Not everyone agrees that the basin is ruled out, since only some of its rocks have been sampled.
 
 How the stone travelled is open too. A 2026 study asked whether ice could have carried it part of the way, and thought people hauling it over land and water more likely. In a 2016 test, ten people pulled a one-tonne block on a wooden sledge over timbers, at about a mile an hour. [Friction]({{ '/cards/forces-and-motion/' | relative_url }}) was the enemy.
 

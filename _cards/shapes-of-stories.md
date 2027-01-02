@@ -35,8 +35,7 @@ related:
   - topic: Story structure
     area: Language and literature
     how: the wider topic, from Freytag’s pyramid to acts
-  - topic: Scientific method and evaluating evidence
-    area: Thinking tools
+  - card: scientific-method
     how: the method can make the pattern
   - card: myths-and-legends
     how: older stories, and what they were for

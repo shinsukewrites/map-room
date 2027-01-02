@@ -7,7 +7,7 @@ title: "Philosophy basics: read more"
 Philosophy is often divided by the kind of question it asks.
 
 - **Metaphysics: what is there, and what is it like?** Whether a band can outlast its members belongs here. So do free will, time and **philosophy of mind**.
-- **Epistemology: how do we know?** What counts as a good reason, and whether we can be certain of anything. This leads to **knowledge and scepticism**, and to **scientific method and evaluating evidence**.
+- **Epistemology: how do we know?** What counts as a good reason, and whether we can be certain of anything. This leads to **knowledge and scepticism**, and to [scientific method and evaluating evidence]({{ '/cards/scientific-method/' | relative_url }}).
 - **Ethics: what should we do?** What makes an act right, and what we owe each other. This leads to **moral theories**, and beyond them to **political ideologies**.
 
 [Logic]({{ '/cards/logic-and-argument/' | relative_url }}) runs through all three. It can’t choose your starting points, but it can show you where they lead.

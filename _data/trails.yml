@@ -71,8 +71,7 @@
     - card: the-heros-journey
     - topic: Data science
       area: Engineering and technology
-    - topic: Scientific method and evaluating evidence
-      area: Thinking tools
+    - card: scientific-method
 - id: what-it-really-costs
   title: What it really costs
   blurb: From a free ticket that isn't free to why rivals keep buying bombers.
@@ -91,7 +90,7 @@
 - id: how-do-we-know
   title: How do we know?
   blurb: Reading a world you can't ask, from an old stone to a machine that has only read about lemons.
-  keywords: [knowledge, know, evidence, source, sources, clues, history, archaeology, archaeologist, prehistory, Stonehenge, Stone Age, dating, DNA, pots, pottery, migration, Beaker, proof, trust, facts, checking, map, maps, map reading, island, islands, phantom island, Sandy Island, copying, sources, witness, witnesses, ChatGPT, Claude, chatbot, chatbots]
+  keywords: [knowledge, know, evidence, source, sources, clues, history, archaeology, archaeologist, prehistory, Stonehenge, Stone Age, dating, DNA, pots, pottery, migration, Beaker, proof, trust, facts, checking, scientific method, science, experiment, experiments, fair test, hypothesis, blind test, placebo, control group, replication, Popper, tea, map, maps, map reading, island, islands, phantom island, Sandy Island, copying, sources, witness, witnesses, ChatGPT, Claude, chatbot, chatbots]
   steps:
     - card: prehistoric-britain
     - card: pots-or-people
@@ -101,8 +100,7 @@
     - card: phantom-islands
     - card: ais-view-of-the-world
     - card: aperture
-    - topic: Scientific method and evaluating evidence
-      area: Thinking tools
+    - card: scientific-method
 - id: why-neighbours-disagree
   title: Why neighbours disagree
   blurb: From two choices that should have been three to the point where a view becomes a team.
