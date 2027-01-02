@@ -47,6 +47,8 @@ related:
   - topic: Data science
     area: Engineering and technology
     how: machine “temperature” and its blind spots
+  - card: the-heros-journey
+    how: a shape people go looking for
 script: >-
   A writer’s middle chapters feel slow, and she can’t say why. Then a friend
   shows her one picture of the whole book: two hundred pages of memory, no
